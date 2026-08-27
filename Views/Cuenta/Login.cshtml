@@ -1,0 +1,130 @@
+﻿@model  BI_REYMON.Models.LoginViewModel
+@{
+    ViewBag.Title = "Login";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/x-icon" href="~/Content/img/favicon.ico" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>:: REYMON ::</title>
+    <!-- Bootstrap Core CSS -->
+    <link rel="stylesheet" href="~/Content/Login/bootstrap.min.css">
+    <!-- MetisMenu CSS -->
+    <link href="~/Content/Login/metisMenu.min.js" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="~/Content/Login/sb-admin-2.css" rel="stylesheet">
+    <!-- Custom Fonts -->
+    <link href="~/Content/Login/font-awesome.min.css" rel="stylesheet" type="text/css">
+
+    <style>
+        body {
+            background-image: url("../../Content/img/IndexFondo.jpg");
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        input {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body onload="Validar()">
+    <div id="Dialog"></div>
+    <input id="recu" type="hidden" value="@ViewBag.ind" />
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 col-md-offset-4">
+                <div class="login-panel panel panel-default">
+                    <div class="panel-heading">
+                        <center>
+                            <img src="~/Content/img/LOGO-REYMON_BI2.png" />
+                        </center>
+                    </div>
+                    <div class="panel-body">
+                        @using (Html.BeginForm(new { ReturnUrl = ViewBag.ReturnUrl }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <form role="form">
+                                <div class="form-group">
+                                    @Html.TextBoxFor(a => a.NombreUsuario, new { placeholder = "Nombre de usuario", Class = "form-control" })
+
+                                </div>
+                                <div class="form-group">
+                                    @Html.PasswordFor(a => a.Contraseña, new { placeholder = "Contraseña", Class = "form-control" })
+
+                                </div>
+                                <div class="form-group">
+                                    <div>
+                                        <p>
+                                            <a id="rec" onclick="ModalRecuperarClave()">¿Olvidaste tu contraseña?</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="form-group ">
+                                    <center>
+                                        <button type="submit" class="btn btn-default ">Iniciar Sesión</button>
+                                    </center>
+                                </div>
+                                <div class="form-group">
+                                    @Html.ValidationSummary("")
+                                </div>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-md-offset-4">
+                <div class="row">
+                    <div class="col-md-6">
+                        <center>
+                            <img style="width:80px; height:50px" src="~/Content/img/Innovation.png" />
+                        </center>
+                    </div>
+                    <div class="col-md-6">
+                        <center>
+                            <img style="width:120px; height:50px" src="~/Content/img/Tecnologia.png" />
+                        </center>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @*jQuery*@
+    <script src="~/Content/Login/jquery-2.2.3.min.js"></script>
+    @*Bootstrap Core JavaScript*@
+    <script src="~/Content/Login/bootstrap.min.js"></script>
+
+</body>
+
+</html>
+
+<script>
+
+
+    function Validar() {
+        if ($("#recu").val() == 1) {
+            alert("Su contraseña ha caducado, debe reestablecerla");
+            ModalRecuperarClave();
+        }
+    }
+
+    function ModalRecuperarClave() {
+        var urlWithCont = '../Cuenta/RecuperarClave';
+        $("#Dialog").load(urlWithCont.trim());
+    }
+
+</script>
+

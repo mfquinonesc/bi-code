@@ -1,0 +1,118 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@model Menu
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script>
+
+    ModalProcesandoHiden();
+
+
+</script>
+<div class="col-lg-8" style="background-color:#99CCFF">
+    <h1>Menu</h1>
+</div>
+<div class="col-md-8" style="background-color:white;">
+    <div class="widget-body">
+        <form class="form-horizontal" id="form" style="margin:15px;">
+            <input type="hidden" value="@Model.RowID" name="rowid" />
+            <div class="form-group row">
+                <div class="col-md-4">
+                    <label>Nombre:</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" class="form-control" value="@Model.Nombre" name="nombre" required>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-4">
+                    <label>Descripcion:</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" class="form-control" value="@Model.Descripcion" name="descripcion">
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-4">
+                    <label>Controlador:</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" class="form-control" value="@Model.Controlador" name="controlador" required />
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-4">
+                    <label>Metodo:</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" class="form-control" value="@Model.Metodo" name="metodo" required />
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-4">
+                    <label>Icono:</label>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" class="form-control" value="@Model.Imagen" name="imagen" />
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-4">
+                    <label>Tipo:</label>
+                </div>
+                <div class="col-md-6">
+                    <select name="tipoMenuID" class="form-control" required>
+                        <option value="">Seleccione...</option>
+                        @foreach (Tipo tipos in ViewBag.listaTipo)
+                        {
+                            if (Model.TipoMenuID == tipos.RowID)
+                            {
+                                <option value="@tipos.RowID" selected>@tipos.Nombre</option>
+                            }
+                            else
+                            {
+                                <option value="@tipos.RowID">@tipos.Nombre</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6">
+                    <button type="button" class="btn btn-primary" onclick="guardarMenu()">Guardar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<script>
+    function guardarMenu() {
+        debugger
+        var validator = $("#form").validate();
+        if (!validator.form()) {
+            return;
+        }
+
+        var formData = new FormData(document.getElementById("form"));
+
+        $.ajax({
+            type: "post",
+            url: "GuardarMenu",
+            contentType: false,
+            processData: false,
+            data: formData,
+            success: function (data) {
+                Mensaje('success', 'Almacenamiento exitoso')
+            },
+            error: function (error) {
+                Mensaje('error', 'Error en el almacenamiento')
+
+            }
+        })
+
+    }
+
+</script>

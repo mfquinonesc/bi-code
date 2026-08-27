@@ -1,0 +1,79 @@
+/* 
+    Si se desea  establecer la cantidad de recuadros para el efecto de debe modificar:
+    #list -> max-width
+    #list li -> animation: fadeDown 30s infinite (Establece el tiempo de reinicio de la animación)
+    #list li:nth-child(X) ->  X es el numero del recuadro a efectuar y el 
+    animation-delay ->animation-delay indica el tiempo en que hara el efecto
+*/
+#list {
+    margin: 2em auto;
+    padding: 0;
+    max-width: 450px;
+    list-style: none;
+    height: 15em;
+}
+
+    #list li {
+        float: left;
+        width: 100px;
+        height: 100px;
+        margin: 0 5px;
+        background: #ccc;
+        text-align: center;
+        line-height: 100px;
+        opacity: 0;
+        animation: fadeDown 30s infinite;
+    }
+
+        #list li:nth-child(2) {
+            animation-delay: 2s;
+        }
+
+        #list li:nth-child(3) {
+            animation-delay: 4s;
+        }
+
+        #list li:nth-child(4) {
+            animation-delay: 6s;
+        }
+
+        #list li:nth-child(5) {
+            animation-delay: 8s;
+        }
+
+        #list li:nth-child(6) {
+            animation-delay: 10s;
+        }
+
+        #list li:nth-child(7) {
+            animation-delay: 12s;
+        }
+
+        #list li:nth-child(8) {
+            animation-delay: 14s;
+        }
+
+        #list li:nth-child(8) {
+            animation-delay: 16s;
+        }
+
+        #list li:nth-child(9) {
+            animation-delay: 18s;
+        }
+
+        #list li:nth-child(10) {
+            animation-delay: 20s;
+        }
+
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -20%, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}

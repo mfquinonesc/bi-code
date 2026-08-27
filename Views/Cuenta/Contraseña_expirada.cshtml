@@ -1,0 +1,208 @@
+﻿@{
+    ViewBag.Title = "model";
+    Layout = null;
+}
+
+
+<div>
+    <input type="checkbox" id="cerrar" />
+    <label for="cerrar" id="btn-cerrar">X</label>
+    <form action="CambioContrase%C3%B1a">
+        <div class="modall">
+            <div class="contenido">
+                <div class="">
+
+                    <h1 class="centrado">Reymon </h1>
+                    <hr />
+                </div>
+                <div class="">
+                    <p class="relleno"> <b>Su contraseña actual es "Reymon" </b></p>
+                    <p class="relleno "> <b>Por favor actualice su contraseña..!</b></p>
+                    <br />
+                </div>
+                <div class="centrado">
+
+                    <input type="submit" class="btn-primary" value="Cambiar" />
+
+
+                </div>
+
+
+            </div>
+        </div>
+    </form>
+
+</div>
+<style>
+     .modall {
+         width: 120%;
+         height: 100vh;
+         background: rgba(55, 54, 53, 0.53);
+         position: absolute;
+         top: 0;
+         left: 0;
+         display: flex;
+         animation: modasll 2s 1s forwards;
+         visibility: hidden;
+         opacity: 0;
+     }
+
+     .contenido {
+         margin: auto;
+         width: 20%;
+         height: 28vh;
+         background: #454545;
+         border-radius: 10px;
+     }
+
+     #cerrar {
+         display: none;
+     }
+
+         #cerrar + label {
+             position: fixed;
+             color: #fff;
+             font-size: 24px;
+             z-index: 50;
+             background: darkred;
+             height: 40px;
+             width: 30px;
+             line-height: 40px;
+             border-radius: 60%;
+             padding-left: 5px;
+             right: 18px;
+             cursor: pointer;
+             animation: modasll 2s 1s forwards;
+             visibility: hidden;
+             opacity: 0;
+         }
+
+     .centrado {
+         text-align: center;
+         color: white;
+     }
+
+     .relleno {
+         padding-left: 20px;
+         color: white;
+     }
+
+     #cerrar:checked + label + form, #cerrar:checked {
+         display: none;
+     }
+
+     /*  #cerrar:checked + label, #cerrar:checked {
+             display: none;
+    }*/
+
+
+     @@-webkit-keyframes modasll {
+         100% {
+             visibility: visible;
+             opacity: 1;
+         }
+     }
+</style>
+
+<link href="~/Content/Noty/themes/nest.css" rel="stylesheet" />
+<link href="~/Content/Noty/noty.css" rel="stylesheet" />
+<script src="~/Content/JQUERYY/jquery-1.7.2.min.js"></script>
+<script src="~/Content/JQUERYY/jquery.xautoresize.min.js"></script>
+<script src="~/Content/JQUERYY/jquery-2.2.3.min.js"></script>
+<script src="~/Content/plugins/jQuery/jquery-2.2.3.min.js"></script>
+<script src="~/Content/morris/morris.min.js"></script>
+<script src="~/Content/AmCharts/amcharts.js"></script>
+<script src="~/Content/AmCharts/Chart.min.js"></script>
+<script src="~/Content/JQUERYY/jquery-ui.min.js"></script>
+<link href="~/Content/AmCharts/export.css" rel="stylesheet" />
+<script src="~/Content/AmCharts/serial.js"></script>
+<script src="~/Content/AmCharts/themes/light.js"></script>
+<script src="~/Content/AmCharts/plugins/export/export.min.js"></script>
+<script src="~/Content/AmCharts/plugins/responsive/responsive.min.js"></script>
+<script src="~/Content/AmCharts/gauge.js"></script>
+<meta charset="utf-8">
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title style="text-transform: capitalize;">BI - @ViewBag.Title</title>
+<script src="~/Content/AmCharts/amcharts.js"></script>
+
+<script src="~/Content/Noty/noty.js"></script>
+<script src="~/Content/Noty/noty.min.js"></script>
+
+
+
+<script src="~/Content/AmCharts/pie.js"></script>
+<script src="~/Content/AmCharts/Chart.min.js"></script>
+<link href="~/Content/AmCharts/export.css" rel="stylesheet" />
+<script src="~/Content/AmCharts/export.min.js"></script>
+<script src="~/Content/AmCharts/responsive.min.js"></script>
+<script src="~/Content/AmCharts/serial.js"></script>
+<link rel="icon" type="image/x-icon" href="~/Content/img/favicon.ico" />
+<meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+<link rel="stylesheet" href="~/Content/bootstrap/css/bootstrap.min.css">
+<link href="~/Content/fontawesome/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+<link href="~/Content/fontawesome/css/font-awesome.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="~/Content/dist/css/AdminLTE.min.css">
+<link rel="stylesheet" href="~/Content/dist/css/skins/_all-skins.css">
+<link rel="stylesheet" href="~/Content/plugins/morris/morris.css">
+<link rel="stylesheet" href="~/Content/plugins/morris/sb-admin.css">
+<link rel="stylesheet" href="~/Content/datetimepicker/bootstrap-datetimepicker.css">
+<link href="~/Content/bootstrap-datepicker-1.6.4-dist/css/bootstrap-datepicker.css" rel="stylesheet" />
+<link href="~/Content/bootstrap-datepicker-1.6.4-dist/css/bootstrap-datepicker3.css" rel="stylesheet" />
+<script src="~/Content/Select2 4.0.5/js/select2.js"></script>
+<link href="~/Content/Select2 4.0.5/css/select2.css" rel="stylesheet" />
+<script src="~/Content/Raphaell/raphael-min.js"></script>
+<script src="~/Content/bootstrap/js/bootstrap.min.js"></script>
+<script src="~/Content/Moment/moment.min.js"></script>
+<script src="~/Content/Moment/moment.min.js"></script>
+<script type=" text / javascript " src=" //cdn.jsdelivr.net/bootstrap.daterangepicker/2/daterangepicker.js "> </script>
+<script src="~/Content/datetimepicker/bootstrap-datetimepicker.js"></script>
+<script src="~/Content/bootstrap-datepicker-1.6.4-dist/js/bootstrap-datepicker.js"></script>
+<script src="~/Content/plugins/slimScroll/jquery.slimscroll.min.js"></script>
+<script src="~/Content/dist/js/app.min.js"></script>
+<script src="~/Content/datatable/jquery.dataTables.min.js"></script>
+<link href="~/Content/datatable/DataTables-1.10.18/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+<script src="~/Content/DataTable/DataTables-1.10.18/js/jquery.dataTables.min.js"></script>
+<script src="~/Content/DataTable/DataTables-1.10.18/js/dataTables.bootstrap.min.js"></script>
+<link href="~/Content/DataTable/Select-1.2.6/css/select.bootstrap.min.css" rel="stylesheet" />
+<link href="~/Content/DataTable/Select-1.2.6/css/select.dataTables.min.css" rel="stylesheet" />
+<script src="~/Content/DataTable/Select-1.2.6/js/dataTables.select.min.js"></script>
+<script src="~/Content/DataTable/Select-1.2.6/js/select.bootstrap.min.js"></script>
+@*<script src="~/Content/datatable/dataTables.fixedHeader.min.js"></script>
+    <link href="~/Content/datatable/fixedHeader.dataTables.min.css" rel="stylesheet" />*@
+<script src="~/Content/dist/jquery.validate.min.js"></script>
+
+<!-- Para el mapa -->
+<script src="~/Content/jQuery-Mapael/js/jquery.mapael.js"></script>
+<script src="~/Content/jQuery-Mapael/js/maps/usa_states.js"></script>
+<script src="~/Content/jQuery-Mapael/js/maps/world_countries.js"></script>
+<script src="~/Content/jQuery-Mapael/js/maps/colombiaAlta.js"></script>
+<script src="~/Content/jQuery-Mapael/js/maps/colombiaRegiones.js"></script>
+
+@*Alertas*@
+<link href="~/Content/sweetalert2/sweetalert2.min.css" rel="stylesheet">
+<script src="~/Content/sweetalert2/sweetalert2.min.js"></script>
+
+@*Correo*@
+<script src="~/Content/plugins/switchery/nifty-demo.js"></script>
+<script src="~/Content/plugins/switchery/mail.js"></script>
+<link href="~/Content/plugins/switchery/switchery.min.css" rel="stylesheet" />
+<script src="~/Content/plugins/switchery/switchery.min.js"></script>
+<link href="~/Content/plugins/summernote/summernote.css" rel="stylesheet">
+<script type="text/javascript" src="~/Content/plugins/summernote/summernote.js"></script>
+<script src="~/Content/slick-1.8.1/slick/slick.min.js"></script>
+<link href="~/Content/slick-1.8.1/slick/slick.css" rel="stylesheet" />
+<link href="~/Content/slick-1.8.1/slick/slick-theme.css" rel="stylesheet" />
+@*PDF*@
+<script src="~/Content/jsPDF-1.3.2/dist/jspdf.min.js"></script>
+<script src="~/Content/jsPDF-AutoTable-master/dist/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+@*PDF*@
+<script src="~/Content/datatable/dataTables.buttons.min.js"></script>
+<script src="~/Content/datatable/buttons.flash.min.js"></script>
+<script src="~/Content/datatable/jszip.min.js"></script>
+<script src="~/Content/datatable/pdfmake.min.js"></script>
+<script src="~/Content/datatable/vfs_fonts.js"></script>
+<script src="~/Content/datatable/buttons.html5.min.js"></script>
+<script src="~/Content/datatable/buttons.print.min.js"></script>
+

@@ -1,0 +1,465 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@{
+    Layout = null;
+    ViewBag.Title = "pptTable";
+    ViewBag.PorcFinancieros = (ViewBag.descuento / ViewBag.factura) * 100;
+    ViewBag.PorcDevoluciones = (ViewBag.devolucion / ViewBag.factura) * 100;
+
+    List<VentasAno> ventasano = new List<VentasAno>();
+    ventasano = ViewBag.ventasano;
+
+    List<Top_Ventas> ReferenciasHombre = new List<Top_Ventas>();
+    List<Top_Ventas> ReferenciasMujer = new List<Top_Ventas>();
+    List<Top_Ventas> ReferenciasBrasier = new List<Top_Ventas>();
+    List<Top_Ventas> ReferenciasNino = new List<Top_Ventas>();
+    List<Top_Ventas> ReferenciasNina = new List<Top_Ventas>();
+
+    ReferenciasHombre = ViewBag.ReferenciasHombre;
+    ReferenciasMujer = ViewBag.ReferenciasMujer;
+    ReferenciasBrasier = ViewBag.ReferenciasBrasier;
+    ReferenciasNino = ViewBag.ReferenciasNino;
+    ReferenciasNina = ViewBag.ReferenciasNina;
+
+    List<VentasPuntos> ventaspuntos = new List<VentasPuntos>();
+    ventaspuntos = ViewBag.VentasPuntos;
+
+    List<PuntosDeEnvio> puntosdeenvios = new List<PuntosDeEnvio>();
+    puntosdeenvios = ViewBag.puntosdeenvios;
+
+    string Añoactual = DateTime.Now.ToString("yyyy");
+    decimal PorcHombre = 0;
+    int contador2 = 1;
+}
+
+<div id="divprincipal2">
+
+    <table style="background-color:white;border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:12px" class="table table-bordered table-lg mt-lg mb-0 ">
+        <thead>
+
+            <!--TITULO-->
+            <tr>
+                <th style="text-align: center; background-color: #222B35; color: white;" colspan="5">
+                    @if (ViewBag.documento != null && ViewBag.cliente != null)
+                    {
+                        <span class="texto1" style="font-size: 20px; font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight: 700;">@ViewBag.documento - @ViewBag.cliente</span>
+                    }
+                    else
+                    {
+                        <span class="texto1" style="font-size: 20px; font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight: 700;">Sin Informacion</span>
+                    }
+                </th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <!--ESPACIOS-->
+            <tr>
+                <td style="text-align: center; border: 0; width:200px">&nbsp;</td>
+                <td style="text-align: center; border: 0; width: 200px">&nbsp;</td>
+                <td style="text-align: center; border: 0">&nbsp;</td>
+                <td style="text-align: center; border: 0">&nbsp;</td>
+                <td style="text-align: center; border: 0">&nbsp;</td>
+            </tr>
+
+            <tr>
+                <th colspan="2" style="text-align: center; background-color: #222B35; color: white;"><b>COMPORTAMIENTO COMPRA</b></th>
+                <td colspan="3" style="text-align: center; border: 0">&nbsp;</td>
+            </tr>
+
+            @foreach (var item in ventasano)
+            {
+                <tr>
+                    @if (item != null)
+                    {
+
+                        <th style="text-align: center; background-color: #222B35; color: white;"><b>@item.year</b></th>
+                        if (item.year == Añoactual)
+                        {
+                            <td style="text-align: center; background-color: #F6F7C1; "><b>@String.Format("💲 {0:###,0.}", item.ventas)</b></td>
+                        }
+                        else
+                        {
+                            <td style="text-align: center;"><b>@String.Format("💲 {0:###,0.}", item.ventas)</b></td>
+                        }
+
+                    }
+                    else
+                    {
+                        <th style="text-align: center; background-color: #222B35; color: white;">&nbsp;</th>
+                        <td colspan="3" style="text-align: center; border: 0">&nbsp;</td>
+                    }
+                    <td colspan="3" style="text-align: center; border: 0">&nbsp;</td>
+                </tr>
+            }
+
+            <!--ESPACIOS-->
+            <tr>
+                <td colspan="5" style="text-align: center; border: 0">&nbsp;</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <table id="TwoTable2" style="background-color:white;border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:11px" class="table table-bordered table-lg mt-lg mb-0 ">
+
+        <thead>
+            <tr style="color:#222d32;">
+                <th style="text-align: center; background-color: #222B35; color: white;"><b>Sucursal</b></th>
+                <th style="text-align: center; background-color: #222B35; color: white;"><b>Dirección</b></th>
+                <th style="text-align: center; background-color: #222B35; color: white;"><b>Barrio / Ciudad</b></th>
+                <th style="text-align: center; background-color: #222B35; color: white;"><b>Proyección</b></th>
+                <th style="text-align: center; background-color: #222B35; color: white;"><b>Pedidos</b></th>
+                <th style="text-align: center; background-color: #222B35; color: white;"><b>Compra</b></th>
+                <th style="text-align: center; background-color: #222B35; color: white;"><b>Puesto</b></th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in ventaspuntos)
+            {
+                var igual = false;
+
+                foreach (var item2 in puntosdeenvios)
+                {
+                    if (item.rowid_punto == item2.rowid_punto)
+                    {
+                        if (contador2 == 1)
+                        {
+                            <tr style="background-color: #D9E1F2">
+                                <td style="text-align: center;">@item.punto</td>
+                                <td style="text-align: center;">@item.direccion</td>
+                                <td style="text-align: center;">@item.ciudad - @item.barrio</td>
+                                <td style="text-align: center;">@item.proyeccion</td>
+                                <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.pedidos)</td>
+                                <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.ventas)</td>
+                                <td style="text-align:center">
+                                    <div class="a"> <img style="width:15px; height:15px" src="~/Content/img/TVshow-04.png" /> @String.Format(" {0:###,0.}", contador2) </div>
+                                </td>
+                            </tr>
+                        }
+                        else if (contador2 == 2)
+                        {
+                            <tr style="background-color: #D9E1F2">
+                                <td style="text-align: center;">@item.punto</td>
+                                <td style="text-align: center;">@item.direccion</td>
+                                <td style="text-align: center;">@item.ciudad - @item.barrio</td>
+                                <td style="text-align: center;">@item.proyeccion</td>
+                                <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.pedidos)</td>
+                                <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.ventas)</td>
+                                <td style="text-align:center">
+                                    <div class="a"> <img style="width:15px; height:15px" src="~/Content/img/TVshow-02.png" /> @String.Format(" {0:###,0.}", contador2) </div>
+                                </td>
+                            </tr>
+                        }
+                        else if (contador2 == 3)
+                        {
+                            <tr style="background-color: #D9E1F2">
+                                <td style="text-align: center;">@item.punto</td>
+                                <td style="text-align: center;">@item.direccion</td>
+                                <td style="text-align: center;">@item.ciudad - @item.barrio</td>
+                                <td style="text-align: center;">@item.proyeccion</td>
+                                <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.pedidos)</td>
+                                <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.ventas)</td>
+                                <td style="text-align:center">
+                                    <div class="a"> <img style="width:15px; height:15px" src="~/Content/img/TVshow-03.png" /> @String.Format(" {0:###,0.}", contador2) </div>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            <tr style="background-color: #D9E1F2">
+                                <td style="text-align: center;">@item.punto</td>
+                                <td style="text-align: center;">@item.direccion</td>
+                                <td style="text-align: center;">@item.ciudad - @item.barrio</td>
+                                <td style="text-align: center;">@item.proyeccion</td>
+                                <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.pedidos)</td>
+                                <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.ventas)</td>
+                                <td style="text-align: center;">@String.Format(" {0:###,0.}", contador2)</td>
+                            </tr>
+                        }
+                        igual = true;
+                    }
+                }
+                if (!igual)
+                {
+                    if (contador2 == 1)
+                    {
+                        <tr>
+                            <td style="text-align: center;">@item.punto</td>
+                            <td style="text-align: center;">@item.direccion</td>
+                            <td style="text-align: center;">@item.ciudad - @item.barrio</td>
+                            <td style="text-align: center;">@item.proyeccion</td>
+                            <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.pedidos)</td>
+                            <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.ventas)</td>
+                            <td style="text-align:center">
+                                <div class="a"> <img style="width:15px; height:15px" src="~/Content/img/TVshow-04.png" /> @String.Format(" {0:###,0.}", contador2) </div>
+                            </td>
+                        </tr>
+                    }
+                    else if (contador2 == 2)
+                    {
+                        <tr>
+                            <td style="text-align: center;">@item.punto</td>
+                            <td style="text-align: center;">@item.direccion</td>
+                            <td style="text-align: center;">@item.ciudad - @item.barrio</td>
+                            <td style="text-align: center;">@item.proyeccion</td>
+                            <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.pedidos)</td>
+                            <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.ventas)</td>
+                            <td style="text-align:center">
+                                <div class="a"> <img style="width:15px; height:15px" src="~/Content/img/TVshow-02.png" /> @String.Format(" {0:###,0.}", contador2) </div>
+                            </td>
+                        </tr>
+                    }
+                    else if (contador2 == 3)
+                    {
+                        <tr>
+                            <td style="text-align: center;">@item.punto</td>
+                            <td style="text-align: center;">@item.direccion</td>
+                            <td style="text-align: center;">@item.ciudad - @item.barrio</td>
+                            <td style="text-align: center;">@item.proyeccion</td>
+                            <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.pedidos)</td>
+                            <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.ventas)</td>
+                            <td style="text-align:center">
+                                <div class="a"> <img style="width:15px; height:15px" src="~/Content/img/TVshow-03.png" /> @String.Format(" {0:###,0.}", contador2) </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr>
+                            <td style="text-align: center;">@item.punto</td>
+                            <td style="text-align: center;">@item.direccion</td>
+                            <td style="text-align: center;">@item.ciudad - @item.barrio</td>
+                            <td style="text-align: center;">@item.proyeccion</td>
+                            <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.pedidos)</td>
+                            <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.ventas)</td>
+                            <td style="text-align: center;">@String.Format(" {0:###,0.}", contador2)</td>
+                        </tr>
+                    }
+                }
+                contador2++;
+
+            }
+
+        </tbody>
+
+    </table>
+
+    <table style="background-color:white;border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:12px" class="table table-bordered table-lg mt-lg mb-0 ">
+
+        <thead>
+            <tr>
+                <th style="text-align: center; background-color: #222B35; color: white;" colspan="5">
+                    <span class="texto1" style="font-size: 20px; font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight: 700;">TOP 5 REF MÁS COMPRADAS POR LINEA</span>
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <!--ESPACIOS-->
+            <tr>
+                <td colspan="5" style="text-align: center; border: 0">&nbsp;</td>
+            </tr>
+
+            <!--HOMBRE-->
+            <tr>
+                <th colspan="2" style="text-align: center; background-color: #222B35; color: white; font-size:15px">HOMBRE</th>
+                <td style="text-align:center;"><b>@String.Format("💲 {0:###,0.}", ViewBag.TotalHombreLinea)</b></td>
+                <td style="text-align:center;"><b>Und</b></td>
+                <td style="text-align: center; border:0">&nbsp;</td>
+            </tr>
+
+
+            @foreach (var item in ReferenciasHombre)
+            {
+                <tr>
+                    <td style="text-align: center;">@item.Referencia</td>
+                    <td style="text-align: center;">&nbsp;</td>
+                    <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.Cant)</td>
+                    <td style="text-align:center;"><b>Und</b></td>
+                    <td style="text-align: center; border:0">&nbsp;</td>
+                </tr>
+                PorcHombre += item.Cant;
+            }
+
+            <tr>
+                <th colspan="2" style="text-align: center; background-color: #222B35; color: white; font-size:12px">% Participación en Linea</th>
+                <td style="text-align: center; font-size: 12px"><b>@String.Format("{0:###,0.}%", ViewBag.PorcHombre)</b></td>
+                <td colspan="2" style="text-align: center; border:0">&nbsp;</td>
+            </tr>
+
+            <!--ESPACIOS-->
+            <tr>
+                <td colspan="5" style="text-align: center; border: 0">&nbsp;</td>
+            </tr>
+
+            <!--MUJER-->
+            <tr>
+                <th colspan="2" style="text-align: center; background-color: #222B35; color: white; font-size:15px">MUJER</th>
+                <td style="text-align:center;"><b>@String.Format("💲 {0:###,0.}", ViewBag.TotalMujerLinea)</b></td>
+                <td style="text-align:center;"><b>Und</b></td>
+                <td style="text-align: center; border:0">&nbsp;</td>
+            </tr>
+
+
+            @foreach (var item in ReferenciasMujer)
+            {
+                <tr>
+                    <td style="text-align: center;">@item.Referencia</td>
+                    <td style="text-align: center;">&nbsp;</td>
+                    <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.Cant)</td>
+                    <td style="text-align:center;"><b>Und</b></td>
+                    <td style="text-align: center; border:0">&nbsp;</td>
+                </tr>
+            }
+
+            <tr>
+                <th colspan="2" style="text-align: center; background-color: #222B35; color: white; font-size:12px">% Participación en Linea</th>
+                <td style="text-align: center; font-size: 12px"><b>@String.Format("{0:###,0.}%", ViewBag.PorcMujer)</b></td>
+                <td colspan="2" style="text-align: center; border:0">&nbsp;</td>
+            </tr>
+
+            <!--ESPACIOS-->
+            <tr>
+                <td colspan="5" style="text-align: center; border: 0">&nbsp;</td>
+            </tr>
+
+            <!--BRASIER-->
+            <tr>
+                <th colspan="2" style="text-align: center; background-color: #222B35; color: white; font-size:15px">BRASIER</th>
+                <td style="text-align:center;"><b>@String.Format("💲 {0:###,0.}", ViewBag.TotalBrasierLinea)</b></td>
+                <td style="text-align:center;"><b>Und</b></td>
+                <td style="text-align: center; border:0">&nbsp;</td>
+            </tr>
+
+
+            @foreach (var item in ReferenciasBrasier)
+            {
+                <tr>
+                    <td style="text-align: center;">@item.Referencia</td>
+                    <td style="text-align: center;">&nbsp;</td>
+                    <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.Cant)</td>
+                    <td style="text-align:center;"><b>Und</b></td>
+                    <td style="text-align: center; border:0">&nbsp;</td>
+                </tr>
+            }
+
+            <tr>
+                <th colspan="2" style="text-align: center; background-color: #222B35; color: white; font-size:12px">% Participación en Linea</th>
+                <td style="text-align: center; font-size: 12px"><b>@String.Format("{0:###,0.}%", ViewBag.PorcBrasier)</b></td>
+                <td colspan="2" style="text-align: center; border:0">&nbsp;</td>
+            </tr>
+
+            <!--ESPACIOS-->
+            <tr>
+                <td colspan="5" style="text-align: center; border: 0">&nbsp;</td>
+            </tr>
+
+            <!--NIÑO-->
+            <tr>
+                <th colspan="2" style="text-align: center; background-color: #222B35; color: white; font-size:15px">NIÑO</th>
+                <td style="text-align:center;"><b>@String.Format("💲 {0:###,0.}", ViewBag.TotalNinoLinea)</b></td>
+                <td style="text-align:center;"><b>Und</b></td>
+                <td style="text-align: center; border:0">&nbsp;</td>
+            </tr>
+
+
+            @foreach (var item in ReferenciasNino)
+            {
+                <tr>
+                    <td style="text-align: center;">@item.Referencia</td>
+                    <td style="text-align: center;">&nbsp;</td>
+                    <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.Cant)</td>
+                    <td style="text-align:center;"><b>Und</b></td>
+                    <td style="text-align: center; border:0">&nbsp;</td>
+                </tr>
+            }
+
+            <tr>
+                <th colspan="2" style="text-align: center; background-color: #222B35; color: white; font-size:12px">% Participación en Linea</th>
+                <td style="text-align: center; font-size: 12px"><b>@String.Format("{0:###,0.}%", ViewBag.PorcNino)</b></td>
+                <td colspan="2" style="text-align: center; border:0">&nbsp;</td>
+            </tr>
+
+            <!--ESPACIOS-->
+            <tr>
+                <td colspan="5" style="text-align: center; border: 0">&nbsp;</td>
+            </tr>
+
+            <!--NIÑA-->
+            <tr>
+                <th colspan="2" style="text-align: center; background-color: #222B35; color: white; font-size:15px">NIÑA</th>
+                <td style="text-align:center;"><b>@String.Format("💲 {0:###,0.}", ViewBag.TotalNinaLinea)</b></td>
+                <td style="text-align:center;"><b>Und</b></td>
+                <td style="text-align: center; border:0">&nbsp;</td>
+            </tr>
+
+
+            @foreach (var item in ReferenciasNina)
+            {
+                <tr>
+                    <td style="text-align: center;">@item.Referencia</td>
+                    <td style="text-align: center;">&nbsp;</td>
+                    <td style="text-align: center;">@String.Format("💲 {0:###,0.}", item.Cant)</td>
+                    <td style="text-align:center;"><b>Und</b></td>
+                    <td style="text-align: center; border:0">&nbsp;</td>
+                </tr>
+            }
+
+            <tr>
+                <th colspan="2" style="text-align: center; background-color: #222B35; color: white; font-size:12px">% Participación en Linea</th>
+                <td style="text-align: center; font-size: 12px"><b>@String.Format("{0:###,0.}%", ViewBag.PorcNina)</b></td>
+                <td colspan="2" style="text-align: center; border:0">&nbsp;</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script>
+    var tabla = $('#TwoTable2').DataTable({
+        "processing": true,
+        "order": [[6, "asc"]],
+        'orderCellsTop': true,
+        'fixedHeader': true,
+        "searching": true,
+        "bFilter": true,
+        "language": {
+            "decimal": ",",
+            "thousands": ".",
+            "sProcessing": "Procesando...",
+            "sLengthMenu": "Mostrar _MENU_ registros",
+            "sZeroRecords": "No se encontraron resultados",
+            "sEmptyTable": "Ningún dato disponible en esta tabla",
+            "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+            "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+            "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+            "sInfoPostFix": "",
+            "sSearch": "Buscar:",
+            "searchPlaceholder": 'Buscar registros...',
+            "sUrl": "",
+            "sInfoThousands": ",",
+            "sLoadingRecords": "Cargando...",
+            "oPaginate": {
+                "sFirst": "Primero",
+                "sLast": "Último",
+                "sNext": "Siguiente",
+                "sPrevious": "Anterior"
+            },
+            "oAria": {
+                "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+            }
+        },
+        "pageLength": 10,
+        "lengthMenu": [[10, 50, 100, -1], ['10', '25', '50', 'Todos']],
+        "iDisplayLength": -1
+    });
+</script>

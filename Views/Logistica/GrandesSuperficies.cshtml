@@ -1,0 +1,494 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    ViewBag.Title = "GrandesSuperficies";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    String fecha_inicial = DateTime.Now.AddDays(-20).ToString("dd/MM/yyyy");
+    DateTime fechaini = DateTime.Parse(fecha_inicial);
+}
+
+<!-- ESTILOS -->
+<style>
+    .modal-lg {
+        width: 93%;
+    }
+
+    body {
+        background: #D4D4D4;
+        font-family: Calibri;
+    }
+
+    .wrap {
+        margin: 30px auto;
+    }
+
+    ul.tabs {
+        padding: 0;
+        list-style: none;
+    }
+
+        ul.tabs li {
+        }
+
+            ul.tabs li a {
+                color: black !important;
+                text-decoration: none;
+                font-size: 16px;
+                text-align: center;
+                display: block;
+                padding: 20px 0px;
+            }
+
+    .active {
+        background-color: rgb(15, 15, 15,0.1);
+    }
+
+    ul.tabs li a .tab-text {
+        margin-left: 8px;
+    }
+
+    .secciones {
+        display: inline-block;
+        float: right;
+    }
+
+        .secciones article {
+        }
+
+            .secciones article p {
+                text-align: justify;
+            }
+
+    .select2-selection__choice {
+        color: black !important;
+        font-family: Calibri;
+    }
+</style>
+
+<!-- MODAL -->
+<div>
+    <!-- Modal -->
+    <div class="modal fade" id="lista" role="dialog">
+        <div class="modal-dialog modal-lg">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <!-- Modal Tittle -->
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Busqueda Avanzada</h4>
+                </div>
+                <!-- Modal Body-->
+                <div class="modal-body">
+
+                    <div class="container" style="width:100%;">
+                        <div class="wrap">
+                            <!-- Madre Y Hija Buttons -->
+                            <ul class="tabs col-md-1 col-xs-12">
+                                <li><a id="redirecionM" href="#tab1"><span class="tab-text">Madre</span></a></li>
+                                <li><a id="redireccionH" href="#tab4"><span class="tab-text">Hija</span></a></li>
+                            </ul>
+                            <!-- Content-->
+                            <div class="secciones col-md-11 col-xs-12 active">
+
+                                <!--BUTTON MADRE-->
+                                <article id="tab1">
+
+                                    <div class="row" style="padding-top:15px">
+
+                                        <!-- Cliente -->
+                                        <div style="margin:0" class="form-group row col-md-3">
+                                            <label style="margin-bottom:0;margin-top:5px" for="nombre" class="col-form-label col-sm-4">Cliente:</label>
+                                            <div style="padding:0;" class="col-sm-8">
+                                                <select id="Cliente" name="Cliente" style="width:100%" class="select2 form-control js-example-basic-single">
+                                                    <option value="0">Seleccione...</option>
+
+
+
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <!-- Fecha De Inicio -->
+                                        <div style="margin:0" class="form-group row col-md-2">
+                                            <label style="margin-bottom:0;margin-top:5px" for="nombre" class="col-form-label col-sm-4">Inicio:</label>
+                                            <div style="padding:0;" class="col-sm-8">
+                                                <input type="text" id="inicial" class="form-control" style="border-radius: 5px;padding-right: 5px;padding-bottom: 0px;padding-left: 12px;padding-top: 0px;margin-top: 0px;height: 28px;display:initial;border-radius: 5px;" value="@fecha_inicial" />
+                                            </div>
+                                        </div>
+
+                                        <!-- Fecha Fin -->
+                                        <div style="margin:0;" class="form-group row col-md-2 disabled">
+                                            <label style="margin-bottom:0;margin-top:5px" for="nombre" class="col-form-label col-sm-4">Final:</label>
+                                            <div style="padding:0;" class="col-sm-8">
+                                                <input type="text" disabled="disabled" style="border-radius: 5px;padding-right: 5px;padding-bottom: 0px;padding-left: 12px;padding-top: 0px;margin-top: 0px;height: 28px;border-radius: 5px; display:initial;" class="form-control" id="final" value="@DateTime.Now.ToString("dd/MM/yyyy")" />
+                                            </div>
+                                        </div>
+
+                                        <!-- Div Madre OC Y PVC-->
+                                        <div style="margin:0" class="form-group row col-md-1">
+                                            <div style="padding:0;" class="col-sm-12">
+                                                <select id="Seleccion" style="width:100%" class="select2 form-control js-example-basic-single">
+                                                    <option value="OC">
+                                                        OC
+                                                    </option>
+                                                    <option value="PVC">
+                                                        PVC
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                        </div>
+
+                                        <!-- Select Aux-->
+                                        <div style="margin:0" class="form-group row col-md-3">
+                                            <div style="padding:0;" class="col-sm-8">
+                                                <select id="OC" name="#" style="width:100%" class="select2 form-control js-example-basic-single">
+                                                    <option>Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <!-- Button Buscar-->
+                                        <div style="margin:0" class="form-group row col-md-1">
+                                            <input style="margin-left:5px;float:right" type="button" value="Buscar" class="btn btn-primary btn-sm" id="BuscarConsulta" />
+                                        </div>
+
+                                    </div>
+                                    <div id="men1"></div>
+                                    <div id="ContenedorablaDatos"></div>
+
+                                </article>
+
+                                <!--BUTTON HIJA-->
+                                <article id="tab4">
+                                    <div class="row">
+
+                                        <div style="margin:0" class="form-group row col-md-3">
+                                            <label style="margin-bottom:0;margin-top:5px" for="nombre" class="col-form-label col-sm-4">Cliente:</label>
+                                            <div style="padding:0;" class="col-sm-8">
+                                                <select id="Cliente2" name="Cliente2" style="width:100%" class="select2 form-control js-example-basic-single">
+                                                    <option value="0">Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div style="margin:0" class="form-group row col-md-3">
+                                            <label style="margin-bottom:0;margin-top:5px" for="nombre" class="col-form-label col-sm-4">CEDI:</label>
+                                            <div style="padding:0;" class="col-sm-8">
+                                                <select id="CEDI2" name="#" style="width:100%" class="select2 form-control js-example-basic-single">
+                                                    <option>Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div style="margin:0" class="form-group row col-md-2">
+                                            <label style="margin-bottom:0;margin-top:5px" for="nombre" class="col-form-label col-sm-4">PVC:</label>
+                                            <div style="padding:0;" class="col-sm-8">
+                                                <select id="PVC2" name="#" style="width:100%" class="select2 form-control js-example-basic-single">
+                                                    <option>Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-md-2">
+                                            <input type="button" style="margin-left:5px" value="Lista Empaque Hija" class="btn btn-primary btn-sm" id="ListaEmpaqueHija" />
+                                        </div>
+
+                                        <div class="form-group col-md-2">
+                                            <input type="button" style="margin-left:5px" value="Rotulos Hija" class="btn btn-primary btn-sm" id="RotulosHija" />
+                                        </div>
+
+                                    </div>
+                                    <div id="men2"></div>
+                                </article>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ENCABEZADO -->
+<div class="row">
+    <div class="col-xs-6 col-md-4" style="margin-top:10px"></div>
+
+    <div class="col-xs-6 col-sm-6 col-md-8" style="padding-left:0px; margin-right:0px;">
+        <!-- Tittle Cuadro Bi -->
+        <div class="col-md-3" style="padding: 0;float: right;width: 214px;">
+            <div style="float:right;">
+                <button class="btnTitlee" style="vertical-align:middle">
+                    <span class="Titlee">BI&nbsp;</span>
+                    <span class="Titlee2"></span>
+                </button>
+            </div>
+        </div>
+        <h3 id="pdf" type="button" onclick="pdf()" style="float:right;margin-top:8px;" class="btn btn-sm btn-success">Descargar</h3>
+        <h3 style="float:right;">&nbsp;&nbsp;</h3>
+        <h3 id="exportar1" type="button" style="float:right;margin-top:8px;" onclick="what()" class="btn btn-sm btn-success">Imprimir</h3>
+        <h3 style="float:right;">&nbsp;&nbsp;</h3>
+        <h3 type="button" id="exportar" class="btn btn-info btn-sm " style="float:right; margin-top:8px;" data-toggle="modal" data-target="#lista">Busqueda Avanzada</h3>
+        <br />
+        <br>
+        <br>
+    </div>
+
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <hr style="margin-top:5px" />
+    </div>
+
+</div>
+
+<!-- FECHA DE MODIFICACIÓN -->
+<form class="" id="form">
+    <input type="hidden" value="Pedidos Contado" name="nombre" />
+    <input type="hidden" value="@DateTime.Now.ToString("hh:mm:ss")" name="hora" />
+    <input type="hidden" value="@DateTime.Now.ToString("dd/MM/yyyy")" name="fecha" />
+</form>
+
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (Menu item in ViewBag.me)
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+}
+
+<script>
+
+    /*Ultima fecha de modificación, ETC */
+    $(document).ready(function () {
+
+        CargarCliente("", "");
+
+        /*Librery Select2*/
+        $('select').select2({
+            required: true
+        });
+
+        /*Input Date Formato Datepicker(Fecha)*/
+        $('#inicial , #final').datepicker({
+            format: "dd/mm/yyyy",
+            autoclose: true
+        });
+
+    })
+
+    /*Style Div Madre e Hija*/
+    $('ul.tabs li a:first').addClass('active');
+    $('.secciones article').hide();
+    $('.secciones article:first').show();
+    $('ul.tabs li a').click(function () {
+        $('ul.tabs li a').removeClass('active');
+        $(this).addClass('active');
+        $('.secciones article').hide();
+
+        var activeTab = $(this).attr('href');
+        $(activeTab).show();
+        return false;
+    });
+
+</script>
+
+<!--EVENTS CLICK OR CHANGE-->
+<script>
+
+    /*DIV MADRE E HIJA*/
+    $("#redirecionM").click(function () {
+        $(".secciones").css("margin-top", "0px")
+    })
+    $("#redireccionH").click(function () {
+        $(".secciones").css("margin-top", "62px")
+    })
+
+    $('#Cliente').change(function () {
+        ModalProcesandoShow();
+        $("#PVC").empty();
+
+        if ($('#Seleccion').val().trim() == 'OC') {
+            CargarOC($('#Cliente').val(), formatDate2($("#inicial").val()), formatDate2($("#final").val()));
+        }
+        else if ($('#Seleccion').val().trim() == 'PVC') {
+            CargarPVCR($('#Cliente').val(), formatDate2($("#inicial").val()), formatDate2($("#final").val()));
+        }
+
+    });
+    $('#inicial').change(function () {
+        $("#PVC").empty();
+        if ($('#Seleccion').val() == "OC") {
+            CargarOC($('#Cliente').val(), formatDate2($("#inicial").val()), formatDate2($("#final").val()));
+        }
+        else if ($('#Seleccion').val().trim() == 'PVC') {
+            CargarPVCR($('#Cliente').val(), formatDate2($("#inicial").val()), formatDate2($("#final").val()));
+        }
+    })
+    $('#Seleccion').change(function () {
+        ModalProcesandoShow();
+        $("#PVC").empty();
+
+        if ($('#Seleccion').val().trim() == 'OC') {
+            CargarOC($('#Cliente').val(), formatDate2($("#inicial").val()), formatDate2($("#final").val()));
+        }
+        else if ($('#Seleccion').val().trim() == 'PVC') {
+            CargarPVCR($('#Cliente').val(), formatDate2($("#inicial").val()), formatDate2($("#final").val()));
+        }
+
+    });
+    $('#BuscarConsulta').click(function () {
+        if ($("#Cliente").val() == "" || $("#Cliente").val() == null) {
+            $("#men1").removeAttr('style');
+            $('#men1').html('Indique  Cliente  para generar la consulta.');
+            setTimeout(function () {
+                $("#men1").fadeOut(1500);
+            }, 3000);
+        }
+        else {
+            if ($('#Seleccion').val() == "OC") {
+                ModalProcesandoShow();
+                $.ajax({
+                    url: "ConsultarDatosPVC",
+                    asyn: false,
+                    data: {
+                        Cliente: $('#Cliente').val(),
+                        inicio: formatDate2($("#inicial").val()),
+                        fin: formatDate2($("#final").val()),
+                        ValSeleccionado: $("#Seleccion").val(),
+                        Dato: $("#OC").val(),
+                    },
+                    success: function (Data) {
+                        $("#ContenedorablaDatos").empty();
+                        $("#ContenedorablaDatos").append(Data.dataDetalle);
+                        ModalProcesandoHiden();
+                    },
+                    error: function () {
+                        alert("Error");
+                        ModalProcesandoHiden();
+                    }
+                });
+            }
+            else if ($('#Seleccion').val() == "PVC") {
+                ModalProcesandoShow();
+                $.ajax({
+                    url: "ConsultarDatosPVC",
+                    asyn: false,
+                    data: {
+                        Cliente: $('#Cliente').val(),
+                        inicio: formatDate2($("#inicial").val()),
+                        fin: formatDate2($("#final").val()),
+                        ValSeleccionado: $("#Seleccion").val(),
+                        Dato: $("#OC").val(),
+                    },
+                    success: function (Data) {
+                        $("#ContenedorablaDatos").empty();
+                        $("#ContenedorablaDatos").append(Data.dataDetalle);
+                        $('#table_busqueda_sku').empty();
+                        $('#BotonProductos').empty();
+                        $('#PvcRotulo').empty();
+                        $('#BotonRotuloD').empty();
+                        ModalProcesandoHiden();
+                    },
+                    error: function () {
+                        alert("Error");
+                        ModalProcesandoHiden();
+                    }
+                });
+
+            }
+        }
+    });
+
+</script>
+
+<!--FUNCIONES-->
+<script>
+
+    function CargarCliente(idzona, idasesor) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "../Busqueda/SelectCliente",
+            data: { idzona: idzona, idasesor: idasesor },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#Cliente').empty();
+                $('#Cliente').append(data);
+            }
+            , error: function (error) {
+                alert("Error al Cargar Registros");
+            }
+        })
+    }
+    function formatDate2(Fecha) {
+        var from = Fecha.split("/")
+        var f = parseInt(from[2] + "" + from[1] + "" + from[0])
+        return f
+    }
+    function CargarOC(Cliente, inicio, fin) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectOC",
+            data: {
+                Cliente: Cliente,
+                inicio: inicio,
+                fin: fin
+            },
+            success: function (data) {
+                $('#OC').empty();
+                $('#OC').append(data);
+                ModalProcesandoHiden();
+            },
+            error: function (data) {
+                alert("Error");
+                ModalProcesandoHiden();
+            }
+        });
+    }
+    function CargarPVCR(Cliente, inicio, fin) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectPVCRemisiones",
+            data: {
+                Cliente: Cliente,
+                inicio: inicio,
+                fin: fin
+            },
+            success: function (data) {
+                $('#OC').empty();
+                $('#OC').append(data);
+                ModalProcesandoHiden();
+            },
+            error: function (data) {
+                alert("Error");
+                ModalProcesandoHiden();
+            }
+        });
+    }
+
+</script>
+
+<script>
+    ModalProcesandoHiden();
+</script>

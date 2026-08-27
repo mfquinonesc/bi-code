@@ -1,0 +1,260 @@
+﻿@using BI_REYMON.Utilidades
+
+@{
+
+    Layout = null;
+    int auto = 1;
+    string clase = "";
+    decimal valor = 0;
+    decimal? porcentaje = 0;
+
+}
+
+<!--Tabla-->
+<div id="tablePedido">
+    <table id="tbl1" class="table " style="width:100%;">
+        <thead>
+            <tr>
+                <th style="width: 10px; text-align:center; vertical-align:middle; ">N°</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle; ">Fecha</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle; ">Pedido</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle;">Cliente</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle; ">EMP</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle; ">CAL</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle; ">Punto de envio</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle; ">Fecha Entrega</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle; ">SKU</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle; ">CantPed</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle; ">% Alistado</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle; ">Estado</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle; ">Valor pedido</th>
+                <th style="width: 10%; text-align: center; vertical-align: middle;">Facturación</th>
+            </tr>
+
+            <tr style=" background-color: #D6EAF8 ; ">
+                <td colspan="9" style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+                <td style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+                <td style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+                <td colspan="1" style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+                <td style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+                <td style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+            </tr>
+
+        </thead>
+        <tfoot>
+            <tr>
+                @for (int i = 1; i <= 14; i++)
+                {
+                    <td style="border-bottom: 1px solid; text-align: center; vertical-align: middle;"></td>
+                }
+            </tr>
+        </tfoot>
+        <tbody>
+            @foreach (TablaPedidos y in ViewBag.GraficaMensual241)
+            {
+                <tr>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@auto</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@string.Format("{0:dd/MM/yy}", y.fecha)</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle; ">@y.Pedido</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;" id="w">@y.ClienteP</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@y.EMP</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@y.calcli</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;" id="w">@y.nombre_punto</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@string.Format("{0:dd/MM/yy}", y.fechaEntrega)</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@y.SKU</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@(y.Cantidad != 0 ? String.Format("{0:###,0.}", y.Cantidad) : "0")</td>
+                    @{
+
+                        if (y.cnt_FAC != 0)
+                        {
+                            valor = Math.Truncate((decimal)(y.cnt_WMS / (y.Cantidad + y.cnt_WMS)) * 100);
+
+                            if (valor <= (decimal)90)
+                            {
+                                clase = "danger";
+                            }
+                            else if (valor >= (decimal)90)
+                            {
+                                clase = "success";
+                            }
+                        }
+                        else
+                        {
+                            valor = Math.Truncate((decimal)(y.cnt_WMS / (y.Cantidad)) * 100);
+
+                            if (valor <= (decimal)90)
+                            {
+                                clase = "danger";
+                            }
+                            else if (valor >= (decimal)90)
+                            {
+                                clase = "success";
+                            }
+                        }
+                    }
+                    @{decimal asd = ((Math.Truncate((decimal)(y.cnt_WMS / (y.Cantidad + y.cnt_WMS) * 100)))); }
+                    @if (y.cnt_FAC != 0)
+                    {
+                        <td title="Cantidad Alistada: @string.Format("{0:###,0.}",y.cnt_rem)" class="@clase" style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@((y.cnt_WMS / (y.Cantidad + y.cnt_WMS) * 100) != 0 ? String.Format("{0:0.##} %", Math.Truncate((decimal)(y.cnt_WMS / (y.Cantidad + y.cnt_WMS) * 100))) : "0 %")</td>
+                        porcentaje = (y.cnt_WMS / (y.Cantidad + y.cnt_WMS) * 100);
+                    }
+                    else
+                    {
+                        <td title="Cantidad Alistada: @string.Format("{0:###,0.}",y.cnt_rem)" class="@clase" style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@((y.cnt_WMS / y.Cantidad) * 100 != 0 ? String.Format("{0:0.##} %", Math.Truncate((decimal)(y.cnt_WMS / (y.Cantidad)) * 100)) : "0 %")</td>
+                        porcentaje = (y.cnt_WMS / y.Cantidad) * 100;
+                    }
+                    @if (y.ESTADO == "Aprobado" && porcentaje > 0)
+                    {
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">Remisionado</td>
+                    }
+                    else
+                    {
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@y.ESTADO</td>
+                    }
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle; " id="w">@String.Format("${0:###,0.}", y.valor)</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle; " id="w">@y.dias_fac</td>
+
+                </tr>
+
+                auto++;
+            }
+        </tbody>
+    </table>
+</div>
+
+<!--DataTable-->
+<script>
+
+    $('#tbl1 tfoot tr td').each(function () {
+        var title = $(this).text();
+        var title = $(this).text();
+        var width = 'width: 100%;';
+        var id = '';
+        $(this).html('<input type="text" style="' + width + '" ' + id + ' placeholder="Buscar ' + title + '" />');
+    });
+    var datatable = $('#tbl1').DataTable({
+        "footerCallback": function (row, data, start, end) {
+            var api = this.api(), data;
+
+            // Remove the formatting to get integer data for summation
+            var intVal = function (i) {
+                return typeof i === 'string' ?
+                    i.replace(/[\$,.%<div class="b"></div>]/g, '') * 1 :
+                    typeof i === 'number' ?
+                        i : 0;
+            };
+            /*Total over all pages*/
+            total9 = api
+                .column(9)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            total10 = api
+                .column(10)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            total12 = api
+                .column(12)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            total13 = api
+                .column(13)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            /*Total over this page*/
+            pageTotal9 = api
+                .column(9, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            pageTotal10 = api
+                .column(10, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+            pageTotal12 = api
+                .column(12, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+            pageTotal13 = api
+                .column(13, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            // Update Thead
+            var Roww10 = ((parseFloat(pageTotal10 / $("#tbl1").DataTable().rows({ filter: 'applied' }).nodes().length)).toFixed() > 0)
+                ? parseFloat(pageTotal10 / $("#tbl1").DataTable().rows({ filter: 'applied' }).nodes().length).toFixed()
+                : (0);
+
+            this.api().context[0].aoHeader[1][0].cell.innerHTML = ('<strong>' + 'TOTAL:' + '</strong>');
+            this.api().context[0].aoHeader[1][9].cell.innerHTML = ('<strong>' + '' + KeyUp_FormatoModena(pageTotal9) + '' + '</strong>');
+            this.api().context[0].aoHeader[1][10].cell.innerHTML = ('<strong>' + '' + Roww10 + '%' + '</strong>');
+            this.api().context[0].aoHeader[1][12].cell.innerHTML = ('<strong>' + '$' + KeyUp_FormatoModena(pageTotal12) + '</strong>');
+            this.api().context[0].aoHeader[1][13].cell.innerHTML = ('<strong>' + '' + KeyUp_FormatoModena(pageTotal13) + '</strong>');
+
+        },
+        "dom": 'lrtp',
+        "order": [[0, "asc"]],
+        'orderCellsTop': true,
+        'fixedHeader': true,
+        "searching": true,
+        "bFilter": true,
+        "language": {
+            "decimal": ",",
+            "thousands": ".",
+            "sProcessing": "Procesando...",
+            "sLengthMenu": "Mostrar _MENU_ registros",
+            "sZeroRecords": "No se encontraron resultados",
+            "sEmptyTable": "Ningún dato disponible en esta tabla",
+            "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+            "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+            "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+            "sInfoPostFix": "",
+            "sSearch": "Buscar:",
+            "sUrl": "",
+            "sInfoThousands": ",",
+            "sLoadingRecords": "Cargando...",
+            "oPaginate": {
+                "sFirst": "Primero",
+                "sLast": "Último",
+                "sNext": "Siguiente",
+                "sPrevious": "Anterior"
+            },
+            "oAria": {
+                "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+            }
+        },
+        "lengthMenu": [[10, 50, 100, -1], [10, 50, 100, "Todos"]],
+        "iDisplayLength": -1
+    });
+    datatable.columns().every(function () {
+        var that = this;
+        $('input', this.footer()).on('keyup change', function () {
+            if (that.search() !== this.value) {
+                that
+                    .search(this.value)
+                    .draw();
+            }
+        });
+    });
+
+</script>

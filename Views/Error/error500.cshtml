@@ -1,0 +1,87 @@
+﻿
+
+
+@{
+    ViewBag.Title = "http500";
+    //Layout = null;
+}
+
+<style>
+
+    .page_500 {
+        padding: 40px 0;
+        background: #fff;
+        font-family: 'Arvo', serif;
+    }
+
+        .page_500 img {
+            width: 100%;
+        }
+
+    .scrollable-image {
+        max-width: 100%;
+        height: 400px;
+        object-fit: contain; /* Ajusta la imagen sin distorsionarla */
+        white-space: nowrap; /* Evita el salto de línea */
+        overflow-x: auto; /* Permite el desplazamiento horizontal */
+    }
+
+    @@media (max-width: 768px) { /* Estilos para dispositivos móviles */
+        .scrollable-image {
+            height: auto; /* Ajusta la altura automáticamente */
+        }
+    }
+
+    .link_500 {
+        color: #fff !important;
+        padding: 10px 20px;
+        background: #39ac31;
+        margin: 20px 0;
+        display: inline-block;
+    }
+
+    .contant_box_500 {
+        vertical-align: middle;
+        text-align: center;
+    }
+</style>
+
+<section class="page_500">
+    <div class="container">
+        <div class="row">
+            <div style="overflow-y: hidden; overflow-x: auto;">
+                <img src="/Content/img/Error500.gif" class="scrollable-image" alt="Error 500">
+            </div>
+            <div class="contant_box_500">
+                <h3 class="h2" style="color:black">Error Interno Del Servidor</h3>
+                <p style="color:black">Ooops...Parece Que Algo Sali&oacute; Mal</p>
+                <a href="@Url.Action("Index","Inicio")" class="link_500"> Ir AL Home</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="box box-default collapsed-box" style="margin-bottom:5px;">
+    <div class="box-header with-border" style="padding:0;">
+        <small style="color:grey;padding-left:20px;">Error</small>
+        <div class="box-tools pull-right">
+            <button type="button" style="margin-top:-10px" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-plus"></i></button>
+        </div>
+    </div>
+    <div class="box-body" style="display: none;">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="col-md-12" style="padding:0;">
+                    @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+                    {
+                        <p>Detalles del error: @ViewBag.ErrorMessage</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    ModalProcesandoHiden();
+</script>

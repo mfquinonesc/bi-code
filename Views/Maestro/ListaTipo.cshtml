@@ -1,0 +1,111 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    ViewBag.Title = "Lista Tipo";
+}
+<script>
+
+    ModalProcesandoHiden();
+
+
+</script>
+<h3>Lista Tipo</h3>
+<a href="@Url.Action("Tipo","Maestro")">Nuevo +</a>
+</br>
+<div class="row">
+    <div class="col-md-12">
+        <section class="widget">
+            <div id="Encabezado">
+                <table class="table ">
+                    <thead>
+                        <tr style="background-color:#99CCFF;">
+                            <th></th>
+                            <th width='30%'>Nombre</th>
+                            <th width='20%'>Descripcion</th>
+                            <th width='20%'>Agrupacion</th>
+                            <th width='20%'>Usuario Creacion</th>
+                            <th width='20%'>Fecha Creacion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Tipo item in ViewBag.lista)
+                        {
+                            <tr>
+                                <td>
+                                    <a href="@Url.Action("Tipo","Maestro",new { @rowId = item.RowID })">Ver</a>
+                                </td>
+                                <td>@item.Nombre</td>
+                                <td>@item.Descripcion</td>
+                                <td>@item.Agrupacion.Nombre</td>
+                                <td>@item.UsuarioCreacion</td>
+                                <td>@item.FechaCreacion</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (Menu item in ViewBag.me)
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+}
+
+<script>
+
+    $('Table').dataTable({
+        "language": {
+            "paginate": {
+                "previous": "Anterior",
+                "next": "Siguiente",
+            },
+            "info": "Mostrando página _PAGE_ de _PAGES_",
+            "infoEmpty": "No existen registros para presentar",
+            "emptyTable": "Sin información disponible en la tabla",
+            "lengthMenu": "Ver _MENU_ registros",
+            "search": "Buscar:",
+            "sInfoFiltered": "(filtrado de _MAX_ registros totales)",
+        },
+        "lengthMenu": [[20, 50, 100, -1], [20, 50, 100, "Todos"]],
+        "iDisplayLength": 20
+    });
+
+</script>
+<script>
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "última Actualización:&nbsp;" + fe;
+    })
+    $(document).ready(function () {
+        $('select').select2({
+            required: true
+        });
+    })
+
+</script>

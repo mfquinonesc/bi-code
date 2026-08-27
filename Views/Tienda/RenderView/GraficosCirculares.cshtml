@@ -1,0 +1,208 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@{
+    Layout = null;
+}
+
+@{
+    List<Top_Ventas> top_Ventas = ViewBag.top_Ventas;
+    decimal TotalPromedio = (decimal)(top_Ventas.Where(x => x.Referencia == "HOMBRE" || x.Referencia == "MUJER" || x.Referencia == "NIÑO" || x.Referencia == "NIÑA" || x.Referencia == "CALCETINES").Sum(x => x.Cant));
+    decimal hombre = top_Ventas.Where(x => x.Referencia == "HOMBRE").Select(x => x.Cant).FirstOrDefault();
+    decimal mujer = top_Ventas.Where(x => x.Referencia == "MUJER").Select(x => x.Cant).FirstOrDefault();
+    decimal nino = top_Ventas.Where(x => x.Referencia == "NIÑO").Select(x => x.Cant).FirstOrDefault();
+    decimal nina = top_Ventas.Where(x => x.Referencia == "NIÑA").Select(x => x.Cant).FirstOrDefault();
+    decimal calcetines = top_Ventas.Where(x => x.Referencia == "CALCETINES").Select(x => x.Cant).FirstOrDefault();
+
+    //Control Division Por Cero..
+    decimal PorcentajeHombre = (hombre != 0 && TotalPromedio != 0) ? ((hombre / TotalPromedio) * 100) : (0);
+    decimal PorcentajeMujer = (mujer != 0 && TotalPromedio != 0) ? ((mujer / TotalPromedio) * 100) : (0);
+    decimal PorcentajeNino = (nino != 0 && TotalPromedio != 0) ? ((nino / TotalPromedio) * 100) : (0);
+    decimal PorcentajeNina = (nina != 0 && TotalPromedio != 0) ? ((nina / TotalPromedio) * 100) : (0);
+    decimal PorcentajeCalcetines = (calcetines != 0 && TotalPromedio != 0) ? ((calcetines / TotalPromedio) * 100) : (0);
+
+    string DecimalHombre = PorcentajeHombre.ToString("0.##");
+    string DecimalMujer = PorcentajeMujer.ToString("0.##");
+    string DecimalNino = PorcentajeNino.ToString("0.##");
+    string DecimalNina = PorcentajeNina.ToString("0.##");
+    string DecimalCalcetines = PorcentajeCalcetines.ToString("0.##");
+
+}
+
+<style>
+
+    #porcent1 {
+        --p: @String.Format("{0:###,0.}", PorcentajeHombre);
+        --c: #203862;
+    }
+
+    #porcent2 {
+        --p: @String.Format("{0:###,0.}", PorcentajeMujer);
+        --c: #FF0066;
+    }
+
+    #porcent3 {
+        --p: @String.Format("{0:###,0.}", PorcentajeNino);
+        --c: #4472C4;
+    }
+
+    #porcent4 {
+        --p: @String.Format("{0:###,0.}", PorcentajeNina);
+        --c: #FF99CC;
+    }
+
+    #porcent5 {
+        --p: @String.Format("{0:###,0.}", PorcentajeCalcetines);
+        --c: #ED7D31;
+    }
+</style>
+
+<!--Grafico Circular HOMBRE-->
+<div class="col-md-4 col-sm-12 col-xs-12 col-md-offset-3" style="margin-bottom: 15px; height: 240px; width: 200px; padding: 5px; margin:12px">
+    <div style="border:2px solid #E7E7E7">
+        <div style="text-align:center; background-color:#EBEBEB">
+            <strong>
+                <span class="texto1" style="font-size: 15px !important; color: #203862; font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 600; ">
+                    <i class="fa fa-mars" aria-hidden="true"></i> Hombre
+                </span>
+            </strong>
+        </div>
+        <div id="chartdiv">
+            <div class="col-md-12 text-center">
+                <div class="pie animate" id="porcent1"> @String.Format("{0:###,0.}%", DecimalHombre)</div>
+            </div>
+        </div>
+
+        <table style="border-top:1px solid #E7E7E7; margin-top:3px; width:100% ">
+            <tbody>
+                <tr>
+                    <td style="text-align:center;padding-right:0px;"><strong style="font-size:14px;" class="texto">VAL</strong></td>
+                    <td style="background-color: #EBEBEB; padding-right: 0px; text-align: center"><strong style="font-size:14px;" class="texto">@String.Format(" {0:###,0.}", top_Ventas.Where(x => x.Referencia == "HOMBRE").Select(x => x.Val).FirstOrDefault())</strong></td>
+                </tr>
+                <tr>
+                    <td style="text-align:center; padding-right: 0px;"><strong style="font-size:14px;" class="texto">CANT</strong></td>
+                    <td style="background-color: #EBEBEB; padding-right: 0px; text-align: center"><strong style="font-size:14px;" class="texto">@String.Format(" {0:###,0.}", hombre)</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!--Grafico Circular MUJER-->
+<div class="col-md-4 col-sm-12 col-xs-12 col-md-offset-3" style="margin-bottom: 15px; height: 240px; width: 200px; padding: 5px; margin:12px">
+    <div style="border:2px solid #E7E7E7">
+        <div style="text-align:center; background-color:#EBEBEB">
+            <strong>
+                <span class="texto1" style="font-size: 15px !important; color: #FF0066; font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 600;">
+                    <i class="fa fa-venus" aria-hidden="true"></i> Mujer
+                </span>
+            </strong>
+        </div>
+        <div id="chartdiv">
+            <div class="col-md-12">
+                <div class="pie animate" id="porcent2"> @String.Format("{0:###,0.}%", DecimalMujer)</div>
+            </div>
+        </div>
+        <table style="border-top:1px solid #E7E7E7; margin-top:3px; width:100% ">
+            <tbody>
+                <tr>
+                    <td style="text-align:center;padding-right:0px;"><strong style="font-size:14px;" class="texto">VAL</strong></td>
+                    <td style="background-color: #EBEBEB; padding-right: 0px; text-align: center"><strong style="font-size:14px;" class="texto">@String.Format(" {0:###,0.}", top_Ventas.Where(x => x.Referencia == "MUJER").Select(x => x.Val).FirstOrDefault())</strong></td>
+                </tr>
+                <tr>
+                    <td style="text-align:center; padding-right: 0px;"><strong style="font-size:14px;" class="texto">CANT</strong></td>
+                    <td style="background-color: #EBEBEB; padding-right: 0px; text-align: center"><strong style="font-size:14px;" class="texto">@String.Format(" {0:###,0.}", mujer)</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!--Grafico Circular NIÑO-->
+<div class="col-md-4 col-sm-12 col-xs-12 col-md-offset-3" style="margin-bottom: 15px; height: 240px; width: 200px; padding: 5px; margin:12px">
+    <div style="border:2px solid #E7E7E7">
+        <div style="text-align:center; background-color:#EBEBEB">
+            <strong>
+                <span class="texto1" style="font-size: 15px !important; color: #4472C4; font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 600;">
+                    <i class="fa fa-mars" aria-hidden="true"></i> Niño
+                </span>
+            </strong>
+        </div>
+        <div id="chartdiv">
+            <div class="col-md-12">
+                <div class="pie animate" id="porcent3"> @String.Format("{0:###,0.}%", DecimalNino)</div>
+            </div>
+        </div>
+        <table style="border-top:1px solid #E7E7E7; margin-top:3px; width:100% ">
+            <tbody>
+                <tr>
+                    <td style="text-align:center;padding-right:0px;"><strong style="font-size:14px;" class="texto">VAL</strong></td>
+                    <td style="background-color: #EBEBEB; padding-right: 0px; text-align: center"><strong style="font-size:14px;" class="texto">@String.Format(" {0:###,0.}", top_Ventas.Where(x => x.Referencia == "NIÑO").Select(x => x.Val).FirstOrDefault())</strong></td>
+                </tr>
+                <tr>
+                    <td style="text-align:center; padding-right: 0px;"><strong style="font-size:14px;" class="texto">CANT</strong></td>
+                    <td style="background-color: #EBEBEB; padding-right: 0px; text-align: center"><strong style="font-size:14px;" class="texto">@String.Format(" {0:###,0.}", nino)</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!--Grafico Circular NIÑA-->
+<div class="col-md-4 col-sm-12 col-xs-12 col-md-offset-3" style="margin-bottom: 15px; height: 240px; width: 200px; padding: 5px; margin:12px">
+    <div style="border:2px solid #E7E7E7">
+        <div style="text-align:center; background-color:#EBEBEB">
+            <strong>
+                <span class="texto1" style="font-size: 15px !important; color: #FF99CC; font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 600; ">
+                    <i class="fa fa-venus" aria-hidden="true"></i> Niña
+                </span>
+            </strong>
+        </div>
+        <div id="chartdiv">
+            <div class="col-md-12">
+                <div class="pie animate" id="porcent4"> @String.Format("{0:###,0.}%", DecimalNina)</div>
+            </div>
+        </div>
+        <table style="border-top:1px solid #E7E7E7; margin-top:3px; width:100% ">
+            <tbody>
+                <tr>
+                    <td style="text-align:center;padding-right:0px;"><strong style="font-size:14px;" class="texto">VAL</strong></td>
+                    <td style="background-color: #EBEBEB; padding-right: 0px; text-align: center"><strong style="font-size:14px;" class="texto">@String.Format(" {0:###,0.}", top_Ventas.Where(x => x.Referencia == "NIÑA").Select(x => x.Val).FirstOrDefault())</strong></td>
+                </tr>
+                <tr>
+                    <td style="text-align:center; padding-right: 0px;"><strong style="font-size:14px;" class="texto">CANT</strong></td>
+                    <td style="background-color: #EBEBEB; padding-right: 0px; text-align: center"><strong style="font-size:14px;" class="texto">@String.Format(" {0:###,0.}", nina)</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!--Grafico Circular CALCETINES-->
+<div class="col-md-4 col-sm-12 col-xs-12 col-md-offset-3" style="margin-bottom: 15px; height: 240px; width: 200px; padding: 5px; margin:12px">
+    <div style="border:2px solid #E7E7E7">
+        <div style="text-align:center; background-color:#EBEBEB">
+            <strong>
+                <span class="texto1" style="font-size: 15px !important; color: #ED7D31; font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 600;">
+                    <i class="fa fa-venus-mars" aria-hidden="true"></i> Calcetines
+                </span>
+            </strong>
+        </div>
+        <div id="chartdiv">
+            <div class="col-md-12">
+                <div class="pie animate" id="porcent5"> @String.Format("{0:###,0.}%", DecimalCalcetines)</div>
+            </div>
+        </div>
+        <table style="border-top:1px solid #E7E7E7; margin-top:3px; width:100% ">
+            <tbody>
+                <tr>
+                    <td style="text-align:center;padding-right:0px;"><strong style="font-size:14px;" class="texto">VAL</strong></td>
+                    <td style="background-color: #EBEBEB; padding-right: 0px; text-align: center"><strong style="font-size:14px;" class="texto">@String.Format(" {0:###,0.}", top_Ventas.Where(x => x.Referencia == "CALCETINES").Select(x => x.Val).FirstOrDefault())</strong></td>
+                </tr>
+                <tr>
+                    <td style="text-align:center; padding-right: 0px;"><strong style="font-size:14px;" class="texto">CANT</strong></td>
+                    <td style="background-color: #EBEBEB; padding-right: 0px; text-align: center"><strong style="font-size:14px;" class="texto">@String.Format(" {0:###,0.}", calcetines)</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

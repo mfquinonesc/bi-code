@@ -1,0 +1,133 @@
+﻿@model List<BI_REYMON.Models.BI_REYMON.Documentos>
+@{
+    ViewBag.Title = "Modal";
+    Layout = null;
+    DateTime Fecha = DateTime.Now;
+}
+<style>
+    .ColorFondoEncabezado {
+        background-color: dimgrey;
+    }
+
+    .ColorFondoEncabezadoClaro {
+        background-color: gray;
+    }
+</style>
+
+<style>
+    #Tabla tr th {
+        padding: 3px 3px;
+        border-color: gainsboro;
+    }
+
+    #Tabla tr td {
+        padding: 3px 3px;
+        border-color: gainsboro;
+    }
+
+    #Tabla {
+        border-color: gainsboro;
+    }
+
+    body {
+        font-family: Arial;
+    }
+</style>
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <a id="Exportar4" style="float:right;margin-top: 8px;" class="btn btn-sm btn-success">Exportar</a>
+    <h3 class="modal-title" id="myModalLabel">@ViewBag.Nombre - @ViewBag.Periodo</h3>
+</div>
+<div class="modal-body">
+
+    <div class="table" style="overflow:auto;height:570px">
+        <table class="table table-responsive table-bordered" id="TablaPuntos">
+            <thead>
+                <tr class="ColorFondoEncabezado">
+                    <th style="color:white;text-align:center">#</th>
+                    <th style="color:white;text-align:center">DOCUMENTO</th>
+                    <th style="color:white;text-align:center">CLIENTE</th>
+                    <th style="color:white;text-align:center">VALOR</th>
+
+                </tr>
+            </thead>
+            <tr class="ColorFondoEncabezadoClaro">
+                <th colspan="3" style="color:white;text-align:center">TOTAL @ViewBag.Nombre:</th>
+                <th style="color:white;text-align:center">@String.Format("$ {0:###,0.}", Model.Sum(X => X.VALOR))</th>
+            </tr>
+            <tbody>
+                @{
+                    int i = 0;
+                }
+                @foreach (BI_REYMON.Models.BI_REYMON.Documentos reg in Model)
+
+                {
+                    i++;
+
+                    <tr>
+                        <td style="text-align:center">@i</td>
+                        <td style="text-align:center">@reg.DOCUMENTO</td>
+                        <td style="text-align:center">@reg.CLIENTE</td>
+                        <td style="text-align:center">@String.Format("$ {0:###,0.}", reg.VALOR)</td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+
+
+    var tableToExcel4 = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+            var header = $("#TablaPuntos thead").find("tr");
+            tab_text += "<tr bgcolor='#87AFC6'>" + header[0].innerHTML + "</tr>";
+            /* tab_text += "<tr bgcolor='#87AFC6'>" + header[1].innerHTML + "</tr>";*/
+            var rows = $("#TablaPuntos tbody tr");
+
+
+            for (j = 0; j < rows.length; j++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+            }
+
+            var rowsf = $("#TablaPuntos tfoot tr");
+
+
+            for (s = 0; s < rowsf.length; s++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rowsf[s].innerHTML + "</tr>";
+            }
+
+            tab_text = tab_text + "</table>";
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    })()
+     var MES = @Html.Raw(Json.Encode(@ViewBag.Periodo));
+    var CO = @Html.Raw(Json.Encode(@ViewBag.CO));
+    var NOMBRE = @Html.Raw(Json.Encode(@ViewBag.Nombre));
+    $("#Exportar4").click(function () {
+        var NombreArchivo = NOMBRE + "-" + MES + "-" + CO;
+        var blobURL = tableToExcel4('TablaPuntos', MES);
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+
+    });
+</script>
+
+<script>
+    ModalProcesandoHiden();
+</script>
+

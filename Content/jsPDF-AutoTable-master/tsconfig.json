@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "strictNullChecks": false,
+    "target": "ES5",
+    "outDir": "./dist",
+    "sourceMap": true
+  },
+  "include": [ "src/**/*" ],
+  "exclude": [ "node_modules", ".vscode" ],
+  "typeRoots": "../node_modules/@types"
+}
+  
+ 

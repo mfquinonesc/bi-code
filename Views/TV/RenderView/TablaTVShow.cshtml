@@ -1,0 +1,68 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    Layout = null;
+}
+
+@using System.Globalization
+
+
+<table id="tabla" class="table table-lg table-responsive">
+    <thead>
+        <tr style="background-color:#99CCFF">
+            <th>Duracion</th>
+            <th>Secuencia</th>
+            <th>Tipo</th>
+            <th>URL</th>
+            <th>Accion</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (DetalleTVShow reg in ViewBag.ListadoTVSHOW)
+        {
+            <tr>
+                <td>@reg.Duracion</td>
+                <td>@reg.Secuencia</td>
+                <td>@reg.Tipo.Nombre</td>
+                @if (reg.Tipo.Nombre == "Video LOCAL")
+                {
+                    @*<td><a href="https://www.youtube.com/embed/@reg.URL?autoplay=1" target="_blank">https://www.youtube.com/embed/@reg.URL?autoplay=1</a></td>*@
+                    <td><a href="~/Recursos/Video/@reg.URL" target="_blank">@reg.URL</a></td>
+                }
+                else if (reg.Tipo.Nombre == "Video YOUTUBE")
+                {
+                    <td><a href="https://www.youtube.com/embed/@reg.URL?autoplay=1" target="_blank">https://www.youtube.com/embed/@reg.URL?autoplay=1</a></td>
+
+                }
+                else
+                {
+                    <td><a href="@reg.URL" target="_blank">@reg.URL</a></td>
+                }
+
+                <td>
+                    <button type="button" onclick="CargarInfoRegistro(@reg.RowID)" class="btn btn-primary">Editar</button>
+                    <button type="button" class="btn btn-danger" onclick="EliminarRegistro(@reg.RowID)">Eliminar</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!--TABLA PROYECCION RECAUDO ZONA-->
+<script>
+    $('Table').dataTable({
+        "language": {
+            "paginate": {
+                "previous": "Anterior",
+                "next": "Siguiente",
+            },
+            "info": "Mostrando página _PAGE_ de _PAGES_",
+            "infoEmpty": "No existen registros para presentar",
+            "emptyTable": "Sin información disponible en la tabla",
+            "lengthMenu": "Ver _MENU_ registros",
+            "search": "Buscar:",
+            "sInfoFiltered": "(filtrado de _MAX_ registros totales)",
+        }
+    });
+</script>

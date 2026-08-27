@@ -1,0 +1,325 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@{
+    ViewBag.Title = "InfoZonas";
+    Layout = null;
+    string preven = " ";
+    string preped = " ";
+    string mes = DateTime.Now.ToString("MM");
+    int periodo = int.Parse(String.Format(ViewBag.fe + mes));
+
+    //PENULTIMA TOTALES
+    List<decimal?> TotalPresupuesto = new List<decimal?>();
+    List<decimal?> TotalPedido = new List<decimal?>();
+    List<decimal?> TotalFacturado = new List<decimal?>();
+    List<decimal?> TotalDevolucion = new List<decimal?>();
+    List<decimal?> TotalDescuentos = new List<decimal?>();
+    List<decimal?> TotalReal = new List<decimal?>();
+    List<decimal?> TotalNeta = new List<decimal?>();
+    List<decimal?> TotalPedCons = new List<decimal?>();
+    List<decimal?> TotalVentas = new List<decimal?>();
+
+    //ULTIMAS TOTALES
+    List<decimal?> AcumPresupuesto = new List<decimal?>();
+    List<decimal?> AcumPedido = new List<decimal?>();
+    List<decimal?> AcumFacturado = new List<decimal?>();
+    List<decimal?> AcumDevolucion = new List<decimal?>();
+    List<decimal?> AcumDescuentos = new List<decimal?>();
+    List<decimal?> AcumReal = new List<decimal?>();
+    List<decimal?> AcumNeto = new List<decimal?>();
+    List<decimal?> AcumPedCons = new List<decimal?>();
+    List<decimal?> AcumVentas = new List<decimal?>();
+
+
+    List<VentasMesZonas> lis = new List<VentasMesZonas>();
+
+
+    lis = ViewBag.ListZona;
+
+
+}
+
+<Style>
+    * {
+        font-family: Calibri;
+    }
+
+    #tablazonas tr th {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #tablazonas tr td {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #tablazonas {
+        border-color: gray;
+    }
+
+    #tablaAsesores1 tr th {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #tablaAsesores1 tr td {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #tablaAsesores1 {
+        border-color: gray;
+    }
+</Style>
+
+<table class="table table-bordered  table-lg mt-lg mb-0" id="tablazonas" style="font-size: 12px; font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; vertical-align: middle; text-align:center">
+    <thead>
+        <tr>
+            <th colspan="9" style="vertical-align:middle; text-align:center;background-color:dimgrey;color:white;">CONSOLIDADO DE VENTAS</th>
+            <th colspan="3" style="vertical-align:middle; text-align:center;"><input style="vertical-align:middle; text-align:center;background-color:dimgrey;color:white;" type="button" id="botonocultamuestra" value="2+" /></th>
+
+        </tr>
+        <tr style="text-align-last:center;color:#222d32;">
+            <th style="text-align: center;">MES</th>
+            <th style="text-align: center;">PRESUPUESTO</th>
+            <th style="text-align: center;">PEDIDO</th>
+            <th style="text-align: center;">%</th>
+            <th style="text-align: center;">FACTURADO</th>
+            <th style="text-align: center;">DEVOLUCIÓN</th>
+            <th style="text-align: center;">DESCUENTOS</th>
+            <th style="text-align: center;">REAL</th>
+            <th style="text-align: center;">NETO</th>
+            <th style="text-align: center;">%</th>
+            <th class="divocultamuestra" style="text-align: center; display: none;">PEDIDOS-CONS</th>
+            <th class="divocultamuestra" style="text-align: center; display: none;">VENTAS</th>
+        </tr>
+    </thead>
+    <tbody class="datosTabla" style="background-color:white;">
+
+        @foreach (var item in lis)
+        {
+            decimal? descuento = 0;
+            if (item.NotasInt > 0)
+            {
+                descuento = item.NotasInt * (-1);
+            }
+
+            decimal? REAL = item.Factura - item.Devolucion;
+            decimal? NETO = REAL + descuento;
+            decimal? porcent1 = 0;
+            decimal? porcent2 = 0;
+            if (item.Presupuesto != 0) { porcent1 = (item.Pedido / item.Presupuesto) * 100; porcent2 = (NETO / item.Presupuesto) * 100; }
+
+            if (item.Periodo <= (periodo - 1))
+            {
+                AcumPresupuesto.Add(item.Presupuesto); AcumPedido.Add(item.Pedido); AcumFacturado.Add(item.Factura); AcumDevolucion.Add(item.Devolucion);
+                AcumDescuentos.Add(item.NotasInt); AcumNeto.Add(NETO); AcumReal.Add(REAL); AcumPedCons.Add(item.PedidoCons); AcumVentas.Add(item.VentasCons);
+            }
+
+            TotalPresupuesto.Add(item.Presupuesto); TotalPedido.Add(item.Pedido); TotalFacturado.Add(item.Factura);
+            TotalDevolucion.Add(item.Devolucion); TotalDescuentos.Add(item.NotasInt); TotalReal.Add(REAL); TotalNeta.Add(NETO);
+            TotalPedCons.Add(item.PedidoCons); TotalVentas.Add(item.VentasCons);
+
+            if (porcent1 <= 70) { preven = "danger"; } else if (porcent1 >= 90) { preven = "success"; } else { preven = "warning"; }
+            if (porcent2 <= 70) { preped = "danger"; } else if (porcent2 >= 90) { preped = "success"; } else { preped = "warning"; }
+        <tr>
+            <th class="text-xs-left" style="vertical-align:middle; text-align:center;">@item.Rmonth</th>
+            <td>@String.Format("${0:###,0.}", item.Presupuesto)</td>
+
+            @if (ViewBag.zona == "")
+            {
+                <td>@String.Format("${0:###,0.}", item.Pedido)</td>
+            }
+            else
+            {
+                string direccion = "../Comercial/ModalPedido?Periodo=" + item.Periodo + "&CO=" + item.Zona;
+                <td><a href=@direccion target="_blank"> @String.Format("${0:###,0.}", item.Pedido) </a></td>
+            }
+
+            <td class="@preven" style="text-align:center">@String.Format("{0:###,0.}%", porcent1)</td>
+            @if (ViewBag.zona == "")
+            {
+                <td> @String.Format("${0:###,0.}", item.Factura)</td>
+                <td>@String.Format("${0:###,0.}", item.Devolucion * -1)</td>
+                <td>@String.Format("${0:###,0.}", descuento)</td>
+            }
+            else
+            {
+                if (item.Factura <= 0)
+                {
+                    <td> @String.Format("${0:###,0.}", item.Factura)</td>
+                }
+                else
+                {
+                    <td onclick="Javascript: LoadModalFactura( 1,@item.Periodo, '@item.Zona')"><a> @String.Format("${0:###,0.}", item.Factura)</a></td>
+
+                }
+
+                if (item.Devolucion * -1 < 0)
+                {
+                    <td onclick="Javascript: LoadModalFactura(2,@item.Periodo,'@item.Zona')"><a>@String.Format("${0:###,0.}", item.Devolucion * -1)</a></td>
+                }
+                else
+                {
+                    <td class="100">@String.Format("${0:###,0.}", item.Devolucion)</td>
+                }
+
+                if (descuento < 0)
+                {
+                    <td onclick="Javascript: LoadModalFactura(3,@item.Periodo,'@item.Zona')"><a>@String.Format("${0:###,0.}", descuento)</a></td>
+                }
+                else
+                {
+                    <td class="100">@String.Format("${0:###,0.}", descuento)</td>
+                }
+
+            }
+            <td>@String.Format("${0:###,0.}", REAL)</td>
+            <td>@String.Format("${0:###,0.}", NETO)</td>
+            <td class="@preped" style="text-align:center">@String.Format("{0:###,0.}%", porcent2)</td>
+
+            @if (ViewBag.zona == "")
+            {
+                <td class="divocultamuestra" style="display:none;">@String.Format("${0:###,0.}", item.PedidoCons)</td>
+                <td class="divocultamuestra" style="display:none;">@String.Format("${0:###,0.}", item.VentasCons)</td>
+            }
+
+            else
+            {
+                if (item.PedidoCons == 0)
+                {
+                    <td class="divocultamuestra" style="display:none;">@String.Format("${0:###,0.}", item.PedidoCons)</td>
+                }
+                else if (item.PedidoCons < 0)
+                {
+                    string direccion2 = "../Comercial/ModalPedidoCons?Periodo=" + item.Periodo + "&CO=" + item.Zona;
+                    <td class="divocultamuestra" style="display:none;"><a href=@direccion2 target="_blank"> @String.Format("${0:###,0.}", item.PedidoCons) </a></td>
+                }
+                else
+                {
+                    string direccion2 = "../Comercial/ModalPedidoCons?Periodo=" + item.Periodo + "&CO=" + item.Zona;
+                    <td class="divocultamuestra" style="display:none;"><a href=@direccion2 target="_blank"> @String.Format("${0:###,0.}", item.PedidoCons) </a></td>
+                }
+
+
+                if (item.VentasCons == 0)
+                {
+                    <td class="divocultamuestra" style="display:none;">@String.Format("${0:###,0.}", item.VentasCons)</td>
+                }
+                else if (item.PedidoCons < 0)
+                {
+                    <td class="divocultamuestra" style="display:none;" onclick="Javascript: LoadModalFactura(4,@item.Periodo,'@item.Zona')"><a>@String.Format("${0:###,0.}", item.VentasCons)</a></td>
+                }
+                else
+                {
+                    <td class="divocultamuestra" style="display:none;" onclick="Javascript: LoadModalFactura(4,@item.Periodo,'@item.Zona')"><a>@String.Format("${0:###,0.}", item.VentasCons)</a></td>
+                }
+
+            }
+
+        </tr>
+        }
+
+    </tbody>
+    <tfoot style="background-color:white;">
+
+        <tr style="font-size:14px;background-color:#E3E5E6;">
+            @{
+                decimal? totalpor1 = 0; decimal? totalpor2 = 0; if (TotalPresupuesto.Sum() != 0 && TotalPresupuesto.Sum() != null) { totalpor1 = (TotalPedido.Sum() / TotalPresupuesto.Sum()) * 100; totalpor2 = (TotalNeta.Sum() / TotalPresupuesto.Sum()) * 100; }
+
+                if (totalpor1 <= 70) { preven = "danger"; } else if (totalpor1 >= 90) { preven = "success"; } else { preven = "warning"; }
+                if (totalpor2 <= 70) { preped = "danger"; } else if (totalpor2 >= 90) { preped = "success"; } else { preped = "warning"; }
+            }
+            <th style="vertical-align:middle; text-align:center;"><strong>TOTAL</strong> </th>
+            <th style="vertical-align:middle; text-align:center;"><strong>@String.Format("${0:###,0.}", TotalPresupuesto.Sum())</strong> </th>
+            <th style="vertical-align:middle; text-align:center;"><strong>@String.Format("${0:###,0.}", TotalPedido.Sum())</strong> </th>
+            <th class="@preven" style="vertical-align:middle; text-align:center;"><strong>@String.Format("{0:###,0.}%", totalpor1)</strong> </th>
+            <th style="vertical-align:middle; text-align:center;"><strong>@String.Format("${0:###,0.}", TotalFacturado.Sum())</strong> </th>
+            <th style="vertical-align:middle; text-align:center;"><strong>@String.Format("${0:###,0.}", TotalDevolucion.Sum() * -1)</strong> </th>
+            <th style="vertical-align:middle; text-align:center;"><strong>@String.Format("${0:###,0.}", TotalDescuentos.Sum())</strong> </th>
+            <th style="vertical-align:middle; text-align:center;"><strong>@String.Format("${0:###,0.}", TotalReal.Sum())</strong> </th>
+            <th style="vertical-align:middle; text-align:center;"><strong>@String.Format("${0:###,0.}", TotalNeta.Sum())</strong> </th>
+            <th class="@preped" style="text-align:center"><strong>@String.Format("{0:###,0.}%", totalpor2)</strong> </th>
+            <th class="divocultamuestra" style="vertical-align:middle; text-align:center; display:none;"><strong>@String.Format("${0:###,0.}", TotalPedCons.Sum())</strong> </th>
+            <th class="divocultamuestra" style="vertical-align:middle; text-align:center; display:none;"><strong>@String.Format("${0:###,0.}", TotalVentas.Sum())</strong> </th>
+
+        </tr>
+
+        <tr style="color:#C0C0C0;">
+            @{
+                decimal? acumpor1 = 0; decimal? acumpor2 = 0; if (AcumPresupuesto.Sum() != 0 && AcumPresupuesto.Sum() != null) { acumpor1 = (AcumPedido.Sum() / AcumPresupuesto.Sum()) * 100; acumpor2 = (AcumNeto.Sum() / AcumPresupuesto.Sum()) * 100; }
+                if (acumpor1 <= 70) { preven = "danger"; } else if (acumpor1 >= 90) { preven = "success"; } else { preven = "warning"; }
+                if (acumpor2 <= 70) { preped = "danger"; } else if (acumpor2 >= 90) { preped = "success"; } else { preped = "warning"; }
+            }
+
+            <td style="color: darkgray; font-weight: 400 "><strong></strong>CORTE A @DateTime.Now.AddMonths(-1).ToString("MMMM").ToUpper() </td>
+            <td style="color: darkgray; font-weight: 400"><strong>@String.Format("${0:###,0.}", AcumPresupuesto.Sum())</strong> </td>
+            <td style="color: darkgray; font-weight: 400"><strong>@String.Format("${0:###,0.}", AcumPedido.Sum())</strong> </td>
+            <td style="color:darkgray;  font-weight:400; text-align:center;" class="@preven"><strong>@String.Format("{0:###,0.}%", acumpor1)</strong> </td>
+            <td style="color: darkgray; font-weight: 400"><strong>@String.Format("${0:###,0.}", AcumFacturado.Sum())</strong> </td>
+            <td style="color: darkgray; font-weight: 400"><strong>@String.Format("${0:###,0.}", AcumDevolucion.Sum() * -1)</strong> </td>
+            <td style="color: darkgray; font-weight: 400"><strong>@String.Format("${0:###,0.}", AcumDescuentos.Sum())</strong> </td>
+            <td style="color: darkgray; font-weight: 400"><strong>@String.Format("${0:###,0.}", AcumReal.Sum())</strong> </td>
+            <td style="color: darkgray; font-weight: 400"><strong>@String.Format("${0:###,0.}", AcumNeto.Sum())</strong> </td>
+            <td style="color: darkgray; text-align: center;" class="@preped"><strong>@String.Format("{0:###,0.}%", acumpor2)</strong></td>
+            <td class="divocultamuestra" style="display:none;color: darkgray; font-weight: 400">@String.Format("${0:###,0.}", AcumPedCons.Sum())</td>
+            <td class="divocultamuestra" style="display:none;color: darkgray; font-weight: 400">@String.Format("${0:###,0.}", AcumVentas.Sum())</td>
+        </tr>
+
+    </tfoot>
+</table>
+
+<script>
+
+    $("#botonocultamuestra").click(function () {
+        $(".divocultamuestra").each(function () {
+            displaying = $(this).css("display");
+            if (displaying == "table-cell") {
+                $('#botonocultamuestra').val("2+")
+                $(this).fadeOut('slow', function () {
+                    $(this).css("display", "none");
+                });
+            } else {
+                $('#botonocultamuestra').val("2-")
+                $(this).fadeIn('slow', function () {
+                    $(this).css("display", "table-cell");
+                });
+            }
+        });
+    });
+
+    $('#tablazonas td').hover(function () {
+        var myId = $(this).attr("id");
+
+        $(" #tablazonas   #" + myId + "").hover(function () {
+
+            $(" #tablazonas tr  ." + myId + "").css("background-color", "#61E8E8");
+
+        });
+        $(" #tablazonas #" + myId + "").on('mouseout', function () {
+            $(" #tablazonas tr ." + myId + "").css("background-color", "white");
+        });
+
+    });
+
+    $("#motivo").on('change', function () {
+        var i = $("#motivo").val();
+        $("#r").val(i);
+        console.log($("#r").val(i));
+        console.log(i);
+    });
+
+    $('#tablazonas td ').mouseover(function () {
+        var my = $(this).attr("id");
+
+        $(" #tablazonas  #" + my + "").mouseover(function () {
+            $("#tablazonas tr ." + my + "").css("background-color", "#61E8E8");
+
+        });
+        $(" #tablazonas   #" + my + "").mouseout(function () {
+            $(" #tablazonas tr ." + my + "").css("background-color", "white");
+        });
+
+    });
+</script>
+

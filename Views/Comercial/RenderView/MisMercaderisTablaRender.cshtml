@@ -1,0 +1,516 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    Layout = null;
+    string filtroAnterior = null;
+    decimal? TotalPED = 0;
+    decimal? TotalPPTO = 0;
+    decimal? TotalVENT = 0;
+    decimal? cumplimiento;
+    string porcentajeFormateado = "";
+    var cumplimientoArray = new decimal[12];
+    var cumplimientoArray2 = new decimal[12];
+    var cumplimientoArray3 = new decimal[12];
+    decimal? Dato1 = null;
+    decimal? Dato2 = null;
+    List<sp_TempCumplimientoXMes_Result> lista = new List<sp_TempCumplimientoXMes_Result>();
+
+}
+
+<!--Estilos Table-->
+<style>
+
+    #myTable tbody tr:hover {
+        background-color: #C2C2C2 !important;
+    }
+
+    #myTable2 tbody tr:hover {
+        background-color: #C2C2C2 !important;
+    }
+</style>
+
+<!--Encabezado Tabla Mis Mercaderistas-->
+<div class="row ">
+    <div class="col-sm-4">
+        <h3 style="font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">Mis Clientes</h3>
+    </div>
+    <div class="col-sm-8">
+        <a id="Exportar2" style="float:right;" class="btn btn-sm btn-success">Exportar</a>
+        <br />
+        <br />
+    </div>
+</div>
+
+<!--Table #1-->
+<div style="overflow-y:hidden;overflow-x:auto ; margin-top: 10px">
+    <table id="myTable" class='table table-bordered table-condensed table-responsive' style="width:100%;font-size:14px;text-align:center;">
+
+        <thead>
+
+            <!--TITULOS-->
+            <tr>
+                <th style="background: #949494; color: #fff; text-align: center; ">CLIENTE</th>
+                <th style="background: #949494; color: #fff; text-align: center; ">ANALISIS</th>
+                <th style="background: #949494; color: #fff; text-align: center; ">ENERO</th>
+                <th style="background: #949494; color: #fff; text-align: center; ">FEBRERO</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">MARZO</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">ABRIL</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">MAYO</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">JUNIO</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">JULIO</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">AGOSTO</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">SEPTIEMBRE</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">OCTUBRE</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">NOVIEMBRE</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">DICIEMBRE</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">TOTAL</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (sp_TempCumplimientoXMes_Result item in ViewBag.CumplimientoMeses)
+            {
+                var TotalCumplimientoMeses = (item.Enero + item.Febrero + item.Marzo + item.Abril + item.Mayo + item.Junio + item.Julio + item.Agosto + item.Septiembre + item.Octubre + item.Noviembre + item.Diciembre);
+
+                if (item.Filtro != filtroAnterior)
+                {
+                    lista = ViewBag.CumplimientoMeses;
+                    decimal contador = lista.Where(x => x.IdFiltro == item.IdFiltro).Count();
+                    contador += 2;
+                    <tr style="border-bottom: 2px solid black">
+                        <td rowspan="@contador" style="font-size: 11px; font-weight: 600; text-align: center; vertical-align: middle;">@item.Filtro</td>
+                    </tr>
+                    filtroAnterior = item.Filtro;
+                }
+
+                <!--FECHA, PED. , PPTO. , VENT. -->
+                <tr>
+                    <td style="text-align: center; ">@item.Tipo</td>
+                    @for (int i = 0; i < 12; i++)
+                    {
+                        <td style="text-align: center; ">@String.Format("${0:###,0.}", item.GetType().GetProperty(new[] { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }[i]).GetValue(item))</td>
+                    }
+                    <td style="text-align: center; ">@String.Format("${0:###,0.}", TotalCumplimientoMeses)</td>
+                </tr>
+
+                <!--CUMP. -->
+                if (item.Tipo == "PPTO.")
+                {
+                    TotalPPTO = TotalCumplimientoMeses;
+                    for (int i = 0; i < 12; i++)
+                    {
+                        Dato1 = (decimal?)item.GetType().GetProperty(new[] { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }[i]).GetValue(item);
+                        cumplimientoArray3[i] = Dato1.HasValue ? Dato1.Value : 0;
+                    }
+                }
+                if (item.Tipo == "VENT.")
+                {
+                    TotalVENT = TotalCumplimientoMeses;
+                    <tr style="border-bottom: 2px solid black">
+                        <td style="text-align: center; ">CUMP.</td>
+                        @{
+                            for (int i = 0; i < 12; i++)
+                            {
+                                Dato2 = (decimal?)item.GetType().GetProperty(new[] { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }[i]).GetValue(item);
+                                if (cumplimientoArray3[i] != 0 && Dato2 != 0)
+                                {
+                                    cumplimiento = Dato2 / cumplimientoArray3[i];
+                                }
+                                else
+                                {
+                                    cumplimiento = 0;
+                                }
+
+                                cumplimientoArray2[i] = cumplimiento ?? 0;
+
+                            }
+                            foreach (double Cump in cumplimientoArray2)
+                            {
+                                <td>
+                                    @{
+                                        porcentajeFormateado = string.Format("{0:0.00%}", Cump - 1);
+                                        if (Cump >= 0.95)
+                                        {
+                                            <div class="a">
+                                                <img class="flechas" title="" src="~/Content/img/arriba.png" />
+                                            </div>
+
+                                            <div class="b" style="display: inline-block;">
+                                                <span style="text-align: center; color:green; ">@porcentajeFormateado</span>
+                                            </div>
+
+                                        }
+                                        else if (Cump <= 0.71)
+                                        {
+                                            <div class="a">
+                                                <img class="flechas" title="" src="~/Content/img/abajo.png" />
+                                            </div>
+
+                                            <div class="b" style="display: inline-block;">
+                                                <span style="text-align: center; color:red; ">@porcentajeFormateado</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="a">
+                                                <img class="flechas" title="" src="~/Content/img/medio.png" />
+                                            </div>
+
+                                            <div class="b" style="display: inline-block;">
+                                                <span style="text-align: center; color: #dccd30; ">@porcentajeFormateado</span>
+                                            </div>
+                                        }
+                                    }
+
+                                </td>
+                            }
+                        }
+
+
+
+                        @{
+                            if (TotalVENT != 0 && TotalPPTO != 0)
+                            {
+                                cumplimiento = TotalVENT / TotalPPTO;
+                            }
+                            else
+                            {
+                                cumplimiento = 0;
+                            }
+                        }
+
+                        <td style="text-align: center; ">
+                            @{
+                                porcentajeFormateado = string.Format("{0:0.00%}", cumplimiento - 1);
+                                if ((double)cumplimiento >= 0.95)
+                                {
+                                    <div class="a">
+                                        <img class="flechas" title="" src="~/Content/img/arriba.png" />
+                                    </div>
+
+                                    <div class="b" style="display: inline-block;">
+                                        <span style="text-align: center; color:green; ">@porcentajeFormateado</span>
+                                    </div>
+
+                                }
+                                else if ((double)cumplimiento <= 0.71)
+                                {
+                                    <div class="a">
+                                        <img class="flechas" title="" src="~/Content/img/abajo.png" />
+                                    </div>
+
+                                    <div class="b" style="display: inline-block;">
+                                        <span style="text-align: center; color:red; ">@porcentajeFormateado</span>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <div class="a">
+                                        <img class="flechas" title="" src="~/Content/img/medio.png" />
+                                    </div>
+
+                                    <div class="b" style="display: inline-block;">
+                                        <span style="text-align: center; color: #dccd30; ">@porcentajeFormateado</span>
+                                    </div>
+
+                                }
+                            }
+
+
+                        </td>
+                    </tr>
+                }
+
+            }
+
+        </tbody>
+
+    </table>
+</div>
+
+<!--Table #2-->
+<div style="overflow-y:hidden;overflow-x:auto ; margin-top: 10px">
+
+    <table id="myTable2" class='table table-bordered table-condensed table-responsive' style="width: 100%; font-size: 14px; text-align: center; vertical-align: middle; ">
+
+        <thead>
+
+            <!--TITULOS TOTALES-->
+            <tr>
+                <th colspan="1" style="background: #949494; color: #fff; text-align: center;"></th>
+                <th style="background: #949494; color: #fff; text-align: center; ">ANALISIS</th>
+                <th style="background: #949494; color: #fff; text-align: center; ">ENERO</th>
+                <th style="background: #949494; color: #fff; text-align: center; ">FEBRERO</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">MARZO</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">ABRIL</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">MAYO</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">JUNIO</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">JULIO</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">AGOSTO</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">SEPTIEMBRE</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">OCTUBRE</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">NOVIEMBRE</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">DICIEMBRE</th>
+                <th style="background: #949494; color: #fff;text-align: center; ">TOTAL</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+            <!--TOTAL AÑO ANTERIOR.-->
+            <tr>
+
+                <td rowspan="5" colspan="1" style="font-size: 11px; font-weight: 600; text-align: center; vertical-align: middle;">TOTAL DE LA MERCADERISTA</td>
+                <td class="tg-us36 " style="text-align: center; vertical-align: middle;">@ViewBag.añoAnterior.</td>
+                @foreach (sp_TempCumplimientoXMes_Result item in ViewBag.TotalAnterior)
+                {
+                    var TotalAnteriores = (item.Enero + item.Febrero + item.Marzo + item.Abril + item.Mayo + item.Junio + item.Julio + item.Agosto + item.Septiembre + item.Octubre + item.Noviembre + item.Diciembre);
+                    for (int i = 0; i < 12; i++)
+                    {
+                        <td style="text-align: center; vertical-align: middle; ">@String.Format("${0:###,0.}", item.GetType().GetProperty(new[] { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }[i]).GetValue(item))</td>
+                    }
+                    <td style="text-align: center; vertical-align: middle;">@String.Format("$ {0:###,0.}", TotalAnteriores)</td>
+                }
+
+            </tr>
+
+            <!--TOTAL PED.-->
+            <tr>
+
+                <td style="text-align: center; vertical-align: middle;">PED.</td>
+                @foreach (sp_TempCumplimientoXMes_Result item in ViewBag.TotalPED)
+                {
+                    TotalPED = (item.Enero + item.Febrero + item.Marzo + item.Abril + item.Mayo + item.Junio + item.Julio + item.Agosto + item.Septiembre + item.Octubre + item.Noviembre + item.Diciembre);
+                    for (int i = 0; i < 12; i++)
+                    {
+                        <td style="text-align: center; ">@String.Format("${0:###,0.}", item.GetType().GetProperty(new[] { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }[i]).GetValue(item))</td>
+                    }
+                    <td style="text-align: center;">@String.Format("$ {0:###,0.}", TotalPED)</td>
+                }
+
+            </tr>
+
+            <!--TOTAL PPTO.-->
+            <tr>
+
+                <td style="text-align: center; vertical-align: middle;">PPTO.</td>
+                @foreach (sp_TempCumplimientoXMes_Result item in ViewBag.TotalPPTO)
+                {
+                    TotalPPTO = (item.Enero + item.Febrero + item.Marzo + item.Abril + item.Mayo + item.Junio + item.Julio + item.Agosto + item.Septiembre + item.Octubre + item.Noviembre + item.Diciembre);
+                    for (int i = 0; i < 12; i++)
+                    {
+                        <td style="text-align: center; ">@String.Format("${0:###,0.}", item.GetType().GetProperty(new[] { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }[i]).GetValue(item))</td>
+                    }
+                    <td style="text-align: center;">@String.Format("$ {0:###,0.}", TotalPPTO)</td>
+                }
+
+            </tr>
+
+            <!--TOTAL VENT.-->
+            <tr>
+
+                <td style="text-align: center; vertical-align: middle;">VENT.</td>
+                @foreach (sp_TempCumplimientoXMes_Result item in ViewBag.TotalVENT)
+                {
+                    TotalVENT = (item.Enero + item.Febrero + item.Marzo + item.Abril + item.Mayo + item.Junio + item.Julio + item.Agosto + item.Septiembre + item.Octubre + item.Noviembre + item.Diciembre);
+                    for (int i = 0; i < 12; i++)
+                    {
+                        <td style="text-align: center; ">@String.Format("${0:###,0.}", item.GetType().GetProperty(new[] { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }[i]).GetValue(item))</td>
+                    }
+                    <td style="text-align: center;">@String.Format("$ {0:###,0.}", TotalVENT)</td>
+                }
+
+            </tr>
+
+
+            @foreach (sp_TempCumplimientoXMes_Result itemPPTO in ViewBag.TotalPPTO)
+            {
+
+                foreach (sp_TempCumplimientoXMes_Result itemVENT in ViewBag.TotalVENT)
+                {
+
+                    for (int i = 0; i < 12; i++)
+                    {
+                        Dato1 = (decimal?)itemPPTO.GetType().GetProperty(new[] { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }[i]).GetValue(itemPPTO);
+                        Dato2 = (decimal?)itemVENT.GetType().GetProperty(new[] { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" }[i]).GetValue(itemVENT);
+
+                        if (Dato1 != 0 && Dato2 != 0)
+                        {
+                            cumplimiento = Dato2 / Dato1;
+                        }
+                        else
+                        {
+                            cumplimiento = 0;
+                        }
+
+                        cumplimientoArray[i] = cumplimiento ?? 0;
+
+                    }
+
+                }
+            }
+
+            <!--TOTAL CUMP.-->
+            <tr>
+                <td style="text-align: center; vertical-align: middle;">CUMP.</td>
+
+                @{
+                    foreach (double Cump in cumplimientoArray)
+                    {
+                        <td>
+                            @{
+                                porcentajeFormateado = string.Format("{0:0.00%}", Cump);
+
+                                if (Cump >= 0.95)
+                                {
+
+                                    <div class="a">
+                                        <img class="flechas" title="" src="~/Content/img/arriba.png" />
+                                    </div>
+
+                                    <div class="b" style="display: inline-block;">
+                                        <span style="text-align: center; color:green; ">@porcentajeFormateado</span>
+                                    </div>
+
+                                }
+                                else if (Cump <= 0.71)
+                                {
+
+                                    <div class="a">
+                                        <img class="flechas" title="" src="~/Content/img/abajo.png" />
+                                    </div>
+
+                                    <div class="b" style="display: inline-block;">
+                                        <span style="text-align: center; color:red; ">@porcentajeFormateado</span>
+                                    </div>
+
+                                }
+                                else
+                                {
+                                    <div class="a">
+                                        <img class="flechas" title="" src="~/Content/img/medio.png" />
+                                    </div>
+
+                                    <div class="b" style="display: inline-block;">
+                                        <span style="text-align: center; color: #dccd30; ">@porcentajeFormateado</span>
+                                    </div>
+
+                                }
+                            }
+                        </td>
+                    }
+                }
+
+                <td>
+                    @{
+
+                        if (TotalVENT != 0 && TotalPPTO != 0)
+                        {
+                            cumplimiento = TotalVENT / TotalPPTO;
+                        }
+                        else
+                        {
+                            cumplimiento = 0;
+                        }
+
+                        porcentajeFormateado = string.Format("{0:0.00%}", cumplimiento - 1);
+                        if ((double)cumplimiento >= 0.95)
+                        {
+                            <div class="a">
+                                <img class="flechas" title="" src="~/Content/img/arriba.png" />
+                            </div>
+
+                            <div class="b" style="display: inline-block;">
+                                <span style="text-align: center; color:green; ">@porcentajeFormateado</span>
+                            </div>
+
+                        }
+                        else if ((double)cumplimiento <= 0.71)
+                        {
+                            <div class="a">
+                                <img class="flechas" title="" src="~/Content/img/abajo.png" />
+                            </div>
+                            <div class="b" style="display: inline-block;">
+                                <span style="text-align: center; color:red; ">@porcentajeFormateado</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="a">
+                                <img class="flechas" title="" src="~/Content/img/medio.png" />
+                            </div>
+                            <div class="b" style="display: inline-block;">
+                                <span style="text-align: center; color: #dccd30; ">@porcentajeFormateado</span>
+                            </div>
+                        }
+
+
+                    }
+
+                </td>
+
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!--Exportar2-->
+<script>
+
+    $("#Exportar2").click(function () {
+        var NombreArchivo = "Reymon" + moment().format('DD-MM-YYYY');
+
+        // Contenido Tabla 1
+        var tab_text1 = "<table border='2px'>";
+        var header1 = $("#myTable thead").find("tr");
+        tab_text1 += "<tr bgcolor='#87AFC6'>" + header1[0].innerHTML + "</tr>";
+
+        var rows1 = $("#myTable tbody tr");
+        for (j = 0; j < rows1.length; j++) {
+            tab_text1 = tab_text1 + "<tr bgcolor=''>" + rows1[j].innerHTML + "</tr>";
+        }
+        tab_text1 += "</table>";
+
+        tab_text1 = tab_text1.replace(/<img class="flechas" title="" src="\/Content\/img\/arriba.png">/g, "");
+        tab_text1 = tab_text1.replace(/<img class="flechas" title="" src="\/Content\/img\/abajo.png">/g, "");
+        tab_text1 = tab_text1.replace(/<img class="flechas" title="" src="\/Content\/img\/medio.png">/g, "");
+
+        // Contenido Tabla 2
+        var tab_text2 = "<table border='2px'>";
+        var header2 = $("#myTable2 thead").find("tr");
+        tab_text2 += "<tr bgcolor='#87AFC6'>" + header2[0].innerHTML + "</tr>";
+        var rows2 = $("#myTable2 tbody tr");
+        for (j = 0; j < rows2.length; j++) {
+            tab_text2 = tab_text2 + "<tr bgcolor=''>" + rows2[j].innerHTML + "</tr>";
+        }
+        tab_text2 += "</table>";
+        tab_text2 = tab_text2.replace(/<img class="flechas" title="" src="\/Content\/img\/arriba.png">/g, "");
+        tab_text2 = tab_text2.replace(/<img class="flechas" title="" src="\/Content\/img\/abajo.png">/g, "");
+        tab_text2 = tab_text2.replace(/<img class="flechas" title="" src="\/Content\/img\/medio.png">/g, "");
+
+        // Construir el contenido del archivo Excel con dos hojas
+        var workbookContent =
+            '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets>' +
+            '<x:ExcelWorksheet><x:Name>PTO Por Cliente</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet>' +
+            '</x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body>' +
+            '<table>' + tab_text1 + '</table>' +
+            '<table>' + tab_text2 + '</table>' +
+            '</body></html>';
+
+        var blob = new Blob([workbookContent], { type: 'application/vnd.ms-excel' });
+        var blobURL = window.URL.createObjectURL(blob);
+
+        // Actualizar el enlace de descarga
+        $(this).attr('download', NombreArchivo + '.xls');
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+    });
+
+</script>

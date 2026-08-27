@@ -1,0 +1,101 @@
+﻿@{
+    ViewBag.Title = "DatosAsesor";
+    Layout = null;
+    string img = "";
+    ViewBag.usuario = Session["curUser"];
+}
+
+
+<style>
+    body {
+        font-family: Calibri;
+    }
+
+    #encabezado {
+        background-color: dimgrey !important;
+        color: white;
+    }
+</style>
+
+<div style="float:right;border:0!important; padding-left:5px;" class="table-responsive col-sm-9 col-xs-12" id="info">
+    <input id="id" type="hidden" value="@ViewBag.id" />
+    <input id="co" type="hidden" value="@ViewBag.Zona" />
+
+    <table class="table table-responsive" style="font-family:Calibri;border: 1px solid lightgray;">
+
+        <!--Nombre Cliente-->
+        <tr>
+            <th colspan="4" id="encabezado" style="width:100%;padding:5px;"><span style="font-weight:500">@ViewBag.asesor</span></th>
+        </tr>
+
+        <tr>
+            <!--Imagen Cliente-->
+            <td style="width: 103.766px;padding:0;height: 111px;">
+
+                @if (ViewBag.zona == "")
+                {
+                    ViewBag.zona = "logo";
+                    img = ViewBag.zona + ".jpg";
+
+                    <img src="~/Content/img/Fotos/@img" style="filter:grayscale(100%);height:110px;border-right: 1px solid rgb(211, 211, 211);" />
+                }
+                else
+                {
+                    img = ViewBag.id + ".jpg";
+                    <img src="~/Content/img/Fotos/@img" style="filter:grayscale(100%);height:110px;border-right: 1px solid rgb(211, 211, 211);" />
+                }
+            </td>
+
+            <!--Total Columna 1-->
+            <td width="325px">
+                @if (ViewBag.zona == "logo")
+                {
+                    <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                        <i class="fa fa-user" style="padding-right:10px;padding-left:10px;"></i>
+                        <span style="font-size: 13px;">Total Clientes: </span><strong style=" font-size: 12px">@String.Format(" {0:###,0.}", ViewBag.totalclientes)</strong>
+                    </div>
+                    <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                        <i class="fa fa-map-marker" style="padding-right:10px;padding-left:10px;"></i>
+                        <span style="font-size: 13px;">Total Puntos envio: </span><strong style=" font-size: 12px">@String.Format(" {0:###,0.}", ViewBag.CanSucursales)</strong>
+                    </div>
+                }
+                else
+                {
+                    <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                        <i class="fa fa-user" style="padding-right:10px;padding-left:10px;"></i>
+                        <span style="font-size: 13px;">Total Clientes: </span><strong style=" font-size: 12px">@String.Format(" {0:###,0.}", ViewBag.totalclientes)</strong>
+                    </div>
+                    <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                        <i class="fa fa-map-marker" style="padding-right:10px;padding-left:10px;"></i>
+                        <span style="font-size: 13px;"> Total Puntos envio: </span><strong style=" font-size: 12px">@String.Format(" {0:###,0.}", ViewBag.CanSucursales)</strong>
+                    </div>
+
+                    <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                        <i class="fa fa-user" style="padding-right:10px;padding-left:10px;"></i>
+                        <span style="font-size: 13px;">Total Mercaderistas: </span><strong style=" font-size: 12px">@String.Format(" {0:###,0.}", 0)</strong>
+                    </div>
+                }
+            </td>
+
+
+            <!--Total Columna 2-->
+            <td style="width:310px"></td>
+
+            <!--Total Columna 3-->
+            <td width="310px"></td>
+        </tr>
+
+    </table>
+
+</div>
+
+<script>
+    $(document).ready(function () {
+        if (screen.width >= 1000) {
+            $("#cliy").hide();
+        } else {
+            $("#li").hide();
+            $("#cliy").show();
+        }
+    });
+</script>

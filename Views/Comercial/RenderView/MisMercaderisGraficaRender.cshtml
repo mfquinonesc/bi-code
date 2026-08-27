@@ -1,0 +1,111 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!--Estilos Grafica-->
+<style>
+
+    #Grafica_MisMerca {
+        max-width: 800px;
+        min-width: 380px;
+        height: 330px;
+        margin: 0 auto;
+    }
+</style>
+
+<!--Imagenes-->
+<div class="col-md-4" style="text-align:center">
+    <center>
+        <img style=" width: 240px!important;height:240px!important;" class="img-circle img-responsive" src="~/Content/img/Fotos/Mercaderistas/@ViewBag.Id_Mercaderista" width="240" height="240" />
+    </center>
+    <br /><h3 style="position:relative;">@ViewBag.Mercaderista</h3>
+</div>
+
+<!--Grafico-->
+<div class="col-md-8">
+    <div style="border:2px solid #E7E7E7">
+        <div style="text-align:center; background-color:#EBEBEB;padding-bottom: 5px;height: 30px;padding-top: 5px;" id="encabezado">
+            <strong>
+                <span class="texto1" style=" font-size: 14px!important; color:white; font-family: Calibri; font-weight: 600;">
+                    COMPARATIVO AÑO ANTERIOR VS ACTUAL
+                </span>
+            </strong>
+        </div>
+        <div id="Grafica_MisMerca" style="height: 330px;"></div>
+    </div>
+</div>
+
+<!--Grafica De Barras-->
+<script>
+
+    var Grafica_VentasAnterior = @Html.Raw(Json.Encode(@ViewBag.Grafica_VentasAnterior));
+    var Grafica_Presupuesto = @Html.Raw(Json.Encode(@ViewBag.Grafica_Presupuesto));
+    var Grafica_Pedidos = @Html.Raw(Json.Encode(@ViewBag.Grafica_Pedidos));
+    var Grafica_Ventas = @Html.Raw(Json.Encode(@ViewBag.Grafica_Ventas));
+    var Año_Anterior = @Html.Raw(Json.Encode(@ViewBag.AñoAnterior));
+
+    Highcharts.chart('Grafica_MisMerca', {
+    chart: {
+        scrollablePlotArea: {
+            minWidth: 460
+        }
+    },
+    title: {
+        text: ''
+    },
+    subtitle: {
+        text: ''
+    },
+    tooltip: {
+        pointFormat: '<b>{point.name}</b> : <b>{point.y}</b>'
+    },
+    legend: {
+        enabled: false
+    },
+    xAxis: {
+        type: 'category',
+        labels: {
+            style: {
+                fontSize: '18px'
+            }
+        },
+    },
+    yAxis: {
+        title: {
+            text: ''
+        },
+    //    labels: {
+    //        format: '{value}'
+    //    }
+        },
+    series: [{
+        type: 'column',
+        pointWidth: 110,
+        pointPadding: 0.25,
+        borderColor: 'transparent',
+        borderWidth: 0,
+        data: [{
+            name: 'Año ' + Año_Anterior + '',
+            y: Grafica_VentasAnterior,
+            color: '#7EBD2E'
+        },
+        {
+            name: 'Presupuesto',
+            y: Grafica_Presupuesto ,
+            color: '#AF0DA3'
+        }, {
+            name: 'Pedidos',
+            y: Grafica_Pedidos,
+            color: '#E15B84'
+        }, {
+            name: 'Ventas',
+            y: Grafica_Ventas,
+            color: '#23DFD0'
+
+        }]
+    }]
+});
+
+</script>
+

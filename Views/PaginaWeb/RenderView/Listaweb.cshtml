@@ -1,0 +1,340 @@
+﻿@{
+    ViewBag.Title = "ListaPedidos";
+    Layout = null;
+}
+
+<style>
+
+    #w {
+        max-width: 8vw; /**Ancho por celda*/
+        min-width: 8vw; /**Ancho por celda*/
+        padding: 1px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+        #w:hover {
+            width: auto;
+            white-space: initial;
+            overflow: visible;
+        }
+
+    #d {
+        max-width: 4vw; /**Ancho por celda*/
+        min-width: 4vw; /**Ancho por celda*/
+        padding: 1px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+        #d:hover {
+            width: auto;
+            white-space: initial;
+            overflow: visible;
+        }
+
+</style>
+
+<style>
+
+    tfoot {
+        display: table-header-group !important;
+    }
+
+    #lista .modal-body {
+        position: relative;
+        padding: 15px;
+        height: 100%;
+    }
+
+    #lista .modal-dialog {
+        width: 95%;
+        margin: 30px auto;
+        margin-left: auto;
+    }
+
+    #myTable tr th {
+        padding: 2px;
+        border-color: gainsboro;
+    }
+
+    #myTable tr td {
+        padding: 2px;
+        border-color: gainsboro;
+    }
+
+    #myTable {
+        border-color: gainsboro;
+    }
+
+</style>
+
+<div style="overflow-y:hidden;overflow-x:auto;">
+    <table id="myTable" class="table table-bordered table-condensed table-responsive" style="width:100%;color:#222d32;">
+        <thead id="r">
+            <tr id="r" style="text-align-last:center;">
+                <th id="r" class='text-xs-center'>FECHA</th>
+                <th id="r" class='text-xs-center'>DOCUMENTO</th>
+                <th id="r" class='text-xs-center'>ZONA</th>
+                <th id="r" class="text-xs-center">CLIENTE</th>
+                <th id="r" class="text-xs-center">IDENTIFICACIÓN</th>
+                <th id="r" class='text-xs-center'>TOTAL</th>
+                <th id="r" class='text-xs-center'>CANT</th>
+            </tr>
+        </thead>
+        <tfoot id="">
+            <tr id="" style="background-color:lightskyblue;">
+                <td colspan="5"><strong> Total </strong></td>
+                <td colspan="1" align="center" class='text-xs-center'><strong> </strong></td>
+                <td colspan="1" align="center" class='text-xs-center'><strong> </strong></td>
+            </tr>
+            <tr id="hol">
+                <td id="r"></td>
+                <td id="r"></td>
+                <td id="r"></td>
+                <td id="r"></td>
+                <td id="r"></td>
+                <td id="r"></td>
+                <td id="r"></td>
+                <td style="display:none" id="r"></td>
+            </tr>
+        </tfoot>
+        <tbody>
+
+            @{
+                foreach (var item in ViewBag.refe)
+                {
+                    decimal cantid1 = 0;
+
+                    if (item.CANT == null)
+                    {
+                        cantid1 = 0;
+                    }
+                    else
+                    {
+                        cantid1 = item.CANT;
+                    }
+
+                    int cantidades = Convert.ToInt32(cantid1);
+
+                    <tr>
+                        <td align="center" id="a">@item.FECHA</td>
+
+                        <td align="center" id="a">@item.DOCUMENTO</td>
+
+                        <td align="center" id="d">@item.ZONA</td>
+
+                        <td align="center" id="d">@item.CLIENTE</td>
+
+                        <td align="center" id="d">@item.IDENTIFICACION</td>
+
+                        <td align="center" id="d">@String.Format("{0:$###,0.}", item.TOTALC)</td>
+
+                        <td align="center">@cantidades</td>
+                    </tr>
+                }
+
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="m" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" id="contenido">
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content" id="contentModal">
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function cargartable() {
+        // Setup - add a text input to each footer cell
+        $('#hol td').each(function (i) {
+            var title = $(this).text();
+            var width = 'width: 100%;';
+            $(this).html('<input type="text" style="' + width + 'text-align: left;" placeholder="Buscar' + title + '" />');
+
+            $('input', this).on('keyup change', function () {
+                if (datatable.column(i).search() !== this.value) {
+                    datatable
+                        .column(i)
+                        .search(this.value)
+                        .draw();
+                }
+            });
+        });
+    }
+    function KeyUp_FormatoModena(n) {
+        n = String(n).replace(/\D/g, "");
+        return n === '' ? n : Number(n).toLocaleString();
+    }
+    cargartable();
+
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+
+            var header = $("#myTable thead").find("tr");
+            var tfoot = $("#myTable tfoot").find("tr");
+            tab_text += "<tr bgcolor='#87AFC6'>" + header[0].innerHTML + "</tr>";
+            tab_text += "<tr bgcolor='#87AFC6'>" + tfoot[0].innerHTML + "</tr>";
+            var rows = $("#myTable tbody tr");
+
+
+            for (j = 0; j < rows.length; j++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+            }
+
+            tab_text = tab_text + "</table>";
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    })()
+    $("#ExportarDetallado").click(function () {
+        ModalProcesandoShow();
+        $.ajax({
+            type: 'GET',
+            url: 'Exportar',
+            data: {
+                asesor: $('#asesor').val(),
+                mercaderista: $('#mercaderista').val(),
+                cliente: $('#cliente').val(),
+                fechaIn: $('#fecha').val(),
+                fechaFn: $('#fecha1').val(),
+                estado: $('#estado').val(),
+                cambiar: $('#r').val(),
+            },
+            success: function (result) {
+                ModalProcesandoHiden();
+                var a = result;
+                $("#ExportarDetallado").attr("href", result);
+                $("#ExportarDetallado").attr("download", "PlanoDetallado");
+            }
+        });
+    })
+    $("#Exportar").click(function () {
+        var NombreArchivo = "Reymon" + moment().format('DD-MM-YYYY');
+        var blobURL = tableToExcel('myTable', 'Listaweb');
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+    });
+
+    var datatable = $('#myTable').DataTable({
+        "footerCallback": function (row, data, start, end, display) {
+            var api = this.api(), data;
+
+            // Remove the formatting to get integer data for summation
+            var intVal = function (i) {
+                return typeof i === 'string' ?
+                    i.replace(/[\$,.%<div class="b"></div>]/g, '') * 1 :
+                    typeof i === 'number' ?
+                        i : 0;
+            };
+
+            // Total over all pages
+            total7 = api
+                .column(5)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            // Total over this page
+            pageTotal7 = api
+                .column(5, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            // Update footer
+            $(api.column(5).footer()).html(
+                '<strong>' + '$' + KeyUp_FormatoModena(pageTotal7) + '</strong>'
+            );
+
+            // Total over all pages
+            total8 = api
+                .column(6)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            // Total over this page
+            pageTotal8 = api
+                .column(6, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            // Update footer
+            $(api.column(6).footer()).html(
+                '<strong align="center" >' + KeyUp_FormatoModena(pageTotal8) + '</strong>'
+            );
+        },
+        "dom": 'lrtp',
+        "order": [[0, "desc"]],
+        'orderCellsTop': true,
+        'fixedHeader': true,
+        "searching": true,
+        "bFilter": true,
+        "language": {
+            "decimal": ",",
+            "thousands": ".",
+            "sProcessing": "Procesando...",
+            "sLengthMenu": "Mostrar _MENU_ registros",
+            "sZeroRecords": "No se encontraron resultados",
+            "sEmptyTable": "Ningún dato disponible en esta tabla",
+            "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+            "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+            "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+            "sInfoPostFix": "",
+            "sSearch": "Buscar:",
+            "sUrl": "",
+            "sInfoThousands": ",",
+            "sLoadingRecords": "Cargando...",
+            "oPaginate": {
+                "sFirst": "Primero",
+                "sLast": "Último",
+                "sNext": "Siguiente",
+                "sPrevious": "Anterior"
+            },
+            "oAria": {
+                "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+            }
+        },
+        "lengthMenu": [[10, 50, 100, -1], [10, 50, 100, "Todos"]],
+        "iDisplayLength": -1
+    });
+    datatable.columns().every(function () {
+        var that = this;
+        $('input', this.footer()).on('keyup change', function () {
+            if (that.search() !== this.value) {
+                that
+                    .search(this.value)
+                    .draw();
+            }
+        });
+    });
+
+</script>

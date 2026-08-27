@@ -1,0 +1,112 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@{
+    Layout = null;
+    List<Top_Ventas> LineaNina = ViewBag.LineaNina;
+    List<Top_Ventas> LineaRefNina = ViewBag.LineaRefNina;
+
+    /*Meses(Referencia) NIÑA*/
+    var ListMesesNina = LineaNina.Select(x => x.Referencia).ToList();
+    string referenciaNina = String.Join(", ", ListMesesNina);
+
+    /*Val NIÑA*/
+    var ListValBrutoNina = LineaNina.Select(x => x.Val).ToList();
+    var ListaIntNina = ListValBrutoNina.Select(Convert.ToInt64);
+    string ValBrutoNina = String.Join(", ", ListaIntNina);
+}
+
+<div class="col-md-12 text-center">
+    <canvas id="myChartNina" style="margin-top:20px"></canvas>
+</div>
+
+<table style="border-top:1px solid #E7E7E7; margin-top:3px; width:100% ">
+    <tbody>
+        <tr>
+            <td colspan="3" style="text-align:center;padding-right:0px;">
+                <strong style="font-size:14px;" class="texto">
+                    <i class="fa fa-line-chart" aria-hidden="true"> REF MAS VENDIDA</i>
+                </strong>
+            </td>
+            @foreach (var item in LineaRefNina)
+            {
+                <td style="background-color:#EBEBEB;padding-right:0px;text-align:center">
+                    <strong style="font-size:14px;" class="texto">
+                        <i class="fa fa-barcode" aria-hidden="true"> @item.Referencia</i>
+                    </strong>
+                </td>
+            }
+        </tr>
+    </tbody>
+</table>
+
+
+<script>
+
+    var ctxNina = document.getElementById('myChartNina').getContext("2d")
+    var myChartNina = new Chart(ctxNina, {
+        type: 'line',
+        data: {
+            labels: [@referenciaNina],
+            datasets: [{
+                label: "Valor",
+                borderColor: "#FF99CC",
+                pointBorderColor: "#FF99CC",
+                pointBackgroundColor: "#FF99CC",
+                pointHoverBackgroundColor: "#FF99CC",
+                pointHoverBorderColor: "#FF99CC",
+                pointBorderWidth: 3,
+                pointHoverRadius: 3,
+                pointHoverBorderWidth: 1,
+                pointRadius: 3,
+                fill: false,
+                borderWidth: 3,
+                data: [@ValBrutoNina]
+            }]
+        },
+        options: {
+            legend: {
+                position: "bottom"
+            },
+            tooltips: {
+                callbacks: {
+                    label: function (t, d) {
+
+                        var xLabel = d.datasets[t.datasetIndex].label;
+                        var yLabel = t.yLabel >= 1000 ? '' + t.yLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : '' + t.yLabel;
+                        return xLabel + ': ' + yLabel;
+                    }
+                }
+            },
+            scales: {
+                yAxes: [{
+                    ticks: {
+                        fontColor: "rgba(0,0,0,0.5)",
+                        fontStyle: "bold",
+                        beginAtZero: true,
+                        maxTicksLimit: 5,
+                        padding: 20,
+                        callback: function (value, index, labels) {
+                            if (parseInt(value) >= 1000) {
+                                return '' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            }
+                        }
+                    },
+                    gridLines: {
+                        drawTicks: false,
+                        display: false
+                    }
+                }],
+                xAxes: [{
+                    gridLines: {
+                        zeroLineColor: "transparent"
+                    },
+                    ticks: {
+                        padding: 20,
+                        fontColor: "rgba(0,0,0,0.5)",
+                        fontStyle: "bold"
+                    }
+                }],
+            }
+        }
+    });
+
+</script>

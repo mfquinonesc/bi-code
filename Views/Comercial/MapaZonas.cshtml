@@ -1,0 +1,445 @@
+﻿@{
+
+    ViewBag.Title = "Mapa de Zonas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.usuario = Session["curUser"];
+}
+
+<style>
+    body {
+        font-family: Calibri !important;
+    }
+
+    .Hover:hover {
+        color: gray;
+    }
+
+    #map:hover {
+        -ms-transform: scale(1.2); /* IE 9 */
+        -webkit-transform: scale(1.2); /* Safari 3-8 */
+        transform: scale(1.2);
+    }
+
+    .ColorFondoEncabezado {
+        background-color: dimgrey !important;
+    }
+</style>
+
+<style>
+    @@media only screen and (max-width: 500px) {
+        #divsuperior {
+            margin-top: 42px;
+        }
+    }
+</style>
+
+<!-- Modal  -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="contentModal">
+        </div>
+    </div>
+</div>
+
+<!--Encabezado-->
+<div id="divsuperior" style="padding: 0" class="row">
+    <div id="ContTitulo" class="col-xs-6 col-md-4" style="margin-top:0px">
+        <h4 id="Titulo" class="texto" style="margin-top:0px;font-size: 20px ; float:left; font-weight:600; color:#386285;">Análisis de venta por Zonas</h4>
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-8">
+        <!--Titulo BI-->
+        <div class="col-md-3" style="padding: 0;float: right;width: 214px;">
+            <div style="float:right;">
+                <button class="btnTitlee2" style="vertical-align:middle">
+                    <span class="TitleePeq">BI&nbsp;</span>
+                    <span class="Titlee2Peq"></span>
+                </button>
+            </div>
+        </div>
+        <!--Button Exportar-->
+        <a id="Exportar" style="display:none;float:right;margin-top: 8px;" class="btn btn-sm btn-success">Exportar</a>
+        <h3 id="Espacio" style="float:right;display:none;">&nbsp;&nbsp;</h3>
+
+        <!--Selected Fecha-->
+        <div style="display:block;float:right;margin-top: 8px;">
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <label class="form-label">AÑO</label>
+            <select id="fecha" style="width:100px;" autofocus>
+
+                @{
+                    double y = 0;
+                    double j = 0;
+                    double t = 0;
+                    y = Convert.ToDouble(DateTime.Now.Year);
+                    j = 2022;
+                    for (t = y; t >= j; t -= 1)
+                    {
+                        string variable = "";
+
+                        if (t == ViewBag.fe)
+                        {
+                            variable = "Selected";
+                        }
+                        if (t <= y)
+                        {
+                            <option @variable>@t</option>
+                        }
+                    }
+                }
+            </select>
+        </div>
+
+        <!--Select Mobile-->
+        @if (Request.Browser.IsMobileDevice)
+        {
+            string Variable2 = "";
+            <div style="display:block;float:right;margin-top: 8px;">
+                &nbsp;&nbsp;&nbsp;&nbsp;
+                <label class="form-label">ZONA</label>
+                <select id="zonasele" style="width:200px; " autofocus>
+                    <option value="0">MANUFACTURAS REYMON S.A</option>
+                    @foreach (var zona in ViewBag.Zonas2)
+                    {
+                        Variable2 = (zona.IdZona == ViewBag.Zona) ? ("Selected") : ("");
+                        <option value=@zona.IdZona @Variable2>@zona.NomZona</option>
+                    }
+                </select>
+            </div>
+        }
+
+        <div id="ConteEscritorio" style="float: right;width:107px" class="col-md-2"></div>
+        <br>
+        <br>
+        <br>
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <hr style="margin-top:5px" />
+    </div>
+</div>
+
+<div class="row" id="de" style="padding:0px 0px;">
+    <div class="col-sm-12" style="padding:0px 0px;margin-bottom:2px;"></div>
+    <!--TABLA SUPERIOR-->
+    <div id="INFOA">
+        @Html.Raw(ViewBag.datos)
+    </div>
+    <!--TXT ABAJO DEL MAPA-->
+    <div class="col-sm-3" id="li" style="margin-top: 150px;">
+        <section id="elmapa">
+            <div class="widget-body">
+                <div id="mapRegiones" class="mapael">
+                    <div class="map"><span>Cargando mapa por regiones</span></div>
+                    <span class="Hover" onclick="Recarga('1001'); ">Manufacturas Reymon</span><br /><br />
+                    <span class="Hover" onclick="ventaZona('Z21','1010'); ">Cundinamarca</span><br /><br />
+                    <span class="Hover" onclick="ventaZona('Z20','1001'); ">Nariño</span><br /><br />
+                </div>
+            </div>
+        </section>
+    </div>
+    <!--TABLA-->
+    <div id="cl" class="col-xs-12 col-md-9" style="overflow-y:hidden;overflow-x:auto; padding-left:5px">
+        <div>
+            <section class="widget">
+                <div class="widget-body" id="General">
+                    @Html.Raw(ViewBag.renderZonas)
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else
+    {
+        <input type="hidden" id="r" value="" />
+        if (ViewBag.me.FechaModificacion != null)
+        {
+            <input type="hidden" id="ed" value="@ViewBag.me.FechaModificacion" />
+
+        }
+        else
+        {
+            <input type="hidden" id="ed" value="@DateTime.Now" />
+        }
+
+    }
+}
+
+<!-- page specific js -->
+@section Scripts{
+    <script>
+        //Click Manufacturas Reymon Mapa
+        function Recarga(id) {
+            location.href = "../Comercial/MapaZonas";
+        }
+
+        //Click Cundinamarca Mapa
+        function ventaZona(co, id) {
+            ModalProcesandoShow();
+            $.ajax({
+                url: "VentasZonas",
+                data: {
+                    id: id,
+                    co: co, 
+                    filtro: $('#fecha').val(),
+                },
+                success: function (data) {
+                    $('#General').empty();
+                    $('#General').append(data.zona);
+                    $('#INFOA').empty();
+                    $('#INFOA').append(data.ase);
+                    if (screen.width >= 1000) {
+                        $("#cliy").hide();
+                        ModalProcesandoHiden();
+                    }
+                    else {
+
+                        $("#li").hide();
+                        $("#cliy").show();
+                        ModalProcesandoHiden();
+                    }
+                },
+                error: function (data) {
+                    alert("Error Cargar Registros");
+                    ModalProcesandoHiden();
+                }
+            })
+        }
+
+        //Click En Mapa
+        function ventaAsesor(idAsesor, co) {
+
+        };
+
+        function Recarga() {
+            location.href = "../Comercial/MapaZonas";
+        }
+
+        //Click En Fecha
+        $('#fecha').on('change', function () {
+            ModalProcesandoShow();
+            $.ajax({
+                url: "VentasZonas",
+                data: {
+                    filtro: $('#fecha').val(),
+                    id: $('#id').val(),
+                    co: $('#co').val(),
+
+                },
+                success: function (data) {
+                    /*CargarCliente();*/
+                    $('#General').empty();
+                    $('#General').append(data.zona);
+                    $('#INFOA').empty();
+                    $('#INFOA').append(data.ase);
+                    if (screen.width >= 1000) {
+
+                        $("#cliy").hide();
+                    }
+                    else {
+                        $('#cl').removeClass('col-sm-9');
+                        $('#cl').addClass('col-sm-12');
+                        $("#li").hide();
+                        $("#cliy").show();
+
+                    }
+                    ModalProcesandoHiden();
+                },
+                error: function (data) {
+                    alert("Error Cargar Registros");
+                    ModalProcesandoHiden();
+                }
+            })
+        })
+
+        /*Click Total Cliente*/
+        function LoadModalCliente() {
+            ModalProcesandoShow();
+            $.ajax({
+                url: "ModalClientes",
+                data: {
+                    co: $('#co').val(),
+                    filtro: $('#fecha').val(),
+                },
+                success: function (data) {
+                    $("#myModal").modal('show');
+                    $('#contentModal').empty();
+                    $('#contentModal').html(data);
+                    ModalProcesandoHiden();
+                },
+                error: function (data) {
+                    alert(data);
+                    ModalProcesandoHiden();
+                }
+            })
+        }
+
+        /*Click Puntos Envio*/
+        function LoadModalPunto() {
+            ModalProcesandoShow();
+            $.ajax({
+                url: "ModalPuntos",
+                data: {
+                    co: $('#co').val(),
+                    filtro: $('#fecha').val(),
+                },
+                success: function (data) {
+                    $("#myModal").modal('show');
+                    $('#contentModal').empty();
+                    $('#contentModal').html(data);
+                    ModalProcesandoHiden();
+                },
+                error: function (data) {
+                    alert(data);
+                    ModalProcesandoHiden();
+                }
+            })
+        }
+
+        /*Click Factura*/
+        function LoadModalFactura(num ,Periodo, Co) {
+            ModalProcesandoShow();
+            $.ajax({
+                url: "ModalesZona",
+                data: {
+                    Num: num,
+                    Periodo: Periodo,
+                    CO: Co
+                },
+                success: function (data) {
+                    $("#myModal").modal('show');
+                    $('#contentModal').empty();
+                    $('#contentModal').html(data);
+                    ModalProcesandoHiden();
+                },
+                error: function (data) {
+                    alert(data);
+                    ModalProcesandoHiden();
+                }
+            })
+        }
+       
+        //Click Mobile Select
+        $('#zonasele').on('change', function () {
+            if ($('#zonasele').val() != 0) {
+                ModalProcesandoShow();
+                $.ajax({
+                    url: "VentasZonas",
+                    data: {
+                        filtro: $('#fecha').val(),
+                        co: $('#zonasele').val(),
+                    },
+                    success: function (data) {
+                        $('#General').empty();
+                        $('#General').append(data.zona);
+                        $('#INFOA').empty();
+                        $('#INFOA').append(data.ase);
+                        ModalProcesandoHiden();
+                    },
+                    error: function (data) {
+                        alert("error cargar registros");
+                        ModalProcesandoHiden();
+                    }
+                });
+            } if ($('#zonasele').val() == 0) {
+                Recarga();
+            }
+
+        });
+
+        //Fecha De Modificacion
+        $(document).ready(function () {
+            var fe = $("#ed").val();
+            document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+        });
+
+        var Z10 = @Html.Raw(Json.Encode(@ViewBag.Z10));
+        var Z11 = @Html.Raw(Json.Encode(@ViewBag.Z11));
+        var Z12 = @Html.Raw(Json.Encode(@ViewBag.Z12));
+        var Z13 = @Html.Raw(Json.Encode(@ViewBag.Z13));
+        var Z14 = @Html.Raw(Json.Encode(@ViewBag.Z14));
+        var Z15 = @Html.Raw(Json.Encode(@ViewBag.Z15));
+        var Z16 = @Html.Raw(Json.Encode(@ViewBag.Z16));
+        var Z17 = @Html.Raw(Json.Encode(@ViewBag.Z17));
+        var Z18 = @Html.Raw(Json.Encode(@ViewBag.Z18));
+        var Z19 = @Html.Raw(Json.Encode(@ViewBag.Z19));
+        var Z21 = @Html.Raw(Json.Encode(@ViewBag.Z21));
+        var CO =  @Html.Raw(Json.Encode(@ViewBag.Zona));
+        var Rol =@Html.Raw(Json.Encode(@ViewBag.Rol));
+        var Identificacion=@Html.Raw(Json.Encode(@ViewBag.usuario.Identificacion));
+
+        //Medidas Mapa
+        if (screen.width <= 1000) {
+            $(".modal-dialog").css("width", "auto");
+            $("#Tabla").css("width", "802px");
+        }
+        else {
+            $(".modal-dialog").css("width", "50%");
+        }
+
+        if (screen.width >= 1000) {
+            $("#Exportar").show();
+            $("#Espacio").show();
+            $("#ContTitulo").css("margin-top", "10px")
+            $("#Titulo").css("margin-top", "10px")
+            $("#li").css("margin-top", "0")
+        }
+        //Finish Medidas Mapa
+
+        //Select Fecha Estilo
+        $('select').select2({
+            required: true
+        });
+
+        //Exportar Excel
+        var tableToExcel = (function () {
+            var uri = 'data:application/vnd.ms-excel;base64,'
+                , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+                , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+                , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+            return function (table, name) {
+                var tab_text = "<table border='2px'>";
+                var header = $("#tablazonas thead").find("tr");
+                var header2 = $("#tablaAsesores1 thead").find("tr");
+                tab_text += "<tr bgcolor='#87AFC6'>" + header[0].innerHTML + "</tr>";
+                var rows = $("#tablazonas tbody tr");
+
+                for (j = 0; j < rows.length; j++) {
+
+                    tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+                }
+
+                var rowsf = $("#tablazonas tfoot tr");
+
+                for (s = 0; s < rowsf.length; s++) {
+
+                    tab_text = tab_text + "<tr bgcolor=''>" + rowsf[s].innerHTML + "</tr>";
+                }
+                tab_text = tab_text + "<tr bgcolor=''> </tr>";
+
+
+                tab_text = tab_text + "</table>";
+                var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+                var blob = new Blob([format(template, ctx)]);
+                var blobURL = window.URL.createObjectURL(blob);
+                return blobURL;
+            }
+        })()
+        $("#Exportar").click(function () {
+            var NombreArchivo = "Reymon" + moment().format('DD-MM-YYYY');
+            var blobURL = tableToExcel('tablazonas', 'test_table');
+            $(this).attr('download', NombreArchivo + '.xls')
+            $(this).attr('href', blobURL);
+        });
+
+    </script>
+
+    <script src="~/Content/js/map.js"></script>
+}
+<!--Cargar-->
+<script>ModalProcesandoHiden();</script>

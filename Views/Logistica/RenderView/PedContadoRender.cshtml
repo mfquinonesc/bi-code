@@ -1,0 +1,319 @@
+﻿@{
+    Layout = null;
+}
+
+@{
+    decimal? countdespa = 0;
+    decimal? totaldespa = 0;
+    decimal? valordespa = 0;
+    decimal? countpend = 0;
+    decimal? totalpend = 0;
+    decimal? valorpend = 0;
+    decimal? countanu = 0;
+    decimal? totalanu = 0;
+    decimal? valoranu = 0;
+    decimal? countsalis = 0;
+    decimal? totalsalis = 0;
+    decimal? valorsalis = 0;
+
+    foreach (BI_REYMON.Utilidades.pedcontado r in ViewBag.tabla)
+    {
+        if (r.Estado == "Despachado")
+        {
+            countdespa++;
+            totaldespa = totaldespa + r.cantidad;
+            valordespa = valordespa + r.valor;
+        }
+        else if (r.Estado == "Pte_Pago")
+        {
+            countpend++;
+            totalpend = totalpend + r.cantidad;
+            valorpend = valorpend + r.valor;
+        }
+        else if (r.Estado == "Anulado")
+        {
+            countanu++;
+            totalanu = totalanu + r.cantidad;
+            valoranu = valoranu + r.valor;
+        }
+        else if (r.Estado == "Pte_Valor")
+        {
+            countsalis++;
+            totalsalis = totalsalis + r.cantidad;
+            valorsalis = valorsalis + r.valor;
+        }
+
+    }
+}
+
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <div id="grafica" style="height:350px"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <table width="100%" id="total">
+                    <thead>
+                        <tr>
+                            <th colspan="4" style="font-size:24px; text-align:center; background-color:#696969; color:#ffffff">ESTADOS</th>
+                        </tr>
+                        <tr>
+                            <th style="padding:4px;"></th>
+                            <th style="padding:4px; font-size:12px;">UNIDADES</th>
+                            <th style="padding:4px; font-size:12px;">PEDIDOS</th>
+                            <th style="padding:4px; font-size:12px;">VALOR</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th style="padding:4px; font-size:12px;">DESPACHADO</th>
+                            <td style="padding:4px; font-size:12px;">@String.Format("{0:###,0.}", totaldespa)</td>
+                            <td style="padding:4px; font-size:12px;">@countdespa</td>
+                            <td style="padding:4px; font-size:12px;" id="d">@String.Format("$ {0:###,0.}", valordespa)</td>
+                        </tr>
+                        <tr>
+                            <th style="padding:4px; font-size:12px;">PTE_PAGO</th>
+                            <td style="padding:4px; font-size:12px;">@String.Format("{0:###,0.}", totalpend)</td>
+                            <td style="padding:4px; font-size:12px;">@countpend</td>
+                            <td style="padding:4px; font-size:12px;" id="d">@String.Format("$ {0:###,0.}", valorpend)</td>
+                        </tr>
+                        <tr>
+                            <th style="padding:4px; font-size:12px;">ANULADOS</th>
+                            <td style="padding:4px; font-size:12px;">@String.Format("{0:###,0.}", totalanu)</td>
+                            <td style="padding:4px; font-size:12px;">@countanu</td>
+                            <td style="padding:4px; font-size:12px;" id="d">@String.Format("$ {0:###,0.}", valoranu)</td>
+                        </tr>
+                        <tr>
+                            <th style="padding:4px; font-size:12px;">PTE_VALOR</th>
+                            <td style="padding:4px; font-size:12px;">@String.Format("{0:###,0.}", totalsalis)</td>
+                            <td style="padding:4px; font-size:12px;">@countsalis</td>
+                            <td style="padding:4px; font-size:12px;" id="d">@String.Format("$ {0:###,0.}", valorsalis)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<!--tabla-->
+@{
+    decimal? totalcan = 0;
+    decimal? totalval = 0;
+    decimal? totapagar = 0;
+
+    foreach (BI_REYMON.Utilidades.pedcontado item in ViewBag.tabla)
+    {
+        totalcan = totalcan + item.cantidad;
+        totalval = totalval + item.valor;
+        if (item.valor_rem == null)
+        {
+            totapagar = totapagar + 0;
+        }
+        else
+        {
+            totapagar = totapagar + item.valor_rem;
+        }
+
+    }
+}
+
+<div id="limp" class="table-responsive">
+    <table id="myTable" style="width:100%;font-size:12px !important; " overflow:auto">
+        <thead>
+            <tr style="background-color:#696969; color:#ffffff">
+                <th style="text-align:center;">PVC</th>
+                <th style="text-align:center;">REMISION</th>
+                <th style="text-align:center;">ESTADO</th>
+                <th style="text-align:center;">CLIENTE</th>
+                <th style="text-align:center;">ASESOR</th>
+                <th style="text-align:center;">CANT</th>
+                <th style="text-align:center;">VALOR</th>
+                <th>A PAGAR</th>
+                <th id="dd" style="text-align:center;">FECHA IMPRESION</th>
+                <th id="dd" style="text-align:center;">FECHA PEDIDO</th>
+                <th id="dd" style="text-align:center;">FECHA REMISION</th>
+                <th id="dd" style="text-align:center;">FECHA ENTREGA</th>
+                <th style="text-align:center;">FECHA PAGO</th>
+                <th style="padding-left:0px;padding-right:15px;text-align:center;" title="Dias de demora despues de recibido el pedido">CEDI</th>
+                <th style="padding-left:0px;padding-right:15px;text-align:center;" title="Dias pendientes de pago por parte del cliente">PAGO</th>
+            </tr>
+            <tr style="background-color:#D6EAF8; color:#000000">
+
+                <th colspan="5" style="font-size:13px;">Total</th>
+                <th style="font-size:12px;">@String.Format("{0:###,0.}", totalcan)</th>
+                <th style="font-size:12px;">@String.Format("${0:###,0.}", totalval)</th>
+                <th style="font-size:12px;">@String.Format("${0:###,0.}", totapagar)</th>
+                <th colspan="8"></th>
+            </tr>
+
+        </thead>
+        <tfoot>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                @*<td></td>*@
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tfoot>
+        <tbody style="background-color:white;">
+            @foreach (BI_REYMON.Utilidades.pedcontado item in ViewBag.tabla)
+            {
+                <tr>
+                    <td id="d">@item.pvc</td>
+                    <td id="d">@item.remision</td>
+                    @if (item.Estado != "Despachado" && item.fecha_pago != null)
+                    {
+                        <td id="e">Pagado</td>
+                    }
+                    else
+                    {
+                        <td id="e">@item.Estado</td>
+                    }
+                    <td id="w">@item.cliente</td>
+                    <td id="w">@item.asesor</td>
+                    <td>@String.Format("{0:###,0.}", item.cantidad)</td>
+                    <td>@String.Format("${0:###,0.}", item.valor)</td>
+                    <td><a onclick="Detdevalor(@item.rowid)" data-toggle="modal" data-target="#lista1">@String.Format("${0:###,0.}", item.valor_rem)</a></td>
+                    <td style="padding-left:5px;padding-right:5px">@String.Format("{0:##/0#/#0}", item.fecha_impresion)</td>
+                    <td style="padding-left:5px;padding-right:5px">@String.Format("{0:##/0#/#0}", item.fecha)</td>
+                    <td style="padding-left:5px;padding-right:5px">@String.Format("{0:##/0#/#0}", item.fecha_rem)</td>
+                    <td style="padding-left:5px;padding-right:5px">@String.Format("{0:##/0#/#0}", item.fecha_entrega)</td>
+                    <td style="padding-left:5px;padding-right:5px">@item.fecha_pago</td>
+                    <td>@item.tiem_res</td>
+                    <td>@item.dias_pend</td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+
+
+<script>
+    $('#myTable tfoot tr td').each(function () {
+        var title = $(this).text();
+        var title = $(this).text();
+        var width = 'width: 100%;';
+        var id = '';
+        $(this).html('<input type="text" style="' + width + '" ' + id + ' placeholder="Buscar ' + title + '" />');
+    });
+    var datatable = $('#myTable').DataTable({
+        "dom": 'rtpl',
+        "order": [[8, "desc"]],
+        "searching": true,
+        "bFilter": true,
+        "language": {
+            "decimal": ",",
+            "thousands": ".",
+            "sProcessing": "Procesando...",
+            "sLengthMenu": "Mostrar _MENU_ registros",
+            "sZeroRecords": "No se encontraron resultados",
+            "sEmptyTable": "Ningún dato disponible en esta tabla",
+            "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+            "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+            "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+            "sInfoPostFix": "",
+            "sSearch": "Buscar:",
+            "sUrl": "",
+            "sInfoThousands": ",",
+            "sLoadingRecords": "Cargando...",
+            "oPaginate": {
+                "sFirst": "Primero",
+                "sLast": "Último",
+                "sNext": "Siguiente",
+                "sPrevious": "Anterior"
+            },
+            "oAria": {
+                "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+            }
+        },
+        "lengthMenu": [[15, 50, 100, -1], [15, 50, 100, "Todos"]],
+        "iDisplayLength": 15
+    });
+    datatable.columns().every(function () {
+        var that = this;
+        $('input', this.footer()).on('keyup change', function () {
+            if (that.search() !== this.value) {
+                that
+                    .search(this.value)
+                    .draw();
+            }
+        });
+    });
+</script>
+
+<script>
+     $('#grafica').highcharts({
+                title: {
+                  text: "RESPUESTA CEDI"
+                },
+                subtitle: {
+                    text: ''
+                },
+             colors: [
+                 '#00c0ef',
+                ],
+
+                yAxis: {
+                    title: {
+                        text: 'DIAS'
+                    }
+                },
+                xAxis: {
+                    categories: [
+                         @foreach (BI_REYMON.Utilidades.pedcontado r in ViewBag.graf)
+                         {
+                             if (r.tiem_res != null)
+                             {
+                                <Text>['</Text>@(r.tiem_res)<Text>'],</Text>
+                             }
+                        }
+                    ]
+         },
+         plotOptions: {
+             series: {
+                 borderWidth: 0,
+                 dataLabels: {
+                     enabled: true,
+                     format: '{point.y}',
+                 }
+             }
+         },
+
+                series: [  {
+                    name: 'pedidos',
+                    type: 'column',
+                    data: [
+                        @foreach (BI_REYMON.Utilidades.pedcontado r in ViewBag.graf)
+                        {
+                            if (r.tiem_res != null)
+                            {
+                                <Text>[</Text>@String.Format("{0:###}", r.cantidad)<Text>],</Text>
+                            }
+                        }
+                    ],
+                    showInLegend: false,
+
+                }]
+    });
+</script>
+

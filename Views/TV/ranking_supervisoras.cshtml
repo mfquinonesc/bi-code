@@ -1,0 +1,121 @@
+﻿@{
+    Layout = null;
+}
+
+<style>
+
+    body {
+        background-image: url('../../Content/img/TV/Ranking_sup.png');
+        background-size: cover;
+    }
+
+    .contTbl {
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    td {
+        border-color: transparent;
+    }
+
+    .titulo {
+        text-align: center;
+        font-size: 70px;
+        margin: 15px;
+        font-family: 'Segoe UI';
+        font-weight: normal;
+        color: white;
+    }
+
+    .imgRedonda {
+        width: 30%;
+        border-radius: 150px;
+    }
+
+    .borde {
+        border: hidden;
+    }
+
+    .Copas {
+        width: 40%;
+        position: relative;
+    }
+
+    .Puestos {
+        text-align: center;
+        font-size: 18px;
+        position: relative;
+        color: #efb810;
+        font-family: 'Segoe UI'
+    }
+
+    .Copas.pri {
+        bottom: 100px;
+    }
+
+    .Puestos.pri {
+        bottom: 90px;
+    }
+
+    div {
+        text-align: center;
+    }
+
+    .Tbl {
+        display: inline-table;
+    }
+
+    .Pie {
+        background-color: white;
+    }
+</style>
+
+<div>
+    <table class="table table-light Tbl">
+        <thead>
+            <tr class="borde">
+                <th colspan="5"><p class="titulo">Ranking Supervisoras</p></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="borde">
+                <td></td>
+                <td style="text-align:center">
+                    <img src="~/Content/img/TV/fotoMujer-2.jpg" class="imgRedonda">
+                </td>
+                <td></td>
+            </tr>
+            <tr class="borde" style="text-align:center">
+                <td>
+                    <img src="~/Content/img/TV/fotoMujer-2.jpg" class="imgRedonda">
+                </td>
+                <td></td>
+                <td>
+                    <img src="~/Content/img/TV/fotoMujer-2.jpg" class="imgRedonda">
+                </td>
+            </tr>
+            <tr class="borde" style="text-align:center">
+                <td>
+                    <img class="Copas seg" src="~/Content/img/TV/TVshow-02.png" />
+                </td>
+                <td>
+                    <img class="Copas pri" src="~/Content/img/TV/TVshow-04.png" />
+                </td>
+                <td>
+                    <img class="Copas ter" src="~/Content/img/TV/TVshow-03.png" />
+                </td>
+            </tr>
+            <tr class="borde" style="text-align:center">
+                <td>
+                    <p class="Puestos seg">Segundo puesto</p>
+                </td>
+                <td>
+                    <p class="Puestos pri">Primer puesto</p>
+                </td>
+                <td>
+                    <p class="Puestos ter">Tercer puesto</p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

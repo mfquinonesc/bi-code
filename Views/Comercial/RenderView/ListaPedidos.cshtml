@@ -1,0 +1,553 @@
+﻿@using BI_REYMON.Utilidades;
+@using BI_REYMON.Models.BI_REYMON;
+
+
+@model List<ListaPedidos>
+
+
+@{
+
+    ViewBag.Title = "ListaPedidos";
+    Layout = null;
+
+}
+
+
+<style>
+
+    #w {
+        max-width: 8vw; /**Ancho por celda*/
+        min-width: 8vw; /**Ancho por celda*/
+        padding: 1px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+        #w:hover {
+            width: auto;
+            white-space: initial;
+            overflow: visible;
+        }
+
+    #d {
+        max-width: 4vw; /**Ancho por celda*/
+        min-width: 4vw; /**Ancho por celda*/
+        padding: 1px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+        #d:hover {
+            width: auto;
+            white-space: initial;
+            overflow: visible;
+        }
+</style>
+
+
+<style>
+
+    tfoot {
+        display: table-header-group !important;
+    }
+
+    #lista .modal-body {
+        position: relative;
+        padding: 15px;
+        height: 100%;
+    }
+
+    #lista .modal-dialog {
+        width: 95%;
+        margin: 30px auto;
+        margin-left: auto;
+    }
+
+    #myTable tr th {
+        padding: 2px;
+        border-color: gainsboro;
+    }
+
+    #myTable tr td {
+        padding: 2px;
+        border-color: gainsboro;
+    }
+
+    #myTable {
+        border-color: gainsboro;
+        font-size: 13px;
+    }
+</style>
+
+
+@{
+
+    string transportadora = "";
+    decimal? TotalValor = 0;
+    decimal? reemplazos = 0;
+    decimal? nivel = 0;
+    decimal? valpor = 0;
+    decimal? por = 0;
+    decimal? ontime = 0;
+    decimal? Valontime = 0;
+    decimal? cantidad = 0;
+    string on = "";
+    string re = "";
+    string ni = "";
+    string co = "";
+
+    reemplazos = (Model.ToList().Sum(f => f.CantFac)) - (Model.ToList().Sum(f => f.CantFP));
+
+    if (Model.Count() != 0)
+    {
+        nivel = Model.ToList().Sum(f => f.CantFac) == 0 || Model.ToList().Sum(f => f.CantPed) == 0 ? 0 : (Model.ToList().Sum(f => f.CantFac) / Model.ToList().Sum(f => f.CantPed)) * 100;
+        por = Model.ToList().Sum(f => f.CantFP) == 0 || Model.ToList().Sum(f => f.CantPed) == 0 ? 0 : (Model.ToList().Sum(f => f.CantFP) / Model.ToList().Sum(f => f.CantPed)) * 100;
+        cantidad = Model.ToList().Select(x => x.OntimeCedi).Count();
+        ontime = Model.ToList().Sum(f => f.OntimeCedi);
+        ontime = (ontime / cantidad);
+        foreach (listaPedidos item in ((List<listaPedidos>)ViewBag.refe).ToList())
+        {
+            TotalValor += item.vr_brutof;
+        }
+    }
+    else
+    {
+        nivel = 0;
+        por = 0;
+        ontime = 0;
+        TotalValor = 0;
+    }
+
+}
+
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="contentModal">
+        </div>
+    </div>
+</div>
+
+
+<table id="myTable" class="table table-bordered table-condensed table-responsive" style="width:100%;color:#222d32;">
+
+    <thead id="r">
+
+        <tr id="r" style="text-align-last:center;">
+            <th id="no" class='text-xs-center'>No.</th>
+            <th id="r" class='text-xs-center'>PVC</th>
+            <th class='text-xs-center' style="width: 255px; ">CLIENTE</th>
+            <th id="r" class='text-xs-center'>PUNTO <br /> ENVIO</th>
+            <th id="r" class='text-xs-center'>DIRECCION</th>
+            <th id="r" class='text-xs-center'>FACTURA</th>
+            <th id="r" class="text-xs-center">TRANS</th>
+            <th id="r" class="text-xs-center">GUÍA</th>
+            <th id="r" class='text-xs-center'>ESTADO</th>
+            <th id="va" class='text-xs-center'>VALOR</th>
+            <th id="fa" class='text-xs-center'>FACTURADO</th>
+            <th id="r" class='text-xs-center'>CREADO</th>
+            <th id="r" class='text-xs-center'>ENTREGA</th>
+            <th id="r" class='text-xs-center'>DESPACHO</th>
+            <th id="r" class='text-xs-center'>CANTPED</th>
+            <th id="r" class='text-xs-center'>CANTDES</th>
+            <th id="r" class='text-xs-center'>NS</th>
+            <th id="r" class='text-xs-center'>ONTIME</th>
+        </tr>
+
+        <tr style="background-color:lightskyblue;">
+            <td colspan="9"></td>
+            <td style="text-align:center"></td>
+            <td style="text-align:center"></td>
+            <td colspan="3"></td>
+            <td style="text-align:center"></td>
+            <td style="text-align:center"></td>
+            <td style="text-align:center"></td>
+            <td style="text-align:center"></td>
+        </tr>
+
+    </thead>
+
+    <tfoot>
+        <tr id="hol">
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+        </tr>
+    </tfoot>
+
+    <tbody>
+
+        @{
+            foreach (ListaPedidos item in Model.ToList())
+            {
+                if (item.IdVehiculo != null)
+                {
+                    transportadora = item.IdVehiculo.TrimEnd().ToUpper();
+                }
+                if (item.Factura != null && !item.Factura.Contains("TCE"))
+                {
+                    valpor = (item.CantFP != 0 && item.CantPed != 0) ? (item.CantFP / item.CantPed * 100) : 0;
+                }
+                else
+                {
+                    valpor = (item.CantFac != 0 && item.CantPed != 0) ? (item.CantFac / item.CantPed * 100) : 0;
+                }
+                if (item.CantPed != 0)
+                {
+                    nivel = (item.CantFac != 0 && item.CantPed != 0) ? (item.CantFac / item.CantPed) * 100 : 0;
+                }
+                Valontime = item.OntimeCedi;
+                reemplazos = (item.CantFac - item.CantFP);
+                if (valpor >= 95) { re = "success"; } else if (valpor <= 71) { re = "danger"; } else { re = ""; }
+                if (nivel >= 95) { ni = "success"; } else if (nivel <= 71) { ni = "danger"; } else { ni = ""; }
+                if (Valontime >= 95) { on = "success"; } else if (Valontime <= 71) { on = "danger"; } else { on = ""; }
+                <tr>
+                    <!--TICKET, PVC, CLIENTE, PUNTO ENVIO Y FACTURA-->
+
+                    <td id="a" align="center">@item.Ticket</td>
+
+                    <td align="center">
+                        <a onclick="Javascript:LoadModalOP('@item.Pedido',@item.RowIdPed)" id="d">@String.Format("{0:###,0.}", item.Pedido)</a>
+                    </td>
+
+                    <td align="center">@item.Cliente</td>
+                    <td align="center">@item.Punto</td>
+                    <td align="center">@item.direccion</td>
+                    @if (item.Factura != null)
+                    {
+                        if (item.Factura.Contains("FVS"))
+                        {
+                            <td align="center">
+                                <form action="Download" method="post" target="_blank">
+                                    <input type="text" class="form-control" name="fileName" id="facturainput" value="@item.Factura" placeholder="@item.Factura" style="visibility:hidden; width:1px; height:1px; position: absolute;">
+                                    <button type='submit' class="btn btn-primary">@item.Factura</button>
+                                </form>
+                            </td>
+                        }
+                        else
+                        {
+                            <td></td>
+                        }
+                    }
+                    else
+                    {
+                        <td></td>
+                    }
+
+                    <!--TRANS Y GUÍA-->
+                    <td align="center" id="d">@item.IdVehiculo</td>
+                    @if (item.IdVehiculo != null)
+                    {
+                        if (transportadora.Contains("TCC"))
+                        {
+                            <td align="center" id="w"><a href="https://www.tcc.com.co/rastreo/?tipo=RE&documento=@item.Guia" target="_blank"> @item.Guia</a></td>
+                        }
+                        else if (transportadora.Contains("DEPR")) // DEPRISA
+                        {
+                            <td align="center" id="w"> <a href="https://www.deprisa.com//Tracking/?track=@item.Guia" target="_blank"> @item.Guia </a> </td>
+                        }
+                        else
+                        {
+                            <td align="center" id="w">@item.Guia</td>
+                        }
+                    }
+                    else
+                    {
+                        <td align="center" id="w">@item.Guia</td>
+                    }
+
+                    <!--ESTADO-->
+                    @if (item.Estado == "Despachado" && item.Guia != null)
+                    {
+                        <td align="center">@item.Estado</td>
+                    }
+                    else if (item.Estado == "Despachado" && item.Guia == null)
+                    {
+                        <td align="center">Remisionado</td>
+                    }
+                    else
+                    {
+                        <td align="center">@item.Estado</td>
+                    }
+
+                    <!--VALOR Y FACTURADO-->
+                    <td align="center"> @String.Format("${0:###,0.}", item.VrBruto) </td>
+                    @if (item.VrBruto >= item.VrBrutoF)
+                    {
+                        <td align="center"> @String.Format("${0:###,0.}", item.VrBrutoF) </td>
+                    }
+                    else
+                    {
+                        <td align="center">$0</td>
+                    }
+
+                    <!--FECHAS-->
+                    <td align="center">@String.Format("{0:##/0#/#0}", item.Fecha)</td>
+                    <td align="center">@String.Format("{0:##/0#/#0}", item.FechaEntrega)</td>
+                    <td align="center">@String.Format("{0:##/0#/#0}", item.FechaFactura)</td>
+
+                    <!--CANTIDADES Y PORCENTAJE-->
+                    <td id="a" align="center"> @String.Format("{0:###,0.}", item.CantPed) </td>
+                    <td id="a" align="center"> @String.Format("{0:###,0.}", item.CantFac) </td>
+                    <td align="center" class="text-xs-right @re">@String.Format("{0:###,0.}%", Math.Round((double?)valpor != null ? (double)valpor : 0)) </td>
+                    <td align="center" class="text-xs-right @on"> @String.Format("{0:###,0.}%", Math.Round((double?)Valontime != null ? (double)Valontime : 0)) </td>
+
+                </tr>
+            }
+        }
+    </tbody>
+
+</table>
+
+<script>
+
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+
+            var header = $("#myTable").find("tr");
+            tab_text += "<tr bgcolor='#87AFC6'>" + header[0].innerHTML + "</tr>";
+            tab_text += "<tr bgcolor='#3C8DBC'>" + header[1].innerHTML + "</tr>";
+            var rows = $("#myTable tbody tr");
+
+
+            for (j = 0; j < rows.length; j++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+            }
+            tab_text = tab_text + "</table>";
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    })()
+
+    $("#ExportarDetallado").click(function () {
+        ModalProcesandoShow();
+        $.ajax({
+            type: 'GET',
+            url: 'Exportar',
+            data: {
+                asesor: $('#asesor').val(),
+                mercaderista: $('#mercaderista').val(),
+                cliente: $('#cliente').val(),
+                fechaIn: $('#fecha').val(),
+                fechaFn: $('#fecha1').val(),
+                estado: $('#estado').val(),
+                cambiar: $('#r').val(),
+                condicion: $('#condicion').val(),
+                zona: $('#zona').val(),
+                rol: $('#rolid').val(),
+            },
+            success: function (result) {
+                ModalProcesandoHiden();
+                var a = result;
+                $("#ExportarDetallado").attr("href", result);
+                $("#ExportarDetallado").attr("download", "PlanoDetallado");
+            }
+        });
+    })
+
+    function KeyUp_FormatoModena(n) {
+        n = String(n).replace(/\D/g, "");
+        return n === '' ? n : Number(n).toLocaleString();
+    }
+
+    $(document).ready(function () {
+
+        $('#myTable tfoot tr th').each(function () {
+            var title = $(this).text();
+            var width = 'width: 100%;';
+            var id = '';
+            $(this).html('<input type="text" style="' + width + '" ' + id + ' placeholder="Buscar ' + title + '" />');
+        });
+        var Tablita = $('#myTable').DataTable({
+            "footerCallback": function (row, data, start, end) {
+                var api = this.api(), data;
+
+                // Remove the formatting to get integer data for summation
+                var intVal = function (i) {
+                    return typeof i === 'string' ?
+                        i.replace(/[\$,.%<div class="b"></div>]/g, '') * 1 :
+                        typeof i === 'number' ?
+                            i : 0;
+                };
+                /*Total over all pages*/
+                total9 = api
+                    .column(9)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                total10 = api
+                    .column(10)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                total14 = api
+                    .column(14)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                total15 = api
+                    .column(15)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                total16 = api
+                    .column(16)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                total17 = api
+                    .column(17)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                /*Total over this page*/
+                pageTotal9 = api
+                    .column(9, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                pageTotal10 = api
+                    .column(10, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                pageTotal14 = api
+                    .column(14, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                pageTotal15 = api
+                    .column(15, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                pageTotal16 = api
+                    .column(16, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                pageTotal17 = api
+                    .column(17, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                //Validación
+
+                var Roww16 = ((parseFloat(pageTotal16 / $("#myTable").DataTable().rows({ filter: 'applied' }).nodes().length)).toFixed() > 0)
+                    ? parseFloat(pageTotal16 / $("#myTable").DataTable().rows({ filter: 'applied' }).nodes().length).toFixed()
+                    : (0);
+
+                var Roww17 = ((parseFloat(pageTotal17 / $("#myTable").DataTable().rows({ filter: 'applied' }).nodes().length)).toFixed() > 0)
+                    ? parseFloat(pageTotal17 / $("#myTable").DataTable().rows({ filter: 'applied' }).nodes().length).toFixed()
+                    : (0);
+
+                // Update Thead
+                this.api().context[0].aoHeader[1][0].cell.innerHTML = ('<strong>' + 'TOTAL:' + '</strong>');
+                this.api().context[0].aoHeader[1][9].cell.innerHTML = ('<strong>' + '$' + KeyUp_FormatoModena(pageTotal9) + '</strong>');
+                this.api().context[0].aoHeader[1][10].cell.innerHTML = ('<strong>' + '$' + KeyUp_FormatoModena(pageTotal10) + '</strong>');
+                this.api().context[0].aoHeader[1][14].cell.innerHTML = ('<strong>' + '' + KeyUp_FormatoModena(pageTotal14) + '</strong>');
+                this.api().context[0].aoHeader[1][15].cell.innerHTML = ('<strong>' + '' + KeyUp_FormatoModena(pageTotal15) + '</strong>');
+                this.api().context[0].aoHeader[1][16].cell.innerHTML = ('<strong>' + '' + Roww16 + '%' + '</strong>');
+                this.api().context[0].aoHeader[1][17].cell.innerHTML = ('<strong>' + '' + Roww17 + '%' + '</strong>');
+                //this.api().context[0].aoHeader[1][14].cell.innerHTML = ('<strong>' + '' + parseFloat(pageTotal14 / $("#myTable").DataTable().rows({ filter: 'applied' }).nodes().length).toFixed() + '%' + '</strong>');
+            },
+            "processing": true,
+            "dom": 'rtpl',
+            "order": [[1, "desc"]],
+            'orderCellsTop': true,
+            'fixedHeader': true,
+            "searching": true,
+            "bFilter": true,
+            "language": {
+                "decimal": ",",
+                "thousands": ".",
+                "sProcessing": "Procesando...",
+                "sLengthMenu": "Mostrar _MENU_ registros",
+                "sZeroRecords": "No se encontraron resultados",
+                "sEmptyTable": "Ningún dato disponible en esta tabla",
+                "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                "sInfoPostFix": "",
+                "sSearch": "Buscar:",
+                "sUrl": "",
+                "sInfoThousands": ",",
+                "sLoadingRecords": "Cargando...",
+                "oPaginate": {
+                    "sFirst": "Primero",
+                    "sLast": "Último",
+                    "sNext": "Siguiente",
+                    "sPrevious": "Anterior"
+                },
+                "oAria": {
+                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                }
+            },
+            "lengthMenu": [[10, 50, 100, -1], [10, 50, 100, "Todos"]],
+            "iDisplayLength": -1,
+        });
+        Tablita.columns().every(function () {
+            var that = this;
+            $('input', this.footer()).on('keyup change', function () {
+                if (that.search() !== this.value) {
+                    that
+                        .search(this.value)
+                        .draw();
+                }
+            });
+        });
+
+    })
+
+</script>

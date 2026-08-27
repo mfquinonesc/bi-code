@@ -1,0 +1,731 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    ViewBag.Title = "PPTO por Cliente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+    ViewBag.usuario = Session["curUser"];
+    //string Fechainicio = DateTime.Now.AddYears(-1).ToString("yyyy") + "01";
+    string Fechainicio = DateTime.Now.ToString("yyyy") + "01";
+    string FechaFin = DateTime.Now.ToString("yyyy") + "12";
+}
+
+<!--Estilos Table-->
+<style>
+
+    table {
+        border-bottom: 6px solid #808080;
+    }
+
+    #myTable tbody tr:hover {
+        background-color: #C2C2C2 !important;
+    }
+
+    #myTable2 tbody tr:hover {
+        background-color: #C2C2C2 !important;
+    }
+
+    tfoot {
+        display: table-header-group;
+    }
+
+    #myTable tr th {
+        padding: 3px 3px;
+        border-color: gainsboro;
+        background: #d4dae0;
+    }
+
+    #myTable tr th {
+        padding: 3px 3px;
+        border-color: gainsboro;
+    }
+
+    #myTable tr td {
+        padding: 3px 3px;
+        border-color: gainsboro;
+    }
+
+    #myTable2 {
+        border-color: gainsboro;
+    }
+
+        #myTable2 tr th {
+            padding: 3px 3px;
+            border-color: gainsboro;
+            background: #d4dae0;
+        }
+
+        #myTable2 tr th {
+            padding: 3px 3px;
+            border-color: gainsboro;
+        }
+
+        #myTable2 tr td {
+            padding: 3px 3px;
+            border-color: gainsboro;
+        }
+
+    #myTable2 {
+        border-color: gainsboro;
+    }
+</style>
+
+<!--Estilos Grafica #1 De #2-->
+<style>
+
+    .resizable {
+        display: block;
+        width: 850px;
+        height: 500px;
+        float: left;
+        border: 2px dashed #ddd;
+        overflow: hidden;
+        position: relative;
+    }
+
+    @@media (min-width: 768px) {
+        .resizable {
+            width: 100%;
+        }
+    }
+</style>
+
+<!--Modal-->
+<div class="modal fade" id="lista" role="dialog">
+    <div class="modal-dialog modal-lg">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+
+            <!-- Title Modal-->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Busqueda Avanzada</h4>
+            </div>
+
+            <!-- Content Modal-->
+            <div class="modal-body">
+                <div class="container" style="width:100%;">
+                    <div class="panel-group">
+
+                        <!--SELECT CLIENTE-->
+                        <div class="panel panel-info">
+                            <!--SUB TITTLE SELECTS-->
+                            <div class="panel-heading">CLIENTE</div>
+                            <div class="panel-body">
+
+                                <!--PRIMEROS SELECTS-->
+                                <div class="row">
+
+                                    <!--ZONA-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Zona:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="zona" name="zona" style="width:100%" class="form-control js-example-basic-single">
+                                                    <option value="" selected>Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--ASESOR-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Asesor:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+
+                                                @if (ViewBag.usuario.RolID == 9)
+                                                {
+
+                                                    <select id="asesor" name="asesor" style="width:100%" class="form-control js-example-basic-single" disabled>
+                                                        <option value="">Seleccione...</option>
+
+                                                        @foreach (var item in ViewBag.asesor)
+                                                        {
+                                                            if (ViewBag.usuario.RolID == 9)
+                                                            {
+
+                                                                string nombre = "";
+                                                                if (item.Id == Convert.ToString(ViewBag.usuario.Identificacion))
+                                                                {
+                                                                    nombre = item.Label;
+                                                                    <option value=@ViewBag.usuario.Identificacion selected>@nombre </option>
+                                                                }
+
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value="@item.Id">@item.Label</option>
+
+                                                            }
+                                                        }
+
+                                                    </select>
+
+                                                }
+                                                else
+                                                {
+
+                                                    <select id="asesor" name="asesor" style="width:100%" class="form-control js-example-basic-single">
+                                                        <option value="">Seleccione...</option>
+
+                                                        @foreach (var item in ViewBag.asesor)
+                                                        {
+                                                            if (ViewBag.usuario.RolID == 9)
+                                                            {
+
+                                                                string nombre = "";
+                                                                if (item.Id == Convert.ToString(ViewBag.usuario.Identificacion))
+                                                                {
+                                                                    nombre = item.Label;
+                                                                    <option value=@ViewBag.usuario.Identificacion selected>@nombre </option>
+                                                                }
+
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value="@item.Id">@item.Label</option>
+
+                                                            }
+                                                        }
+
+                                                    </select>
+
+                                                }
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--MERCADERISTA-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Mercaderista:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="mercaderista" name="mercaderista" style="width:100%" class="form-control js-example-basic-single">
+                                                    <option value="">Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!--SEGUNDOS SELECTS-->
+                                <div class="row">
+                                    <!--CLIENTE-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Cliente:</strong></span>
+                                            </div>
+
+                                            @if (ViewBag.usuario.RolID == 9)
+                                            {
+
+
+                                                <div class="col-md-8">
+                                                    <select id="cliente" name="cliente" style="width:100%" class="form-control js-example-basic-single" disabled="">
+                                                        <option value="0" selected>Seleccione...</option>
+                                                    </select>
+                                                </div>
+
+                                            }
+                                            else
+                                            {
+                                                <div class="col-md-8">
+                                                    <select id="cliente" name="cliente" style="width:100%" class="form-control js-example-basic-single">
+                                                        <option value="0" selected>Seleccione...</option>
+                                                    </select>
+                                                </div>
+                                            }
+
+
+                                        </div>
+                                    </div>
+                                    <!--SUCURSAL-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Sucursal:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="sucursal" name="sucursal" style="width:100%" class="form-control js-example-basic-single" disabled>
+                                                    <option value="">Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--PUNTO DE ENVIO-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Punto Envio:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="punto" tabindex="-1" style="width:100%" class="form-control" disabled>
+                                                    <option value="">Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!--TERCER SELECTS-->
+                        <div class="row" style="margin:10px;">
+
+                            <!--FECHA INICIO-->
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Inicial:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <input type="text" id="mesini" style=" border-radius: 5px;" class="form-control" value="@Fechainicio" />
+                                    </div>
+                                </div>
+                            </div>
+                            <!--FECHA FIN-->
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Final:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <input type="text" id="mesfin" style=" border-radius: 5px;" class="form-control" value="@FechaFin" />
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">&nbsp;&nbsp; <input class="c btn btn-primary" id="filtro" style="float:right;" type="button" onclick="filtro()" disabled="" value="Generar consulta" /></div>
+        </div>
+
+    </div>
+</div>
+
+<!--Encabezado-->
+<div id="divsuperior" style="padding: 0" class="row">
+    <div id="ContTitulo" class="col-xs-6 col-md-4" style="margin-top:0px">
+        <h4 id="Titulo" class="texto" style="margin-top:0px;font-size: 20px ; float:left; font-weight:600; color:#386285;">Presupuesto Por Cliente</h4>
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-8">
+        <!--Titulo BI-->
+        <div class="col-md-3" style="padding: 0;float: right;width: 214px;">
+            <div style="float:right;">
+                <button class="btnTitlee" style="vertical-align:middle">
+                    <span class="Titlee">BI&nbsp;</span>
+                    <span class="Titlee2"></span>
+                </button>
+            </div>
+        </div>
+        <!--Button Exportar-->
+        <a id="Exportar" style="float:right;margin-top: 8px;" class="btn btn-sm btn-success">Exportar</a>
+        <h3 style="float:right;margin-top:0px; margin-bottom:0px;">&nbsp;&nbsp;</h3>
+        <!--Busqueda Avanzada-->
+        <h3 type="button" class="btn btn-info btn-sm " style="float:right;margin-top:8px;" data-toggle="modal" data-target="#lista">Busqueda Avanzada</h3> <br>
+        <br>
+        <br>
+        <br>
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md-12"><hr style="margin-top:5px" /></div>
+</div>
+
+<!--Table Y Grafica-->
+<div id="Graficos" class="table-responsive">
+
+</div>
+
+<!--Fecha De Modificacion-->
+<form class="" id="form">
+    <input type="hidden" value="Monitor Op" name="nombre" />
+    <input type="hidden" value="@DateTime.Now.ToString("hh:mm:ss")" name="hora" />
+    <input type="hidden" value="@DateTime.Now.ToString("dd/MM/yyyy")" name="fecha" />
+</form>
+
+@{
+    if (ViewBag.masdasde == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (Menu item in ViewBag.me)
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+}
+
+<!--Funciones Para Cargar Los Selects Iniciar Por Primera Vez-->
+<script>
+
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+        $('select').select2({
+            required: true
+        });
+
+        $('#mesini, #mesfin').datepicker({
+            format: "yyyymm",
+            startView: 1,
+            minViewMode: 1,
+            maxViewMode: 2,
+            autoclose: true
+            //endDate: new Date()
+        });
+
+        // Manejador de cambio en el datepicker #mesini
+        $('#mesini').on('changeDate', function (selected) {
+            // Obtenemos el año seleccionado en #mesini
+            var selectedYear = selected.date.getFullYear();
+
+            // Actualizamos las opciones disponibles en #mesfin
+            $('#mesfin').datepicker('setStartDate', new Date(selectedYear, 0));
+            $('#mesfin').datepicker('setEndDate', new Date(selectedYear, 11));
+
+        });
+
+    })
+
+    //Funciones para Validacion De  Selects Al Iniciar Page
+    $(document).ready(function () {
+
+        document.getElementById('sucursal').disabled = true;
+        document.getElementById('punto').disabled = true;
+
+        if (@ViewBag.usuario.RolID == 9) {
+            Cargarzona($("#asesor").val());
+            CargarCliente("", $("#asesor").val());
+            CargarMercaderista("", $("#asesor").val());
+            CargarCliente("", $("#asesor").val());
+
+        }
+        else {
+            CargarCliente("", "");
+            CargarMercaderista("","");
+            Cargarzona("");
+        }
+    })
+
+</script>
+
+<!--Filtros Selects Y Button-->
+<script>
+
+    $("#zona").change(function () {
+
+        @if (ViewBag.usuario.RolID == 9)
+        {
+            <Text>
+        if ($(this).val() === '') {
+
+            $("#cliente").prop("disabled", true); //Bloqueado
+            $("#filtro").prop("disabled", true); //Bloqueado
+            //$("#zona").prop("disabled", true); //Bloqueado
+
+            //Cargarzona($("#asesor").val());
+            CargarMercaderista("", $("#asesor").val());
+            CargarCliente("", $("#asesor").val());
+            //CargarAsesor("", null, "");
+            CargarSucursal("", "", "");
+            CargarPunto("", "", "");
+
+            }
+        else if ($("#asesor").val() != '' && $(this).val() != '') {
+
+            $("#cliente").prop("disabled", false); //Desbloqueado
+            $("#filtro").prop("disabled", true); //Bloqueado
+
+            CargarMercaderista($("#zona").val(), $("#asesor").val());
+            CargarCliente($("#zona").val(), $("#asesor").val());
+
+            }
+        else
+        {
+            alert("Error!!!");
+        }
+
+        </Text>
+
+        }
+        else
+        {
+
+        <Text>
+
+        if ($(this).val() === '') {
+
+            //$("#cliente").prop("disabled", true); //Bloqueado
+            $("#filtro").prop("disabled", true); //Bloqueado
+
+                Cargarzona("");
+                CargarAsesor("", null, "");
+                CargarMercaderista("", "");
+                CargarCliente("", "");
+                CargarSucursal("", "", "");
+                CargarPunto("", "", "");
+
+            }
+        else if ($("#asesor").val() != '' && $(this).val() != '') {
+
+            //$("#cliente").prop("disabled", false); //Desbloqueado
+            $("#filtro").prop("disabled", true); //Bloqueado
+
+                CargarMercaderista($("#zona").val(), $("#asesor").val());
+                CargarCliente($("#zona").val(), $("#asesor").val());
+
+            }
+        else
+            {
+
+            //$("#cliente").prop("disabled", false); //Desbloqueado
+            $("#filtro").prop("disabled", true); //Bloqueado
+
+                CargarAsesor("", null, $("#zona").val());
+                CargarMercaderista($("#zona").val(), "");
+                CargarCliente($("#zona").val(), "");
+        }
+
+        </Text>
+
+        }
+
+    });
+
+    $("#asesor").change(function () {
+
+        @if (ViewBag.usuario.RolID == 9)
+        {
+            <Text></Text>
+        }
+        else
+        {
+            <Text>
+        if ($(this).val() === '') {
+
+            //$("#cliente").prop("disabled", true); //Bloqueado
+            $("#sucursal").prop("disabled", true); //Bloqueado
+            $("#punto").prop("disabled", true); //Bloqueado
+            $("#filtro").prop("disabled", true); //Bloqueado
+
+            Cargarzona("");
+            CargarAsesor("", null, "");
+            CargarMercaderista("", "");
+            CargarCliente("", "");
+            CargarSucursal("", "", "");
+            CargarPunto("", "", "");
+
+        }
+        else if ($("#zona").val() != '' && $(this).val() != '') {
+
+            //$("#cliente").prop("disabled", false); //Desbloqueado
+            $("#filtro").prop("disabled", true); //Bloqueado
+
+            CargarMercaderista($("#zona").val(), $("#asesor").val());
+            CargarCliente($("#zona").val(), $("#asesor").val());
+        }
+        else {
+
+            //$("#cliente").prop("disabled", false); //Desbloqueado
+            $("#filtro").prop("disabled", true); //Bloqueado
+
+            Cargarzona($(this).val());
+            CargarMercaderista("", $(this).val());
+            CargarCliente("", $(this).val());
+
+        }
+
+        </Text>
+        }
+
+
+    });
+
+    $("#mercaderista").change(function () {
+        if ($(this).val() == 0) {
+            $("#filtro").prop("disabled", true); //Bloqueado
+        }
+        else {
+            $("#filtro").prop("disabled", false); //Desbloqueado
+        }
+    })
+
+    $("#cliente").change(function () {
+
+        if ($(this).val() == 0) {
+
+            $("#sucursal").prop("disabled", true); //Bloqueado
+            $("#punto").prop("disabled", true); //Bloqueado
+            $("#filtro").prop("disabled", true); //Bloqueado
+
+        }
+        else {
+
+            $("#sucursal").prop("disabled", false);  //Desbloqueado
+            $("#punto").prop("disabled", false); //Desbloqueado
+            $("#filtro").prop("disabled", false); //Desbloqueado
+
+            CargarSucursal($("#cliente").val(), $("#zona").val())
+            CargarPunto($("#zona").val(), $("#cliente").val(), $("#sucursal").val(), $("#mercaderista").val());
+
+        }
+
+    });
+
+    function filtro() {
+        ModalProcesandoShow();
+
+        $.ajax({
+            url: "FiltroProyeccionPE",
+            data: {
+                asesor: $('#asesor').val(),
+                zona: $('#zona').val(),
+                merca: $('#mercaderista').val(),
+                cliente: $('#cliente').val(),
+                sucu: $('#sucursal').val(),
+                punto: $('#punto').val(),
+                //fecha
+                mesini: $('#mesini').val(),
+                mesfin: $('#mesfin').val(),
+            },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $("#Graficos").empty();
+                $("#Graficos").append(data.NombreR);
+                $("#lista").modal('hide');
+            },
+            error: function (error) {
+                Mensaje('error', 'Error Al Cargar Registros')
+                ModalProcesandoHiden();
+            }
+
+        });
+    }
+
+</script>
+
+<!--Funciones Para Cargar Los Selects-->
+<script>
+
+    function Cargarzona(id) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "Selectzon",
+            data: { id: id },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#zona').empty();
+                $('#zona').append(data);
+            }
+
+        })
+    }
+    function CargarAsesor(ida, rol, idusu) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectVen",
+            data: { ida: ida, rol: rol, idusu: idusu },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#asesor').empty();
+                $('#asesor').append(data);
+            }
+        })
+    }
+    function CargarMercaderista(idzona, idvendedor) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectMerca",
+            data: { idzona: idzona, idvendedor: idvendedor },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#mercaderista').empty();
+                $('#mercaderista').append(data);
+            }
+        })
+
+    }
+    function CargarCliente(idzona, idasesor) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectCliente",
+            data: { idzona: idzona, idasesor: idasesor },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#cliente').empty();
+                $('#cliente').append(data);
+            }
+        })
+    }
+    function CargarSucursal(cliente, co) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectSucursal",
+            data: { cliente: cliente, co: co },
+            success: function (data) {
+                ModalProcesandoHiden();
+
+                $('#sucursal').empty();
+                $('#sucursal').append(data);
+            }
+        })
+    }
+    function CargarPunto(CO, idcliente, idsucursal, idmercaderista) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectPuntoEnvio",
+            data: {
+                CO: CO,
+                idcliente: idcliente,
+                idsucursal: idsucursal,
+                idmercaderista: idmercaderista
+            },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#punto').empty();
+                $('#punto').append(data);
+            }
+        })
+    }
+
+</script>
+
+<!--Funcion Cargar Page-->
+<script>
+    ModalProcesandoHiden();
+</script>
+

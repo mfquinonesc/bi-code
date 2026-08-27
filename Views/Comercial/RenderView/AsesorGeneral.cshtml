@@ -1,0 +1,170 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@{
+    ViewBag.Title = "AsesorGeneral";
+    Layout = null;
+    string color1 = "";
+    string color2 = "";
+    string color1_1 = "";
+    string color2_2 = "";
+    decimal? porcent1 = 0;
+    decimal? porcent2 = 0;
+    decimal? porcent1_1 = 0;
+    decimal? porcent2_2 = 0;
+    decimal? porcentfinal = 0;
+    decimal? porcentfinal2 = 0;
+    decimal? TotalPresupuestos = 0;
+    decimal? TotalPedidos = 0;
+    decimal? TotalFacturado = 0;
+    decimal? TotalDevolucion = 0;
+    decimal? TotalDescuento = 0;
+    decimal? TotalVentas = 0;
+    decimal? TotalNeto = 0;
+    List<VentasAsesor> lis = new List<VentasAsesor>();
+    lis = ViewBag.ListZona;
+}
+
+<Style>
+    * {
+        font-family: Calibri;
+    }
+
+    #tablazonas tr th {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #tablazonas tr td {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #tablazonas {
+        border-color: gray;
+    }
+
+    #tablaAsesores1 tr th {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #tablaAsesores1 tr td {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #tablaAsesores1 {
+        border-color: gray;
+    }
+</Style>
+
+<table class="table table-bordered  table-lg mt-lg mb-0" id="tablazonas" style="font-size: 12px; font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; vertical-align: middle; text-align:center">
+    <thead>
+        <tr>
+            <th colspan="10" style="vertical-align:middle; text-align:center;background-color:dimgrey;color:white;">CONSOLIDADO DE VENTAS</th>
+        </tr>
+        <tr style="text-align-last:center;color:#222d32;">
+            <th style="text-align: center;">PERIODO</th>
+            <th style="text-align: center;">PRESUPUESTO</th>
+            <th style="text-align: center;">PEDIDOS</th>
+            <th style="text-align: center;">%</th>
+            <th style="text-align: center;">FACTURADO</th>
+            <th style="text-align: center;">DEVOLUCIONES</th>
+            <th style="text-align: center;">DESCUENTOS</th>
+            <th style="text-align: center;">VENTAS REAL</th>
+            <th style="text-align: center;">NETO</th>
+            <th style="text-align: center;">%</th>
+        </tr>
+    </thead>
+    <tbody class="datosTabla" style="background-color:white;">
+        @foreach (var item in lis)
+        {
+            //Suma Totales
+            TotalPresupuestos += item.PRESUPUESTO;
+            TotalPedidos += item.PEDIDO;
+            TotalFacturado += item.FACTURA;
+            TotalDevolucion += item.DEVOLUCION;
+            TotalDescuento += item.NOTASINT;
+            TotalVentas += item.FACTURA + item.DEVOLUCION;
+            TotalNeto += (item.FACTURA + item.DEVOLUCION + item.NOTASINT);
+
+            //Conversiones
+            decimal? ventas = (item.FACTURA + item.DEVOLUCION);
+            decimal? neto = (item.FACTURA + item.DEVOLUCION + item.NOTASINT);
+
+            if (item.PRESUPUESTO != 0) { porcent1 = (item.PEDIDO / item.PRESUPUESTO) * 100; porcent2 = (neto / item.PRESUPUESTO) * 100; }
+            //Colores Porcentaje
+            if (porcent1 >= 95) { color1 = "success"; } else if (porcent1 <= 71) { color1 = "danger"; } else if (porcent1 == 0) { color1 = ""; } else { color1 = "warning"; }
+            if (porcent2 >= 95) { color2 = "success"; } else if (porcent2 <= 71) { color2 = "danger"; } else if (porcent1 == 0) { color2 = ""; } else { color2 = "warning"; }
+            //Finish Colores
+
+            <tr>
+                <th class="text-xs-left" style="vertical-align:middle; text-align:center;">@item.RMONTH</th>
+                <td>@String.Format("${0:###,0.}", item.PRESUPUESTO)</td>
+                <td>@String.Format("${0:###,0.}", item.PEDIDO)</td>
+                <td class="text-xs-right @color1" style="text-align:center;">@String.Format(" {0:###,0.}%", porcent1)</td>
+
+                <td>@String.Format("${0:###,0.}", item.FACTURA)</td>
+
+                @if (ViewBag.id2 != "1001")
+                {
+                    <td>@String.Format("${0:###,0.}", item.DEVOLUCION)</td>
+                    <td>@String.Format("${0:###,0.}", item.NOTASINT)</td>
+                }
+                else
+                {
+                    <td>@String.Format("${0:###,0.}", item.DEVOLUCION)</td>
+                    <td>@String.Format("${0:###,0.}", item.NOTASINT)</td>
+                }
+                <td>@String.Format("${0:###,0.}", ventas)</td>
+                <td>@String.Format("${0:###,0.}", neto)</td>
+                <td class="text-xs-right @color2" style="text-align:center;">@String.Format(" {0:###,0.}%", porcent2)</td>
+            </tr>
+
+
+        }
+    </tbody>
+    <tfoot>
+        @{
+            //Conversiones
+            if (TotalPresupuestos != 0) { porcent1_1 = (TotalPedidos / TotalPresupuestos) * 100; porcent2_2 = (TotalNeto / TotalPresupuestos) * 100; }
+            if (TotalPresupuestos != 0) { porcentfinal = (TotalPedidos / TotalPresupuestos) * 100; porcentfinal2 = (TotalNeto / TotalPresupuestos) * 100; }
+            //Colores Porcentaje
+            if (porcent1_1 >= 95) { color1_1 = "success"; } else if (porcent1_1 <= 71) { color1_1 = "danger"; } else if (porcent1_1 == 0) { color1_1 = ""; } else { color1_1 = "warning"; }
+            if (porcent2_2 >= 95) { color2_2 = "success"; } else if (porcent2_2 <= 71) { color2_2 = "danger"; } else if (porcent2_2 == 0) { color2_2 = ""; } else { color2_2 = "warning"; }
+
+            //Ultimo tfoot
+            if (porcentfinal <= 89) { color1 = "danger"; } else { color1 = "success"; }
+            if (porcentfinal2 <= 89) { color2 = "danger"; } else { color2 = "success"; }
+            //Finish Colores
+        }
+
+        <tr style="font-size:12px;background-color:#E3E5E6;">
+            <th style="text-align:center;" class="text-xs-left"> TOTAL</th>
+            <th style="text-align:center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalPresupuestos)</th>
+            <th style="text-align:center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalPedidos)</th>
+            <th style="text-align:center;" class="text-xs-right @color1_1">@String.Format(" {0:###,0.}%", porcent1_1)</th>
+            <th style="text-align:center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalFacturado)</th>
+            <th style="text-align:center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalDevolucion)</th>
+            <th style="text-align:center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalDescuento)</th>
+            <th style="text-align:center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalVentas)</th>
+            <th style="text-align:center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalNeto)</th>
+            <th style="text-align:center;" class="text-xs-right @color2_2">@String.Format(" {0:###,0.}%", porcent2_2)</th>
+        </tr>
+
+        <tr>
+            <th style="color: darkgray; font-weight:400; text-align:center;" class="text-xs-right">CORTE A DICIEMBRE</th>
+            <th style="color: darkgray; text-align: center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalPresupuestos)</th>
+            <th style="color: darkgray; text-align: center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalPedidos)</th>
+            <th style="color: darkgray; text-align: center;" class="text-xs-right @color1">@String.Format(" {0:###,0.}%", porcentfinal)</th>
+            <th style="color: darkgray; text-align: center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalFacturado)</th>
+            <th style="color: darkgray; text-align: center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalDevolucion)</th>
+            <th style="color: darkgray; text-align: center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalDescuento)</th>
+            <th style="color: darkgray; text-align: center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalVentas)</th>
+            <th style="color: darkgray; text-align: center;" class="text-xs-right">@String.Format("${0:###,0.}", TotalNeto)</th>
+            <th style="color: darkgray; text-align:center;" class="text-xs-right @color2">@String.Format(" {0:###,0.}%", porcentfinal2)</th>
+        </tr>
+    </tfoot>
+</table>
+
+
+    

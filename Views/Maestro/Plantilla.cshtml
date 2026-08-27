@@ -1,0 +1,222 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@model PlantillasCliente
+
+@{
+    ViewBag.Title = "FormatoCorreo";
+}
+<script>
+
+    ModalProcesandoHiden();
+
+
+</script>
+<div class="col-md-12 panel">
+    <h1>Ventana Principal Plantilla</h1>
+    <hr />
+    <form id="formCorreo" data-toggle="validator" role="form" name="formCorreo" style="margin-left:10px;">
+        <input type="hidden" class="RowID_Encabezado" id="RowID_Encabezado" value="@Model.RowID" />
+        <div class="nav">
+            <span>
+                &nbsp;&nbsp;
+                <a href="javascript:RegistrarAdjunto()" class="alink">
+                    <span class="btn btn-default" key="GUARDAR"><i class="fa fa-save"></i>&nbsp; Guardar</span>
+                </a>
+            </span>
+            <span>
+                &nbsp;&nbsp;
+                @if (Model.RowID == 0)
+                {
+                    <a href="#" class="alink disabled" disabled title="Guarde primero la información, recuerde que siempre podrá editar los formatos si no está conforme con el resultado.">
+                        <span class="btn btn-default disabled" disabled key="GUARDAR"><i class="fa fa-eye"></i>&nbsp;Pre visualización del Formato</span>
+                    </a>
+                }
+                else
+                {
+                    <a href="@Url.Action("PlantillaEmail","Maestro", new { @plan = @Model.RowID})" target="_blank" class="alink">
+                        <span class="btn btn-default" key="GUARDAR"><i class="fa fa-eye"></i>&nbsp;Pre visualización del Formato</span>
+                    </a>
+                }
+            </span>
+        </div>
+        <hr />
+        <div class="col-md-12">
+            <div class="col-md-2" style="text-align:right;">
+                <label>Asunto:</label>
+            </div>
+            <div class="col-md-10">
+                <input type="text" placeholder="Asunto del Correo" value="@Model.Asunto" class="form-control" name="AsuntoCorreo" id="AsuntoCorreo" />
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="col-md-2" style="text-align:right;">
+                <label>Descripcion:</label>
+            </div>
+            <div class="col-md-10">
+                <input type="text" value="@Model.Descripcion" placeholder="Contenido del Correo aparte del Formato" class="form-control" name="DescCorreo" id="DescCorreo" />
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="col-md-2" style="text-align:right;">
+                <label>Estado:</label>
+            </div>
+            <div class="col-md-10">
+                <div class="form-group align-left">
+                    <label class="col-md-1 control-label text-left" for="descripcion">Activo</label>
+                    @if (@Model.Estado.Equals(true))
+                    {
+                        <input id="demo-sw-checked" type="checkbox" name="activo" checked>
+                    }
+                    else
+                    {
+                        <input id="demo-sw-checked" type="checkbox" name="activo">
+                    }
+                    *Al estar activo podrá seleccionarlo en el Maestro de Correo
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="col-md-2" style="text-align:right;">
+                <label>Encabezado:</label>
+            </div>
+            <div class="col-md-10">
+                <textarea class="col-md-12" placeholder="Encabezado de pagina del formato, Recuerde puede utilizar HTML para los estilos del correo" style="resize:none;" rows="6" name="EncabCorreo" id="EncabCorreo">@Model.Encabezado</textarea>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="col-md-2" style="text-align:right;">
+                <label>Imagen Principal:</label>
+            </div>
+            <div class="col-md-10">
+                <input type="file" maxlength="20480" name="file_adjunto" id="file_adjunto" accept="image/x-png,image/gif,image/jpeg">
+                <div id="divchangue">
+                    @if (Model.ImagenFondo == null || Model.ImagenFondo == "")
+                    {
+                        <a href="#" class="btn btn-default btn-xs btn-block disabled" disabled id="urlImagen" target="_blank"> <i class="fa fa-picture-o"></i> VER</a>
+                    }
+                    else
+                    {
+                        <label>Mantener la Imagen del Boton <input id="MantenerImagen" type="checkbox" checked name="MantenerImagen"></label>
+                        <a href="#" class="btn btn-default btn-xs btn-block" id="urlImagen" target="_blank"> <i class="fa fa-picture-o"></i> VER @Model.ImagenFondo</a>
+                    }
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="col-md-12">
+            <div class="col-md-2" style="text-align:right;">
+                <label>URL Contenido:</label>
+            </div>
+            <div class="col-md-10">
+                <input type="text" class="form-control" value="@Model.URLPersonalizado" placeholder="Metodo y codigo Comentado por PANGEA para formatos especificos" name="URLCorreo" id="URLCorreo" />
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="col-md-2" style="text-align:right;">
+                <label>Pie de Pagina:</label>
+            </div>
+            <div class="col-md-10">
+                <textarea class="col-md-12" rows="6" style="resize:none;" placeholder="Pie de pagina del formato, Recuerde puede utilizar HTML para los estilos del correo" name="PieCorreo" id="PieCorreo">@Model.PiePagina</textarea>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!--GUARDAR PLANTILLA-->
+<script>
+     var changue = false;
+
+    $(document).ready(function () {
+        new Switchery(document.getElementById('demo-sw-checked'));
+        $("#demo-mail-compose").summernote();
+        if ("@Model.ImagenFondo" == null || "@Model.ImagenFondo" == "") {
+
+        } else {
+            var pathName = window.location.protocol + "//" + window.location.host + "@Model.ImagenFondo";
+            document.getElementById("urlImagen").href = pathName;
+        }
+        $("#file_adjunto").change(function () {
+            var imgVal = $('#file_adjunto').val();
+            if (imgVal == '') {
+                changue = false;
+                $("#divchangue").show();
+            } else {
+                changue = true;
+                $("#divchangue").hide();
+            }
+        });
+    })
+
+    function guardarFormatoCorreo(ruta) {
+
+        hasChangue = false;
+        $.ajax({
+            type: "POST",
+            url: "/Maestro/Registrar_formatoCorreo",
+            data: {
+                formulario: $("#formCorreo").serialize(),
+                rowid_formato: $("#RowID_Encabezado").val(),
+                ruta: ruta,
+            },
+            success: function (data2) {
+
+                alert(data2.mensaje);
+                window.location = "/Maestro/Plantilla?rowid=" + data2.rowid;
+            },
+            error: function (request) {
+
+                alert(request.responseText.substring(1, (request.responseText.length - 1)));
+            }
+        });
+    }
+    function RegistrarAdjunto() {
+        ruta = null;
+        hasChangue = false;
+        var formdata = new FormData();
+        var fileInput = $("#file_adjunto").get(0).files;
+
+        for (i = 0; i < fileInput.length; i++) {
+            formdata.append("file" + i, fileInput[i]);
+        }
+
+        if (@Model.RowID != 0) {
+            var condiciones = $("#MantenerImagen").is(":checked");
+            if (changue != true) {
+                if (!condiciones) {
+                    alert("BI | Eligio NO mantener, la imagen sera eliminada de esta plantilla.");
+                    guardarFormatoCorreo("");
+                    return false;
+                } else {
+                    guardarFormatoCorreo("@Model.ImagenFondo");
+                    return false;
+                }
+            } else {
+                alert("BI | Se cambio la imagen, sera remplazada.");
+
+            }
+        }
+        $.ajax({
+            type: "POST",
+            url: "/Maestro/RutaArchivo",
+            contentType: false,
+            processData: false,
+            data: formdata,
+            success: function (data) {
+
+                alert("BI | Si ha seleccionado una imagen Se ha Guardado el adjunto en el Servidor, Espere...");
+
+                guardarFormatoCorreo(data);
+            },
+            error: function (request) {
+
+                alert(request.responseText.substring(1, (request.responseText.length - 1)));
+            }
+        });
+
+    }
+    function adicionarParametro() {
+        debugger
+        var parametro = $("#parametro").val();
+        $(".note-editable").append("<h6>" + parametro + "</h6>");
+    }
+</script>

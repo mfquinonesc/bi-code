@@ -1,0 +1,629 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    Layout = null;
+    int contador = 0;
+    decimal? TotalPresupuesto = 0;
+    decimal? TotalVentas = 0;
+    decimal? TotalPresupustoMes = 0;
+    decimal? TotalPedidosMes = 0;
+    decimal? TotalVentasMes = 0;
+
+    decimal? Porcentaje1 = 0;
+    decimal? Porcentaje2 = 0;
+    decimal? Porcentaje3 = 0;
+    decimal? Porcentaje4 = 0;
+    decimal? Porcentaje5 = 0;
+    decimal? Porcentaje6 = 0;
+    decimal? Porcentaje7 = 0;
+
+}
+<!--Estilos-->
+<style>
+
+    #nombre label {
+        font-size: 14px;
+        position: inherit;
+    }
+
+    .table-hover > tbody > tr:hover {
+        opacity: 0.83;
+        -webkit-box-shadow: 0px 1px 4px 1px rgba(0,0,0,0.75);
+        -moz-box-shadow: 0px 1px 4px 1px rgba(0,0,0,0.75);
+        box-shadow: 0px 1px 4px 1px rgba(0,0,0,0.75);
+    }
+
+    .table-hover > tbody > tr {
+        cursor: pointer;
+    }
+
+
+
+    .amcharts-export-menu-top-right {
+        top: 10px;
+        right: 0;
+    }
+
+    html {
+        counter-reset: tabla;
+    }
+
+    table {
+        border-collapse: collapse;
+    }
+
+    td, th {
+        padding: 1rem;
+        border: 1px solid black;
+    }
+
+        th:empty {
+            border: none;
+        }
+
+        td:nth-child(2), td:nth-child(3), td:nth-child(4) {
+            text-align: center;
+        }
+
+        th[scope="col"] {
+            background-color: #AAA;
+        }
+
+        th[scope="row"] {
+            background-color: #EEE;
+        }
+
+    caption {
+        caption-side: bottom;
+        margin-top: 1rem;
+    }
+
+        caption::before {
+            content: "Tabla " counter(tabla) ": ";
+            counter-increment: tabla;
+            font-weight: bold;
+        }
+
+    th, tr {
+        font-size: 11px;
+    }
+</style>
+
+<style>
+
+    #w {
+        max-width: 3.0vw !important; /**Ancho por celda*/
+        min-width: 3.0vw !important; /**Ancho por celda*/
+        padding: 1px !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+    }
+
+        #w:hover {
+            width: auto !important;
+            white-space: initial !important;
+            overflow: visible !important;
+            cursor: text !important;
+        }
+
+    .a {
+        display: inline-block;
+        float: left;
+    }
+
+    .b {
+        display: inline-block;
+    }
+
+    #encabezado {
+        background-color: dimgrey !important;
+        vertical-align: middle;
+        text-align: center;
+        color: white;
+    }
+
+    #rows {
+        background-color: #D1D1D1 !important;
+        padding-right: 10px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        padding-left: 5px;
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    #rows2 {
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    #col {
+        background-color: #CCE5FF !important;
+        padding-right: 18px;
+        padding-top: 0px;
+        padding-bottom: 0px;
+        padding-left: 5px;
+    }
+
+    .table {
+        border: 0.1px solid;
+        border-color: #808080;
+        font-family: Calibri;
+        font-size: 12px !important;
+    }
+
+        .table tr th {
+            border: 0.1px solid;
+            border-color: #808080;
+        }
+
+        .table tr td {
+            border-right: 0.1px solid #898989 !important;
+            border-top: 0.1px solid #898989 !important;
+        }
+
+        .table thead tr th {
+            text-align: center;
+            font-family: Calibri;
+            font-size: 14px;
+            border: 0;
+            border-right: 0.1px solid #898989 !important;
+            border-top: 0.1px solid #898989 !important;
+            min-width: 40px;
+        }
+
+        .table tbody tr td {
+            padding: 3px;
+        }
+
+        .table tfoot tr td {
+            background-color: #D1D1D1;
+            padding: 5px;
+            border-right: 0.1px solid #898989 !important;
+            border-top: 0.1px solid #898989 !important;
+        }
+
+    tbody tr:hover {
+        background-color: #C2C2C2 !important;
+    }
+
+    tfoot tr {
+        background-color: white;
+        font-size: 13px !important;
+    }
+
+    #no:hover tr {
+        background-color: white !important;
+    }
+
+    .flechas {
+        width: 10px;
+        height: auto;
+    }
+
+    /*Desconocidos*/
+
+    .wrapper1, .wrapper2 {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .wrapper1 {
+        height: 20px;
+    }
+
+    .div1 {
+        width: 215%;
+        height: 20px;
+    }
+
+    #ho {
+        background-color: #CCE5FF !important;
+        padding-right: 18px;
+        padding-top: 0px;
+        padding-bottom: 0px;
+        padding-left: 5px;
+    }
+
+    #hol {
+        color: lightgray;
+    }
+
+        #hol td {
+            padding: 0px;
+            border: 0.1px solid;
+            border-color: #808080;
+        }
+</style>
+
+<!--Table 1-->
+<div style="overflow-y:hidden;overflow-x:auto ; margin-top: 10px">
+    <table class="table" id="TablaMisMercaderistasRefe2" style=" border-bottom-width: 0; border-top-width: 0; ">
+
+        <thead>
+
+            <!--Titulo Principal-->
+            <tr>
+
+                <th id="encabezado" style="padding-top: 5px; padding-bottom: 5px;" colspan="5">
+                    @if (ViewBag.AñoFiltro.ToString() == DateTime.Now.ToString("yyyy"))
+                    {
+                        <text> ACUMULADO DE ENERO A @DateTime.Now.ToString("MMMM").ToUpper() </text>
+                    }
+                    else
+                    {
+                        <text> ACUMULADO DE ENERO A DICIEMBRE </text>
+                    }
+                </th>
+
+                <th id="encabezado" style="padding-top:0;padding-bottom:5px;background-color:white!important;    border-top-width: 0px!important;border-bottom-width: 0px!important;" colspan="1"></th>
+
+                <th id="encabezado" colspan="3">
+                    @if (ViewBag.AñoFiltro.ToString() == DateTime.Now.ToString("yyyy"))
+                    {
+                        <text> PEDIDOS MES @DateTime.Now.ToString("MMMM").ToUpper() </text>
+                    }
+                    else
+                    {
+                        <text> PEDIDOS MES DICIEMBRE </text>
+                    }
+                </th>
+
+                <th id="encabezado" style="padding-top:0;padding-bottom:5px;background-color:white!important;    border-top-width: 0px!important;border-bottom-width: 0px!important;" colspan="1"></th>
+
+                <th id="encabezado" colspan="2">
+                    @if (ViewBag.AñoFiltro.ToString() == DateTime.Now.ToString("yyyy"))
+                    {
+                        <text> FACTURADO @DateTime.Now.ToString("MMMM").ToUpper() </text>
+                    }
+                    else
+                    {
+                        <text> PEDIDOS MES DICIEMBRE </text>
+                    }
+                </th>
+
+                <th id="encabezado" style=" padding-top:0;padding-bottom:5px; text-align: center;padding-top: 0px;padding-bottom: 25px;padding-right: 15px;padding-left: 10px;" rowspan="2">CALIFICACI&Oacute;N</th>
+
+            </tr>
+
+            @*Titulo Secundario*@
+            <tr>
+                <th id="rows" style="padding-bottom: 20px;">PUESTO</th>
+                <th id="rows" style="padding-bottom: 20px;">MERCADERISTA</th>
+                <th id="rows" style="padding-bottom: 20px;">PRESUPUESTO</th>
+                <th id="rows" style="padding-bottom: 20px;">FACTURADO</th>
+                <th id="rows" style="padding-bottom: 20px;">CUMPL FACT</th>
+                <th style="background-color:white!important; border-top-width: 0px!important;border-bottom-width: 0px!important;"></th>
+                <th id="rows" style="padding-bottom: 20px;">PRESUPUESTO</th>
+                <th id="rows" style="padding-bottom: 20px;">PEDIDOS MES</th>
+                <th id="rows" style="padding-bottom: 20px;">CUMPL<br>PEDIDOS</th>
+                <th style="background-color:white!important; border-top-width: 0px!important;border-bottom-width: 0px!important;"></th>
+                <th id="rows" style="padding-bottom: 20px;">FACTURADO</th>
+                <th id="rows">CUMPL<br>FACTURADO</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+            @foreach (Sp_ReporteMercaderistas_Result item in ViewBag.list)
+            {
+                contador++;
+
+                /*Valores Tbody*/
+                Porcentaje1 = item.Ventas != 0 && item.Presupuesto != 0 ? (item.Ventas / item.Presupuesto) * 100 : 0;
+                Porcentaje2 = item.PedidosMes != 0 && item.PresupuestoMes != 0 ? (item.PedidosMes / item.PresupuestoMes) * 100 : 0;
+                Porcentaje3 = item.VentasMes != 0 && item.PresupuestoMes != 0 ? (item.VentasMes / item.PresupuestoMes) * 100 : 0;
+                Porcentaje4 = item.Ventas != 0 && item.Presupuesto != 0 ? (item.Ventas / item.Presupuesto) * 10 : 0;
+
+                /*Valores Tfoot #1*/
+                TotalPresupuesto += item.Presupuesto;
+                TotalVentas += item.Ventas;
+                TotalPresupustoMes += item.PresupuestoMes;
+                TotalPedidosMes += item.PedidosMes;
+                TotalVentasMes += item.VentasMes;
+
+                <tr style="border-left: 1px solid; " onclick="BuscarMercaderista(@item.IdMercaderista)">
+
+                    @*Tabla 1*@
+                    @if (contador == 1)
+                    {
+                        <td id="rows2" style="border-left:0.094px solid #898989;" colspan="1">
+                            <div id="rows2"><img class="a flechas" style="width:15px; height:15px" src="~/Content/img/Medalla.png" /></div>
+                            <div id="rows2" class="b" style="margin-right: 15px; text-align: center; vertical-align: middle;">@contador</div>
+                        </td>
+                    }
+                    else
+                    {
+                        <td id="rows2" style="border-left:0.094px solid #898989; text-align: center; vertical-align: middle;" colspan="1">@contador</td>
+                    }
+                    <td id="rows2" style="text-align: center; vertical-align: middle;">@item.Mercaderista</td>
+                    <td id="rows2" style="text-align: center; vertical-align: middle;">@String.Format("$ {0:###,0.}", item.Presupuesto)</td>
+                    <td id="rows2" style="text-align: center; vertical-align: middle;">@String.Format("$ {0:###,0.}", item.Ventas)</td>
+                    <td id="rows2">
+                        @if (Porcentaje1 >= 95)
+                        {
+                            <div class="a"><img class="flechas" src="~/Content/img/arriba.png" /></div>
+                        }
+                        else if (Porcentaje1 >= 71)
+                        {
+                            <div class="a"><img class="flechas" src="~/Content/img/medio.png" /></div>
+                        }
+                        else
+                        {
+                            <div class="a"><img class="flechas" src="~/Content/img/abajo.png" /></div>
+                        }
+                        <div class="b">@String.Format("{0:N0} %", Porcentaje1)</div>
+                    </td>
+
+                    @*Tabla 2*@
+                    <td onclick="" id="no" style="text-align:center;background-color:white!important;    border-top-width: 0px!important;border-bottom-width: 0px!important;"></td>
+                    <td id="rows2" style="text-align: center; vertical-align: middle;">@String.Format("$ {0:###,0.}", item.PresupuestoMes)</td>
+                    <td id="rows2" style="text-align: center; vertical-align: middle;">@String.Format("$ {0:###,0.}", item.PedidosMes)</td>
+                    <td id="rows2">
+                        @if (Porcentaje2 >= 95)
+                        {
+                            <div class="a"><img class="flechas" src="~/Content/img/arriba.png" /></div>
+                        }
+                        else if (Porcentaje2 >= 71)
+                        {
+                            <div class="a"><img class="flechas" src="~/Content/img/medio.png" /></div>
+                        }
+                        else
+                        {
+                            <div class="a"><img class="flechas" src="~/Content/img/abajo.png" /></div>
+                        }
+                        <div class="b">@String.Format("{0:N0} %", Porcentaje2)</div>
+                    </td>
+
+                    @*Tabla 3*@
+                    <td onclick="" id="no" style="text-align:center;background-color:white!important;    border-top-width: 0px!important;border-bottom-width: 0px!important;"></td>
+                    <td id="rows2" style="text-align: center; vertical-align: middle;">@String.Format("$ {0:###,0.}", item.VentasMes)</td>
+                    <td id="rows2">
+                        @if (Porcentaje3 >= 95)
+                        {
+                            <div class="a"><img class="flechas" src="~/Content/img/arriba.png" /></div>
+                        }
+                        else if (Porcentaje3 >= 71)
+                        {
+                            <div class="a"><img class="flechas" src="~/Content/img/medio.png" /></div>
+                        }
+                        else
+                        {
+                            <div class="a"><img class="flechas" src="~/Content/img/abajo.png" /></div>
+                        }
+                        <div class="b">@String.Format("{0:N0} %", Porcentaje3)</div>
+                    </td>
+                    <td id="rows2">
+                        @if (Porcentaje4 > 10)
+                        {
+                            Porcentaje4 = 10;
+                        }
+                        @if (Porcentaje4 >= 9)
+                        {
+                            <div class="a"><img class="flechas" src="~/Content/img/arriba.png" /></div>
+                        }
+                        else if (Porcentaje4 == 9)
+                        {
+                            <div class="a"><img class="flechas" src="~/Content/img/medio.png" /></div>
+                        }
+                        else
+                        {
+                            <div class="a"><img class="flechas" src="~/Content/img/abajo.png" /></div>
+                        }
+                        <div class="b">@String.Format("{0:N0} %", Porcentaje4)</div>
+                    </td>
+
+                </tr>
+
+            }
+        </tbody>
+
+        <tfoot style="padding:2px;">
+            @{
+                /*Valores Tfoot #2*/
+                Porcentaje5 = TotalVentas != 0 && TotalPresupuesto != 0 ? (TotalVentas / TotalPresupuesto) * 100 : 0;
+                Porcentaje6 = TotalPedidosMes != 0 && TotalPresupustoMes != 0 ? (TotalPedidosMes / TotalPresupustoMes) * 100 : 0;
+                Porcentaje7 = TotalVentasMes != 0 && TotalPresupustoMes != 0 ? (TotalVentasMes / TotalPresupustoMes) * 100 : 0;
+            }
+            <tr style="background-color:darkgrey;font-size:15px;font-weight:800;color:black;text-align:right;padding:1px">
+
+                @*Tfoot 1*@
+                <td id="rows2" colspan="2" style="text-align: center; vertical-align: middle; ">TOTAL GENERAL</td>
+                <td id="rows2" style="text-align: center; vertical-align: middle;">@String.Format("$ {0:###,0.}", TotalPresupuesto)</td>
+                <td id="rows2" style="text-align: center; vertical-align: middle;">@String.Format("$ {0:###,0.}", TotalVentas)</td>
+                <td id="rows2">
+                    @if (Porcentaje5 >= 95)
+                    {
+                        <div class="a"><img class="flechas" src="~/Content/img/arriba.png" /></div>
+                    }
+                    else if (Porcentaje5 >= 71)
+                    {
+                        <div class="a"><img class="flechas" src="~/Content/img/medio.png" /></div>
+                    }
+                    else
+                    {
+                        <div class="a"><img class="flechas" src="~/Content/img/abajo.png" /></div>
+                    }
+                    <div class="b">@String.Format("{0:N0} %", Porcentaje5)</div>
+                </td>
+
+                @*Tfoot 2*@
+                <td onclick="" id="no" style="text-align:center;background-color:white;border-top-width: 0px!important;border-bottom-width: 0px!important;"></td>
+                <td id="rows2" style="text-align: center; vertical-align: middle;">@String.Format("$ {0:###,0.}", TotalPresupustoMes)</td>
+                <td id="rows2" style="text-align: center; vertical-align: middle;">@String.Format("$ {0:###,0.}", TotalPedidosMes)</td>
+                <td id="rows2">
+                    @if (Porcentaje6 >= 95)
+                    {
+                        <div class="a"><img class="flechas" src="~/Content/img/arriba.png" /></div>
+                    }
+                    else if (Porcentaje6 >= 71)
+                    {
+                        <div class="a"><img class="flechas" src="~/Content/img/medio.png" /></div>
+                    }
+                    else
+                    {
+                        <div class="a"><img class="flechas" src="~/Content/img/abajo.png" /></div>
+                    }
+                    <div class="b">@String.Format("{0:N0} %", Porcentaje6)</div>
+                </td>
+
+                @*Tfoot 3*@
+                <td onclick="" id="no" style="text-align:center;background-color:white;border-top-width: 0px!important;border-bottom-width: 0px!important;"></td>
+                <td id="rows2" style="text-align: center; vertical-align: middle;">@String.Format("$ {0:###,0.}", TotalVentasMes)</td>
+                <td id="rows2">
+                    @if (Porcentaje7 >= 95)
+                    {
+                        <div class="a"><img class="flechas" src="~/Content/img/arriba.png" /></div>
+                    }
+                    else if (Porcentaje7 >= 71)
+                    {
+                        <div class="a"><img class="flechas" src="~/Content/img/medio.png" /></div>
+                    }
+                    else
+                    {
+                        <div class="a"><img class="flechas" src="~/Content/img/abajo.png" /></div>
+                    }
+                    <div class="b">@String.Format("{0:N0} %", Porcentaje7)</div>
+                </td>
+                <td></td>
+
+            </tr>
+
+        </tfoot>
+
+    </table>
+</div>
+
+<br />
+<br />
+
+<!--Grafica-->
+<div class="row">
+    <div class="col-md-12">
+        <div id="content-grafica"></div>
+    </div>
+</div>
+
+<br />
+<br />
+
+<!--Table 2-->
+<div class="row">
+    <div class="col-md-12">
+        <div id="content-tabla"></div>
+    </div>
+</div>
+
+<!--Click Buscar Mercaderista-->
+<script>
+
+    function BuscarMercaderista(Id_mercaderista) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "FiltroMisMercaderistas",
+            data: {
+                tipo: 2,
+                mercaderista: Id_mercaderista,
+                zona: $('#zona').val(),
+                año: $('#año').val(),
+            },
+            success: function (data) {
+                $('#content-grafica,#content-tabla').empty();
+                $('#content-grafica').append(data.dataDetalle);
+                $('#content-tabla').append(data.dataDetalle2);
+                ModalProcesandoHiden();
+            },
+            error: function (data) {
+                Mensaje('error', 'Error Al Cargar Registros')
+                ModalProcesandoHiden();
+            }
+        })
+    }
+
+</script>
+
+<!--DataTable-->
+<script>
+
+    var datatable = $("#TablaMisMercaderistasRefe2").DataTable({
+        language: {
+            "decimal": ",",
+            "thousands": "."
+        },
+        "dom": 'tpl',
+        'orderCellsTop': true,
+        "searching": true,
+        "bFilter": true,
+        "searching": true,
+        "oLanguage": {
+            "decimal": ",",
+            "thousands": ".",
+            "sLengthMenu": "_MENU_",
+            "sZeroRecords": "Sin registros",
+            "sInfo": "Pagina  _PAGE_ de _PAGES_",
+            "sInfoEmpty": "Sin registros",
+            "sInfoFiltered": "(filtered from _MAX_ total records)",
+            "sSearch": "Filtro:",
+            "sPaginate": {
+                "sFirst": "Primera",
+                "sLast": "Ultima",
+                "sNext": "Siguiente",
+                "sPrevious": "Anterior"
+            },
+        },
+        "iDisplayLength": -1,
+        "lengthMenu": [[10, 25, 50, -1], [10, 25, 50, "Todos"]]
+    });
+
+</script>
+
+<!--Exportar-->
+<script>
+
+    $("#Exportar").click(function () {
+        var NombreArchivo = "Reymon" + moment().format('DD-MM-YYYY');
+
+        // Contenido Tabla 1
+        var tab_text1 = "<table border='2px'>";
+        var header = $("#TablaMisMercaderistasRefe2 thead").find("tr");
+        tab_text1 += "<tr bgcolor='#87AFC6'>" + header[0].innerHTML + "</tr>";
+        tab_text1 += "<tr bgcolor='#87AFC6'>" + header[1].innerHTML + "</tr>";
+        var rows = $("#TablaMisMercaderistasRefe2 tbody tr");
+
+        for (j = 0; j < rows.length; j++) {
+
+            tab_text1 = tab_text1 + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+        }
+        var rowsf = $("#TablaMisMercaderistasRefe2 tfoot tr");
+
+        for (s = 0; s < rowsf.length; s++) {
+
+            tab_text1 = tab_text1 + "<tr bgcolor=''>" + rowsf[s].innerHTML + "</tr>";
+        }
+
+        tab_text1 += "</table>";
+        tab_text1 = tab_text1.replace(/<img class="a flechas" style="width:15px; height:15px" src="\/Content\/img\/Medalla.png">/g, "");
+        tab_text1 = tab_text1.replace(/<img class="flechas" src="\/Content\/img\/arriba.png">/g, "");
+        tab_text1 = tab_text1.replace(/<img class="flechas" src="\/Content\/img\/abajo.png">/g, "");
+        tab_text1 = tab_text1.replace(/<img class="flechas" src="\/Content\/img\/medio.png">/g, "");
+
+        // Construir el contenido del archivo Excel con dos hojas
+        var workbookContent =
+            '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets>' +
+            '<x:ExcelWorksheet><x:Name>PTO Por Cliente</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet>' +
+            '</x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body>' +
+            '<table>' + tab_text1 + '</table>' +
+            '</body></html>';
+
+        var blob = new Blob([workbookContent], { type: 'application/vnd.ms-excel' });
+        var blobURL = window.URL.createObjectURL(blob);
+
+        // Actualizar el enlace de descarga
+        $(this).attr('download', NombreArchivo + '.xls');
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+    });
+
+</script>

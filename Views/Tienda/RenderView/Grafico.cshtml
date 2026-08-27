@@ -1,0 +1,77 @@
+﻿@{
+
+    Layout = null;
+
+
+}
+
+<div style="text-align:center; background-color:#EBEBEB">
+    <strong>
+        <span class="texto1" style="font-size: 15px!important; color:darkgrey;
+                           font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight: 600;">
+            Gráfico
+        </span>
+
+    </strong>
+</div>
+<canvas id="grafico">
+</canvas>
+
+<script>
+    function moneda(number) {
+        const options2 = { style: 'currency', currency: 'USD' };
+        const numberFormat2 = new Intl.NumberFormat('en-US', options2);
+        var number2 = numberFormat2.format(number);
+        return number2;
+    }
+
+
+    $(document).ready(function () {
+        var ventas =@Html.Raw(Json.Encode(@ViewBag.ven));
+        var meses =@Html.Raw(Json.Encode(@ViewBag.Mo));
+        var proyeccion =@Html.Raw(Json.Encode(@ViewBag.pro));
+        var año=@Html.Raw(Json.Encode(@ViewBag.Listafecha));
+        const $grafica = document.querySelector("#grafico");
+        const Etiquetas = meses;
+        var fecha = año;
+
+        const Ventas = {
+            label:"Ventas-"+fecha,
+            data: ventas,//Datos
+            backgroundColor: 'rgb(131, 189, 117)',// Color de fondo
+            borderColor: 'rgb(78, 148, 79)',// Color del borde
+            borderWidth: 1,// Ancho del borde
+        }
+        const Proyeccion = {
+            label: "Proyeción-" + fecha,
+            data: proyeccion,//Datos
+            backgroundColor: 'rgb(130, 115, 151)',// Color de fondo
+            borderColor: 'rgb(54, 48, 98)',// Color del borde
+            borderWidth: 1,// Ancho del borde
+        }
+
+        new Chart($grafica, {
+                type: 'bar',// Tipo de gráfica
+                data: {
+                    labels: Etiquetas,
+                    datasets: [
+                        Ventas,
+                        Proyeccion
+                        // Aquí más datos...
+                    ]
+                },
+                options: {
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true
+                            }
+                        }],
+                    },
+                }
+        });
+
+
+    })
+
+</script>

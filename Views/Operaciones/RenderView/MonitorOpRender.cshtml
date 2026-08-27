@@ -1,0 +1,405 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    Layout = null;
+    ViewBag.Title = "MonitorOpRender";
+    DateTime? ultimo = DateTime.Today;
+    DateTime actual = DateTime.Today;
+    TimeSpan comparacion;
+
+    ///*Variables*/
+    string ubicacion = "";
+
+    int td1 = 0;
+    int td2 = 0;
+    int td3 = 0;
+    int td4 = 0;
+    int td5 = 0;
+    int td6 = 0;
+    int td7 = 0;
+    int td8 = 0;
+    int td9 = 0;
+    int td10 = 0;
+
+    string ValPlaneacion = "";
+    string ValProgramacion = "";
+    string ValMateriaPrima = "";
+    string ValTrazo = "";
+    string ValAlistamiento = "";
+    string ValIntegracion = "";
+
+    string Operacion1 = "";
+    string Operacion2 = "";
+    string Operacion3 = "";
+    string Operacion4 = "";
+
+    string Color1 = "";
+    string Color2 = "";
+    string Color3 = "";
+    string Color4 = "";
+    string Color5 = "";
+    string Color6 = "";
+    string Color7 = "";
+    string Color8 = "";
+    string Color9 = "";
+    string Color10 = "";
+    string Color11 = "";
+}
+
+<!-- Modal Recuadros Azules -->
+<div class="modal fade" id="detproceso" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="contentModal">
+
+            <div id="contenido"></div>
+
+        </div>
+    </div>
+</div>
+
+<!--Table-->
+<table id="tab" style="width:100%;" overflow:auto">
+
+    <thead>
+        <tr>
+            <th style="background-color: #99CCFF;" class="verticalText"><p>OP</p></th>
+            <th style="background-color: #99CCFF;" class="verticalText"><p>FECHA</p></th>
+            <th style="background-color: #99CCFF;" class="verticalText"><p>REFERENCIA</p></th>
+            <th style="background-color: #99CCFF;" class="verticalText"><p>CANT</p></th>
+            <th style="background-color: #99CCFF;" class="verticalText"><p>DESCRIPCION</p></th>
+            <th style="background-color: #99CCFF;" class="verticalText"><p>UBICACION</p></th>
+            <th style="background-color: #99CCFF;" class="verticalText"><p>ESTADO</p></th>
+            <th style="background-color: #99CCFF;" class="verticalText"><p>FECHA.EST.ENTREGA</p></th>
+            <th style="background-color: #99CCFF;" class="verticalText"><p>ULTIMO</p></th>
+            <th style="background-color: #99CCFF;" class="verticalText" title="Cantidad de días transcurridos desde la fecha de la OP hasta hoy"><p>EDAD</p></th>
+            <th style="background-color: #CCCCFF;" class="verticalText"><p>PLANEACIÓN</p></th>
+            <th style="background-color: #CCCCFF;" class="verticalText"><p>PROGRAMACIÓN</p></th>
+            <th style="background-color: #CCCCFF;" class="verticalText"><p>MATERIA.PRIMA</p></th>
+            <th style="background-color: #CCCCFF;" class="verticalText"><p>TRAZO</p></th>
+            <th style="background-color: #CCCCFF;" class="verticalText"><p>CORTE</p></th>
+            <th style="background-color: #CCCCFF;" class="verticalText"><p>ALISTAMIENTO</p></th>
+            <th style="background-color: #CCCCFF;" class="verticalText"><p>ESTAMPACION</p></th>
+            <th style="background-color: #CCCCFF;" class="verticalText"><p>PRE.HORMADO</p></th>
+            <th style="background-color: #CCCCFF;" class="verticalText"><p>INTEGRACIÓN</p></th>
+            <th style="background-color: #CCCCFF;" class="verticalText"><p>CONFECCIÓN</p></th>
+            <th style="background-color: #CCCCFF;" class="verticalText"><p>TRANSITO</p></th>
+        </tr>
+    </thead>
+    <tfoot>
+        <tr>
+            @for (int i = 0; i < 21; i++)
+            {
+                <td></td>
+            }
+        </tr>
+    </tfoot>
+    <tbody style="background-color:white;font-size:12px;">
+        @foreach (Act_SeguimientoOp r in ViewBag.lista)
+        {
+            ///*Validaciones*/
+
+            /*Si Alguna Informacion Es Diferente A Null Guarda, Y Si No Guarda Null*/
+            ultimo = r.INTEGRACION != null ? r.INTEGRACION : r.ALISTAMIENTO != null ? r.ALISTAMIENTO : r.TRAZO != null ? r.TRAZO : r.MATERIA_PRIMA != null ? r.MATERIA_PRIMA : r.PROGRAMACION != null ? r.PROGRAMACION : r.PLANEACION != null ? r.PLANEACION : null;
+            /*Extrae La Diferencia En Dias Con La Fecha Actual Y La De La BD*/
+            comparacion = actual.Subtract(r.FECHA);
+            /*Operaciones*/
+            td1 = r.PLANEACION != null ? 100 : 0;
+            td2 = r.PROGRAMACION != null ? 100 : 0;
+            td3 = r.MATERIA_PRIMA != null ? 100 : 0;
+            td4 = r.TRAZO != null ? 100 : 0;
+            td5 = r.ALISTAMIENTO != null ? 100 : 0;
+            td6 = r.INTEGRACION != null ? 100 : 0;
+            /*Saca Un Promedio Y Se Aproxima Al Siguiente*/
+            td7 = r.CORTE != null && r.CANT_PLANEADA != null ? Convert.ToInt32((r.CORTE / r.CANT_PLANEADA) * 100) : 0;
+            td8 = r.ESTAMPACION != null && r.CANT_PLANEADA != null ? Convert.ToInt32((r.ESTAMPACION / r.CANT_PLANEADA) * 100) : 0;
+            td9 = r.CONFECCION != null && r.CANT_PLANEADA != null ? Convert.ToInt32((r.CONFECCION / r.CANT_PLANEADA) * 100) : 0;
+            td10 = r.TRANSITO != null && r.CANT_PLANEADA != null ? Convert.ToInt32((r.TRANSITO / r.CANT_PLANEADA) * 100) : 0;
+            /*Se Parsea A String El Val Entero Y Se Añade Un Formato Millares(En Este Caso Se Vera 2 Cifras "Casi Siempre" )*/
+            ValPlaneacion = td1 == 0 ? "" : string.Format("{0:###,0.}%", td1);
+            ValProgramacion = td2 == 0 ? "" : string.Format("{0:###,0.}%", td2);
+            ValMateriaPrima = td3 == 0 ? "" : string.Format("{0:###,0.}%", td3);
+            ValTrazo = td4 == 0 ? "" : string.Format("{0:###,0.}%", td4);
+            ValAlistamiento = td5 == 0 ? "" : string.Format("{0:###,0.}%", td5);
+            ValIntegracion = td6 == 0 ? "" : string.Format("{0:###,0.}%", td6);
+
+            Operacion1 = td7 == 0 ? "" : string.Format("{0:###,0.}%", td7);
+            Operacion2 = td8 == 0 ? "" : string.Format("{0:###,0.}%", td8);
+            Operacion3 = td9 == 0 ? "" : string.Format("{0:###,0.}%", td9);
+            Operacion4 = td10 == 0 ? "" : string.Format("{0:###,0.}%", td10);
+
+            ///*Colores*/
+            if (td1 == 100) { Color1 = "success"; } else if (td1 <= 99 && td1 >= 51) { Color1 = "warning"; } else if (td1 <= 50 && td1 >= 1) { Color1 = "danger"; } else { Color1 = "none"; }
+            if (td2 == 100) { Color2 = "success"; } else if (td2 <= 99 && td2 >= 51) { Color2 = "warning"; } else if (td2 <= 50 && td2 >= 1) { Color2 = "danger"; } else { Color2 = "none"; }
+            if (td3 == 100) { Color3 = "success"; } else if (td3 <= 99 && td3 >= 51) { Color3 = "warning"; } else if (td3 <= 50 && td3 >= 1) { Color3 = "danger"; } else { Color3 = "none"; }
+            if (td4 == 100) { Color4 = "success"; } else if (td4 <= 99 && td4 >= 51) { Color4 = "warning"; } else if (td4 <= 50 && td4 >= 1) { Color4 = "danger"; } else { Color4 = "none"; }
+            if (td5 == 100) { Color5 = "success"; } else if (td5 <= 99 && td5 >= 51) { Color5 = "warning"; } else if (td5 <= 50 && td5 >= 1) { Color5 = "danger"; } else { Color5 = "none"; }
+            if (td6 == 100) { Color6 = "success"; } else if (td6 <= 99 && td6 >= 51) { Color6 = "warning"; } else if (td6 <= 50 && td6 >= 1) { Color6 = "danger"; } else { Color6 = "none"; }
+            if (td7 == 100) { Color7 = "success"; } else if (td7 <= 99 && td7 >= 51) { Color7 = "warning"; } else if (td7 <= 50 && td7 >= 1) { Color7 = "danger"; } else { Color7 = "none"; }
+            if (td8 == 100) { Color8 = "success"; } else if (td8 <= 99 && td8 >= 51) { Color8 = "warning"; } else if (td8 <= 50 && td8 >= 1) { Color8 = "danger"; } else { Color8 = "none"; }
+            if (td9 == 100) { Color9 = "success"; } else if (td9 <= 99 && td9 >= 51) { Color9 = "warning"; } else if (td9 <= 50 && td9 >= 1) { Color9 = "danger"; } else { Color9 = "none"; }
+            if (td10 == 100) { Color10 = "success"; } else if (td10 <= 99 && td10 >= 51) { Color10 = "warning"; } else if (td10 <= 50 && td10 >= 1) { Color10 = "danger"; } else { Color10 = "none"; }
+            if (comparacion.Days >= 20 && comparacion.Days <= 29) { Color11 = "warning"; } else if (comparacion.Days >= 30) { Color11 = "danger"; } else { Color11 = "success"; }
+
+
+            ///*NO SE COMO REDUCIR ESTE CODIGO LO PEGUE DEL BI ANTIGUO*/
+
+            //PLANEACION
+            if ((r.PLANEACION != null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null))
+            {
+                ubicacion = "PLANEACION";
+            }
+            //PROGRAMACION
+            else if ((r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION != null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null))
+            {
+                ubicacion = "PROGRAMACION";
+            }
+            //MATERIA_PRIMA
+            else if ((r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null))
+            {
+                ubicacion = "MATERIA_PRIMA";
+            }
+            //TRAZO
+            else if ((r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA == null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null))
+            {
+                ubicacion = "TRAZO";
+            }
+            //CORTE
+            else if ((r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA == null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION != null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null))
+            {
+                ubicacion = "CORTE";
+            }
+            //ALISTAMIENTO
+            else if ((r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA == null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION != null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null))
+            {
+                ubicacion = "ALISTAMIENTO";
+            }
+            //ESTAMPACION
+            else if ((r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION != 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null))
+            {
+                ubicacion = "ESTAMPACION";
+            }
+            //PRE_HORMADO
+            else if ((r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO != null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO != null && r.CONFECCION == 0 && r.TRANSITO == null))
+            {
+                ubicacion = "PRE_HORMADO";
+            }
+            //INTEGRACION
+            else if ((r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION != null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO != null && r.CONFECCION == 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION != null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO == null))
+            {
+                ubicacion = "INTEGRACION";
+            }
+            //CONFECCION
+            else if ((r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION != null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO != null && r.CONFECCION != 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION != 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION != 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO == null && r.CONFECCION != 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION != 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION != 0 && r.TRANSITO == null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO == null && r.CONFECCION != 0 && r.TRANSITO == null))
+            {
+                ubicacion = "CONFECCION";
+            }
+            //TRANSITO
+            else if ((r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION != null && r.ALISTAMIENTO != null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO != null && r.CONFECCION != 0 && r.TRANSITO != null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO != null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA != null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO == null && r.CONFECCION != 0 && r.TRANSITO != null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO == null && r.CONFECCION != 0 && r.TRANSITO != null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO == null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION != 0 && r.TRANSITO != null) ||
+                     (r.PLANEACION != null && r.PROGRAMACION != null && r.MATERIA_PRIMA != null && r.TRAZO != null && r.INTEGRACION != null && r.ALISTAMIENTO == null && r.CORTE != 0 && r.ESTAMPACION != 0 && r.PREHORMADO == null && r.CONFECCION != 0 && r.TRANSITO != null) ||
+                     (r.PLANEACION == null && r.PROGRAMACION == null && r.MATERIA_PRIMA == null && r.TRAZO != null && r.INTEGRACION == null && r.ALISTAMIENTO == null && r.CORTE == 0 && r.ESTAMPACION == 0 && r.PREHORMADO == null && r.CONFECCION == 0 && r.TRANSITO != null))
+            {
+                ubicacion = "TRANSITO";
+            }
+            else { }
+
+
+            <tr>
+                <td align="center" style="min-width:95px;"><a onclick="proceso(@r.ROWID ,'pvc')" id="TextOp"> @r.OP</a></td>
+                <td>@String.Format("{0:dd/MM/yyyy}", r.FECHA)</td>
+                <td style="min-width:50px;">@r.REFERENCIA</td>
+                <td>@String.Format("{0:###,0.}", r.CANT_PLANEADA)</td>
+                <td id="w">@r.DESCRIPCION</td>
+                <td id="w">@ubicacion</td>
+                <td>@r.ESTADO</td>
+                <td>@String.Format("{0:dd/MM/yyyy}", r.ENTREGA)</td>
+                <td>@String.Format("{0:dd/MM/yyyy}", ultimo)</td>
+                <td class="bg-@Color11">@comparacion.Days</td>
+                <td class="bg-@Color1" title="'@String.Format("{0:dd/MM/yyyy}", r.PLANEACION)'"> @ValPlaneacion </td>
+                <td class="bg-@Color2" title="'@String.Format("{0:dd/MM/yyyy}", r.PROGRAMACION)'"> @ValProgramacion </td>
+                <td class="bg-@Color3" title="'@String.Format("{0:dd/MM/yyyy}", r.MATERIA_PRIMA)'"> @ValMateriaPrima </td>
+                <td class="bg-@Color4" title="'@String.Format("{0:dd/MM/yyyy}", r.TRAZO)'"> @ValTrazo </td>
+                <td class="bg-@Color7"><a onclick="proceso(@r.ROWID)"> @Operacion1 </a></td>
+                <td class="bg-@Color5" title="'@String.Format("{0:dd/MM/yyyy}", r.ALISTAMIENTO)'"> @ValAlistamiento </td>
+                <td class="bg-@Color8"><a onclick="proceso(@r.ROWID)"> @Operacion2 </a></td>
+                <td class=""></td>
+                <td class="bg-@Color6" title="'@String.Format("{0:dd/MM/yyyy}", r.INTEGRACION)'"> @ValIntegracion </td>
+                <td class="bg-@Color9"><a onclick="proceso(@r.ROWID)"> @Operacion3 </a></td>
+                <td class="bg-@Color10"><a onclick="proceso(@r.ROWID)"> @Operacion4 </a></td>
+            </tr>
+
+        }
+    </tbody>
+
+</table>
+
+<!--Javascript-->
+<script>
+
+    ///*Datatable*/
+    $('#tab tfoot tr td').each(function () {
+        var title = $(this).text();
+        var title = $(this).text();
+        var width = 'width: 100%;';
+        var id = '';
+        $(this).html('<input type="text" style="' + width + '" ' + id + ' placeholder="Buscar ' + title + '" />');
+    });
+    var datatable = $('#tab').DataTable({
+        "dom": 'rtpl',
+        "order": [[9, "desc"]],
+        "searching": true,
+        "bFilter": true,
+        "language": {
+            "decimal": ",",
+            "thousands": ".",
+            "sProcessing": "Procesando...",
+            "sLengthMenu": "Mostrar _MENU_ registros",
+            "sZeroRecords": "No se encontraron resultados",
+            "sEmptyTable": "Ningún dato disponible en esta tabla",
+            "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+            "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+            "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+            "sInfoPostFix": "",
+            "sSearch": "Buscar:",
+            "sUrl": "",
+            "sInfoThousands": ",",
+            "sLoadingRecords": "Cargando...",
+            "oPaginate": {
+                "sFirst": "Primero",
+                "sLast": "Último",
+                "sNext": "Siguiente",
+                "sPrevious": "Anterior"
+            },
+            "oAria": {
+                "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+            }
+        },
+        "lengthMenu": [[30, 50, 100, -1], [30, 50, 100, "Todos"]],
+        "iDisplayLength": 50
+
+    });
+    datatable.columns().every(function () {
+        var that = this;
+        $('input', this.footer()).on('keyup change', function () {
+            if (that.search() !== this.value) {
+                that
+                    .search(this.value)
+                    .draw();
+            }
+        });
+    });
+
+    ///*Exportar*/
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+
+            var header = $("#tab thead").find("tr");
+            tab_text += "<tr bgcolor='#87AFC6'>" + header[0].innerHTML + "</tr>";
+
+            var rows = $("#tab tbody tr");
+
+
+            for (j = 0; j < rows.length; j++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+            }
+
+            tab_text = tab_text + "</table>";
+
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    });
+    $("#Exportar").click(function () {
+        var NombreArchivo = "Reymon-" + moment().format('DD-MM-YYYY');
+        var blobURL = tableToExcel('tab', 'MonitorOp');
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+    });
+
+    ///*Click Recuadros Azules*/
+    function proceso(documento,valorSeleccionado) {
+
+        ModalProcesandoShow();
+        $.ajax({
+            url: "DetalleProcesoOp",
+            data: {
+                dato: documento,
+                OP: valorSeleccionado,
+            },
+            success: function (Data) {
+                $('#men').html('');
+                $('#contenido').empty();
+                $('#contenido').append(Data.dataDetalle);
+                $('#detproceso').modal('show');
+                ModalProcesandoHiden();
+            },
+            error: function (error) {
+                Mensaje('error', 'Error Al Cargar Datos')
+                ModalProcesandoHiden();
+            }
+        });
+    }
+
+</script>

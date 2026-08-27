@@ -1,0 +1,1609 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="DB_A168DA_wmsreymonModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="EmcabezadoDevl">
+          <Key>
+            <PropertyRef Name="Rowid" />
+          </Key>
+          <Property Name="Rowid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_Co" Type="varchar" MaxLength="3" />
+          <Property Name="Tipo_DOc" Type="varchar" MaxLength="3" />
+          <Property Name="Fecha_DOC" Type="datetime" />
+          <Property Name="Terecero" Type="int" />
+          <Property Name="ID_sucursal_fac" Type="int" />
+          <Property Name="Tipo_Tercero" Type="varchar" MaxLength="4" />
+          <Property Name="ID_CO_Fact" Type="varchar" MaxLength="3" />
+          <Property Name="Id_tercero_Contado" Type="varchar" MaxLength="15" />
+          <Property Name="id_tercero_rem" Type="varchar" MaxLength="15" />
+          <Property Name="id_sucursal_rem" Type="varchar" MaxLength="3" />
+          <Property Name="id_tercero_vendedor" Type="varchar" MaxLength="15" />
+          <Property Name="referencia" Type="varchar" MaxLength="10" />
+          <Property Name="id_cond_pago" Type="varchar" MaxLength="3" />
+          <Property Name="Notas" Type="varchar(max)" />
+          <Property Name="Doc_ERP" Type="varchar" MaxLength="250" />
+          <Property Name="Estado" Type="varchar" MaxLength="250" />
+          <Property Name="usuario" Type="varchar" MaxLength="250" />
+          <Property Name="fecha_Creacion" Type="datetime" />
+          <Property Name="Sincro" Type="int" />
+          <Property Name="id_causal" Type="int" />
+          <Property Name="id_motivo" Type="int" />
+          <Property Name="id_punto_envio" Type="int" />
+          <Property Name="fecha_Modificiacion" Type="datetime" />
+        </EntityType>
+        <EntityType Name="DocERP">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="RowID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RowERP" Type="int" />
+          <Property Name="DOCERP" Type="varchar" MaxLength="90" />
+          <Property Name="NOrden_C_P" Type="bigint" />
+          <Property Name="FK_TIpoDOC" Type="int" />
+          <Property Name="FK_SubTIPO" Type="int" />
+          <Property Name="FKCO" Type="int" />
+          <Property Name="FechaDoc" Type="datetime" />
+          <Property Name="Estado" Type="varchar" MaxLength="50" />
+          <Property Name="Proveedor" Type="int" />
+          <Property Name="Sucursal_Proveedor" Type="int" />
+          <Property Name="Moneda" Type="int" />
+          <Property Name="Planificador" Type="int" />
+          <Property Name="instalacion" Type="int" />
+          <Property Name="ValorNeto" Type="bigint" />
+          <Property Name="UsuarioCreacion" Type="varchar" MaxLength="50" />
+          <Property Name="FechaCreacion" Type="date" />
+          <Property Name="UsuarioModificacion" Type="varchar" MaxLength="50" />
+          <Property Name="FechaModificacion" Type="date" />
+          <Property Name="UsuarioAsignado" Type="varchar" MaxLength="50" />
+          <Property Name="origen" Type="bit" />
+          <Property Name="FK_SubTIPOOP" Type="int" />
+          <Property Name="EstadoOrigenERP" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="erp_items_extenciones">
+          <Key>
+            <PropertyRef Name="rowid_erp" />
+          </Key>
+          <Property Name="rowid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_cia" Type="int" />
+          <Property Name="itemID" Type="int" />
+          <Property Name="extencionDetalle1ID" Type="char" MaxLength="20" />
+          <Property Name="extencionDetalle2ID" Type="char" MaxLength="20" />
+          <Property Name="indEstado" Type="smallint" />
+          <Property Name="fechaInactivacion" Type="datetime" />
+          <Property Name="fechaCreacion" Type="datetime" />
+          <Property Name="fotoID" Type="int" />
+          <Property Name="notas" Type="varchar" MaxLength="255" />
+          <Property Name="usuarioInactivacion" Type="varchar" MaxLength="30" />
+          <Property Name="usuarioCreacion" Type="varchar" MaxLength="30" />
+          <Property Name="usuarioModificacion" Type="varchar" MaxLength="30" />
+          <Property Name="fechaDodificacion" Type="datetime" />
+          <Property Name="extencion1ID" Type="char" MaxLength="2" />
+          <Property Name="extencion2ID" Type="char" MaxLength="2" />
+          <Property Name="rowIDmovtoEntidad" Type="int" />
+          <Property Name="porcMaxExcesoKit" Type="decimal" Precision="7" Scale="4" />
+          <Property Name="porcMinExcesoKit" Type="decimal" Precision="7" Scale="4" />
+          <Property Name="UnidadValidacionID" Type="char" MaxLength="4" />
+          <Property Name="BarrasPrincipalID" Type="varchar" MaxLength="20" />
+          <Property Name="planKitID" Type="char" MaxLength="3" />
+          <Property Name="itemExtGenID" Type="int" />
+          <Property Name="rowid_erp" Type="int" Nullable="false" />
+          <Property Name="stock" Type="float" />
+        </EntityType>
+        <EntityType Name="ListaPrecio">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="RowID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="255" />
+          <Property Name="FechaCreacion" Type="datetime" Nullable="false" />
+          <Property Name="UsuarioCreacion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="FechaModificacion" Type="datetime" />
+          <Property Name="UsuarioModificacion" Type="varchar" MaxLength="50" />
+          <Property Name="RowIDERP" Type="char" MaxLength="3" />
+        </EntityType>
+        <EntityType Name="PedidoVenta">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="RowID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RowERP" Type="int" />
+          <Property Name="DOCERP" Type="varchar" MaxLength="90" />
+          <Property Name="NOrden_C_P" Type="bigint" />
+          <Property Name="FKCO" Type="varchar" MaxLength="80" />
+          <Property Name="idCIA" Type="varchar" MaxLength="80" />
+          <Property Name="FKClienteID" Type="int" />
+          <Property Name="FKPuntoEnvioID" Type="int" />
+          <Property Name="TipoDocumento" Type="varchar" MaxLength="50" />
+          <Property Name="FechaDoc" Type="datetime" />
+          <Property Name="Estado" Type="varchar" MaxLength="50" />
+          <Property Name="UsuarioCreacion" Type="varchar" MaxLength="50" />
+          <Property Name="FechaCreacion" Type="date" />
+          <Property Name="UsuarioModificacion" Type="varchar" MaxLength="50" />
+          <Property Name="FechaModificacion" Type="date" />
+          <Property Name="UsuarioAsignado" Type="varchar" MaxLength="50" />
+          <Property Name="FechaSincronizacion" Type="datetime" />
+          <Property Name="EstadoOrigenERP" Type="varchar" MaxLength="50" />
+          <Property Name="Prioridad" Type="bit" />
+          <Property Name="SincroRemiPedido" Type="int" />
+          <Property Name="SincroRemi" Type="int" />
+          <Property Name="SincroFac" Type="int" />
+          <Property Name="Nota" Type="varchar(max)" />
+          <Property Name="SincroTransferencia" Type="int" />
+          <Property Name="SincroRemisionadic" Type="int" />
+          <Property Name="num_docto_referencia_erp" Type="varchar" MaxLength="50" />
+          <Property Name="cond_pago_erp" Type="char" MaxLength="3" />
+        </EntityType>
+        <EntityType Name="Precio">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="RowID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RowIDERP" Type="int" />
+          <Property Name="ListaPrecioID" Type="int" />
+          <Property Name="ItemID" Type="int" />
+          <Property Name="ItemExtensionID" Type="int" />
+          <Property Name="Unidad" Type="varchar" MaxLength="10" />
+          <Property Name="Precio" Type="float" Nullable="false" />
+          <Property Name="FechaActivacion" Type="date" />
+          <Property Name="FechaInactivacion" Type="date" />
+          <Property Name="FechaCreacion" Type="date" Nullable="false" />
+          <Property Name="UsuarioCreacion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="FechaModificacion" Type="date" />
+          <Property Name="UsuarioModificacion" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Etiquetas">
+          <Key>
+            <PropertyRef Name="rowid" />
+          </Key>
+          <Property Name="rowid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="20" />
+          <Property Name="Nombre" Type="varchar(max)" />
+          <Property Name="Ubicacion" Type="varchar(max)" />
+          <Property Name="Contenido" Type="varchar(max)" />
+          <Property Name="Estado" Type="bit" Nullable="false" />
+          <Property Name="Ref" Type="bit" Nullable="false" />
+          <Property Name="Barcode" Type="bit" Nullable="false" />
+          <Property Name="Descrip" Type="bit" Nullable="false" />
+          <Property Name="Ex1" Type="bit" Nullable="false" />
+          <Property Name="Ex2" Type="bit" Nullable="false" />
+          <Property Name="Precio" Type="bit" Nullable="false" />
+          <Property Name="Nomdoc" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EtiquetasCliente">
+          <Key>
+            <PropertyRef Name="Rowid" />
+          </Key>
+          <Property Name="Rowid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CodigoBarras" Type="varchar" MaxLength="100" />
+          <Property Name="Referencia" Type="varchar" MaxLength="100" />
+          <Property Name="Description" Type="varchar" MaxLength="100" />
+          <Property Name="Ex1" Type="varchar" MaxLength="100" />
+          <Property Name="Ex2" Type="varchar" MaxLength="100" />
+          <Property Name="FKTercero" Type="int" />
+          <Property Name="FK_Item" Type="int" />
+          <Property Name="Usuario" Type="varchar" MaxLength="100" />
+          <Property Name="Fecha" Type="datetime" Nullable="false" />
+          <Property Name="Estado" Type="bit" />
+          <Property Name="Precio" Type="float" />
+        </EntityType>
+        <EntityType Name="Opcion">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="RowID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AgrupacionID" Type="int" />
+          <Property Name="Codigo" Type="varchar" MaxLength="50" />
+          <Property Name="Nombre" Type="varchar" MaxLength="50" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="50" />
+          <Property Name="Activo" Type="bit" />
+          <Property Name="UsuarioCreacion" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="FechaCreacion" Type="datetime" Nullable="false" />
+          <Property Name="UsuarioModificacion" Type="varchar" MaxLength="50" />
+          <Property Name="FechaModificacion" Type="datetime" />
+          <Property Name="Editable" Type="bit" />
+        </EntityType>
+        <EntityType Name="PerfilEtiqueta">
+          <Key>
+            <PropertyRef Name="Rowid" />
+          </Key>
+          <Property Name="Rowid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="50" />
+          <Property Name="FKTipoOrigen" Type="int" />
+          <Property Name="FKEtiqueta" Type="int" />
+          <Property Name="estado" Type="bit" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'DB_A168DA_wmsreymon.dbo.DocERPLista' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="DocERPLista">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="Tipo" Type="varchar" MaxLength="50" />
+          <Property Name="RowERP" Type="int" />
+          <Property Name="RowID" Type="int" Nullable="false" />
+          <Property Name="DOCERP" Type="varchar" MaxLength="90" />
+          <Property Name="FechaDoc" Type="datetime" />
+          <Property Name="Estado" Type="varchar" MaxLength="50" />
+          <Property Name="Proveedor" Type="int" />
+          <Property Name="ValorNeto" Type="bigint" />
+          <Property Name="UsuarioCreacion" Type="varchar" MaxLength="50" />
+          <Property Name="FechaCreacion" Type="date" />
+          <Property Name="UsuarioModificacion" Type="varchar" MaxLength="50" />
+          <Property Name="FechaModificacion" Type="date" />
+          <Property Name="FK_TIpoDOC" Type="int" />
+          <Property Name="FK_SubTIPO" Type="int" />
+          <Property Name="Sucursal_Proveedor" Type="int" />
+          <Property Name="NOrden_C_P" Type="bigint" />
+          <Property Name="Moneda" Type="int" />
+          <Property Name="UsuarioAsignado" Type="varchar" MaxLength="50" />
+          <Property Name="origen" Type="bit" />
+          <Property Name="RowidINV" Type="int" />
+          <Property Name="userInv" Type="varchar" MaxLength="50" />
+          <Property Name="estadoInv" Type="varchar" MaxLength="50" />
+          <Property Name="fechaModInv" Type="date" />
+          <Property Name="fechaCreaInv" Type="date" />
+          <Property Name="FechaEstimadaEntrega" Type="datetime" />
+          <Property Name="todos" Type="int" />
+          <Property Name="Activos" Type="int" />
+          <Property Name="SolicitadoCantidad" Type="int" />
+          <Property Name="RecibidoCantidad" Type="int" />
+          <Property Name="Identificacion" Type="varchar" MaxLength="25" />
+          <Property Name="RazonSocial" Type="varchar" MaxLength="500" />
+          <Property Name="NombreComercial" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'DB_A168DA_wmsreymon.dbo.Lista_De_Devoluciones_Etiquetado' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="Lista_De_Devoluciones_Etiquetado">
+          <Key>
+            <PropertyRef Name="Rowid" />
+          </Key>
+          <Property Name="Rowid" Type="int" Nullable="false" />
+          <Property Name="Doc_ERP" Type="varchar" MaxLength="250" />
+          <Property Name="fecha_Creacion" Type="datetime" />
+          <Property Name="usuario" Type="varchar" MaxLength="250" />
+          <Property Name="RazonSocial" Type="varchar" MaxLength="500" />
+          <Property Name="Nombre" Type="varchar" MaxLength="100" />
+          <Property Name="Estado" Type="varchar" MaxLength="250" />
+          <Property Name="cantidad" Type="int" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'DB_A168DA_wmsreymon.dbo.movPendiente' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="movPendiente">
+          <Key>
+            <PropertyRef Name="rowid" />
+            <PropertyRef Name="rowid_erp" />
+            <PropertyRef Name="solicitado" />
+            <PropertyRef Name="Pendiente" />
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="rowid" Type="int" Nullable="false" />
+          <Property Name="rowid_erp" Type="int" Nullable="false" />
+          <Property Name="Barras" Type="varchar" MaxLength="20" />
+          <Property Name="Codigo" Type="varchar" MaxLength="50" />
+          <Property Name="Referencia" Type="varchar" MaxLength="50" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="255" />
+          <Property Name="Extencion1" Type="char" MaxLength="20" />
+          <Property Name="Extencion2" Type="char" MaxLength="20" />
+          <Property Name="EstadoWMS" Type="varchar" MaxLength="200" />
+          <Property Name="DOCERP_fk" Type="int" />
+          <Property Name="solicitado" Type="int" Nullable="false" />
+          <Property Name="Pendiente" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'DB_A168DA_wmsreymon.dbo.PV_Alista_movPendiente' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="PV_Alista_movPendiente">
+          <Key>
+            <PropertyRef Name="rowid" />
+            <PropertyRef Name="rowid_erp" />
+            <PropertyRef Name="solicitado" />
+            <PropertyRef Name="Pendiente" />
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="rowid" Type="int" Nullable="false" />
+          <Property Name="rowid_erp" Type="int" Nullable="false" />
+          <Property Name="Barras" Type="varchar" MaxLength="20" />
+          <Property Name="Codigo" Type="varchar" MaxLength="50" />
+          <Property Name="Referencia" Type="varchar" MaxLength="50" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="255" />
+          <Property Name="Extencion1" Type="char" MaxLength="20" />
+          <Property Name="Extencion2" Type="char" MaxLength="20" />
+          <Property Name="EstadoWMS" Type="varchar" MaxLength="200" />
+          <Property Name="DOCERP_fk" Type="int" />
+          <Property Name="solicitado" Type="int" Nullable="false" />
+          <Property Name="Pendiente" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="UsuarioAsigando" Type="varchar" MaxLength="500" />
+          <Property Name="Pendi" Type="bit" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'DB_A168DA_wmsreymon.dbo.PV_DocERPLista' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="PV_DocERPLista">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="Tipo" Type="varchar" MaxLength="50" />
+          <Property Name="RowID" Type="int" Nullable="false" />
+          <Property Name="RowERP" Type="int" />
+          <Property Name="DOCERP" Type="varchar" MaxLength="90" />
+          <Property Name="NOrden_C_P" Type="bigint" />
+          <Property Name="FKClienteID" Type="int" />
+          <Property Name="FKPuntoEnvioID" Type="int" />
+          <Property Name="TipoDocumento" Type="varchar" MaxLength="50" />
+          <Property Name="FechaDoc" Type="datetime" />
+          <Property Name="Estado" Type="varchar" MaxLength="50" />
+          <Property Name="UsuarioCreacion" Type="varchar" MaxLength="50" />
+          <Property Name="FechaCreacion" Type="date" />
+          <Property Name="UsuarioModificacion" Type="varchar" MaxLength="50" />
+          <Property Name="FechaModificacion" Type="date" />
+          <Property Name="UsuarioAsignado" Type="varchar" MaxLength="50" />
+          <Property Name="FechaSincronizacion" Type="datetime" />
+          <Property Name="EstadoOrigenERP" Type="varchar" MaxLength="50" />
+          <Property Name="Prioridad" Type="bit" />
+          <Property Name="FechaEstimadaEntrega" Type="datetime" />
+          <Property Name="todos" Type="int" />
+          <Property Name="Alistada" Type="int" />
+          <Property Name="SolicitadoCantidad" Type="int" />
+          <Property Name="AlistadoCantidad" Type="int" />
+          <Property Name="Asigando" Type="int" />
+          <Property Name="CantidadCarguePedidoTodos" Type="int" />
+          <Property Name="CantidadCarguePedidoAlistados" Type="int" />
+          <Property Name="CantidadEmpacado" Type="int" />
+          <Property Name="CantidadNoEmpacado" Type="int" />
+          <Property Name="Identificacion" Type="varchar" MaxLength="25" />
+          <Property Name="RazonSocial" Type="varchar" MaxLength="500" />
+          <Property Name="NombreComercial" Type="varchar" MaxLength="500" />
+          <Property Name="CondicionPago" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'DB_A168DA_wmsreymon.dbo.Referencias' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="Referencias">
+          <Key>
+            <PropertyRef Name="rowid" />
+            <PropertyRef Name="rowid_erp" />
+          </Key>
+          <Property Name="rowid" Type="int" Nullable="false" />
+          <Property Name="rowid_erp" Type="int" Nullable="false" />
+          <Property Name="Barras" Type="varchar" MaxLength="20" />
+          <Property Name="Codigo" Type="varchar" MaxLength="50" />
+          <Property Name="Referencia" Type="varchar" MaxLength="50" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="255" />
+          <Property Name="Extencion1" Type="char" MaxLength="20" />
+          <Property Name="Extencion2" Type="char" MaxLength="20" />
+        </EntityType>
+        <Association Name="FK__DocERP__FK_SubTI__07C12930">
+          <End Role="Opcion" Type="Self.Opcion" Multiplicity="0..1" />
+          <End Role="DocERP" Type="Self.DocERP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Opcion">
+              <PropertyRef Name="RowID" />
+            </Principal>
+            <Dependent Role="DocERP">
+              <PropertyRef Name="FK_SubTIPO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocERP__FK_SubTI__08B54D69">
+          <End Role="Opcion" Type="Self.Opcion" Multiplicity="0..1" />
+          <End Role="DocERP" Type="Self.DocERP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Opcion">
+              <PropertyRef Name="RowID" />
+            </Principal>
+            <Dependent Role="DocERP">
+              <PropertyRef Name="FK_SubTIPOOP" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocERP__FK_TIpoD__09A971A2">
+          <End Role="Opcion" Type="Self.Opcion" Multiplicity="0..1" />
+          <End Role="DocERP" Type="Self.DocERP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Opcion">
+              <PropertyRef Name="RowID" />
+            </Principal>
+            <Dependent Role="DocERP">
+              <PropertyRef Name="FK_TIpoDOC" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocERP__Moneda__0C85DE4D">
+          <End Role="Opcion" Type="Self.Opcion" Multiplicity="0..1" />
+          <End Role="DocERP" Type="Self.DocERP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Opcion">
+              <PropertyRef Name="RowID" />
+            </Principal>
+            <Dependent Role="DocERP">
+              <PropertyRef Name="Moneda" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Etiquetas__FK_It__76B698BF">
+          <End Role="erp_items_extenciones" Type="Self.erp_items_extenciones" Multiplicity="0..1" />
+          <End Role="EtiquetasCliente" Type="Self.EtiquetasCliente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="erp_items_extenciones">
+              <PropertyRef Name="rowid_erp" />
+            </Principal>
+            <Dependent Role="EtiquetasCliente">
+              <PropertyRef Name="FK_Item" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PerfilEti__FKEti__43D61337">
+          <End Role="Etiquetas" Type="Self.Etiquetas" Multiplicity="0..1" />
+          <End Role="PerfilEtiqueta" Type="Self.PerfilEtiqueta" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Etiquetas">
+              <PropertyRef Name="rowid" />
+            </Principal>
+            <Dependent Role="PerfilEtiqueta">
+              <PropertyRef Name="FKEtiqueta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PerfilEti__FKTip__44CA3770">
+          <End Role="Opcion" Type="Self.Opcion" Multiplicity="0..1" />
+          <End Role="PerfilEtiqueta" Type="Self.PerfilEtiqueta" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Opcion">
+              <PropertyRef Name="RowID" />
+            </Principal>
+            <Dependent Role="PerfilEtiqueta">
+              <PropertyRef Name="FKTipoOrigen" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Precio__ListaPre__6A30C649">
+          <End Role="ListaPrecio" Type="Self.ListaPrecio" Multiplicity="0..1" />
+          <End Role="Precio" Type="Self.Precio" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ListaPrecio">
+              <PropertyRef Name="RowID" />
+            </Principal>
+            <Dependent Role="Precio">
+              <PropertyRef Name="ListaPrecioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="Proc_Consulta_Detalle_Devoluciones" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="rowid_Devolucion" Type="int" Mode="In" />
+        </Function>
+        <Function Name="proc_consulta_marca_item" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="ItemRefencia" Type="varchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="DB_A168DA_wmsreymonModelStoreContainer">
+          <EntitySet Name="EmcabezadoDevl" EntityType="Self.EmcabezadoDevl" Schema="Devolucion" store:Type="Tables" />
+          <EntitySet Name="DocERP" EntityType="Self.DocERP" Schema="Erp" store:Type="Tables" />
+          <EntitySet Name="erp_items_extenciones" EntityType="Self.erp_items_extenciones" Schema="Erp" store:Type="Tables" />
+          <EntitySet Name="ListaPrecio" EntityType="Self.ListaPrecio" Schema="Erp" store:Type="Tables" />
+          <EntitySet Name="PedidoVenta" EntityType="Self.PedidoVenta" Schema="Erp" store:Type="Tables" />
+          <EntitySet Name="Precio" EntityType="Self.Precio" Schema="Erp" store:Type="Tables" />
+          <EntitySet Name="Etiquetas" EntityType="Self.Etiquetas" Schema="Maestro" store:Type="Tables" />
+          <EntitySet Name="EtiquetasCliente" EntityType="Self.EtiquetasCliente" Schema="Maestro" store:Type="Tables" />
+          <EntitySet Name="Opcion" EntityType="Self.Opcion" Schema="Maestro" store:Type="Tables" />
+          <EntitySet Name="PerfilEtiqueta" EntityType="Self.PerfilEtiqueta" Schema="Maestro" store:Type="Tables" />
+          <EntitySet Name="DocERPLista" EntityType="Self.DocERPLista" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [DocERPLista].[Tipo] AS [Tipo], 
+    [DocERPLista].[RowERP] AS [RowERP], 
+    [DocERPLista].[RowID] AS [RowID], 
+    [DocERPLista].[DOCERP] AS [DOCERP], 
+    [DocERPLista].[FechaDoc] AS [FechaDoc], 
+    [DocERPLista].[Estado] AS [Estado], 
+    [DocERPLista].[Proveedor] AS [Proveedor], 
+    [DocERPLista].[ValorNeto] AS [ValorNeto], 
+    [DocERPLista].[UsuarioCreacion] AS [UsuarioCreacion], 
+    [DocERPLista].[FechaCreacion] AS [FechaCreacion], 
+    [DocERPLista].[UsuarioModificacion] AS [UsuarioModificacion], 
+    [DocERPLista].[FechaModificacion] AS [FechaModificacion], 
+    [DocERPLista].[FK_TIpoDOC] AS [FK_TIpoDOC], 
+    [DocERPLista].[FK_SubTIPO] AS [FK_SubTIPO], 
+    [DocERPLista].[Sucursal_Proveedor] AS [Sucursal_Proveedor], 
+    [DocERPLista].[NOrden_C_P] AS [NOrden_C_P], 
+    [DocERPLista].[Moneda] AS [Moneda], 
+    [DocERPLista].[UsuarioAsignado] AS [UsuarioAsignado], 
+    [DocERPLista].[origen] AS [origen], 
+    [DocERPLista].[RowidINV] AS [RowidINV], 
+    [DocERPLista].[userInv] AS [userInv], 
+    [DocERPLista].[estadoInv] AS [estadoInv], 
+    [DocERPLista].[fechaModInv] AS [fechaModInv], 
+    [DocERPLista].[fechaCreaInv] AS [fechaCreaInv], 
+    [DocERPLista].[FechaEstimadaEntrega] AS [FechaEstimadaEntrega], 
+    [DocERPLista].[todos] AS [todos], 
+    [DocERPLista].[Activos] AS [Activos], 
+    [DocERPLista].[SolicitadoCantidad] AS [SolicitadoCantidad], 
+    [DocERPLista].[RecibidoCantidad] AS [RecibidoCantidad], 
+    [DocERPLista].[Identificacion] AS [Identificacion], 
+    [DocERPLista].[RazonSocial] AS [RazonSocial], 
+    [DocERPLista].[NombreComercial] AS [NombreComercial]
+    FROM [dbo].[DocERPLista] AS [DocERPLista]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Lista_De_Devoluciones_Etiquetado" EntityType="Self.Lista_De_Devoluciones_Etiquetado" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Lista_De_Devoluciones_Etiquetado].[Rowid] AS [Rowid], 
+    [Lista_De_Devoluciones_Etiquetado].[Doc_ERP] AS [Doc_ERP], 
+    [Lista_De_Devoluciones_Etiquetado].[fecha_Creacion] AS [fecha_Creacion], 
+    [Lista_De_Devoluciones_Etiquetado].[usuario] AS [usuario], 
+    [Lista_De_Devoluciones_Etiquetado].[RazonSocial] AS [RazonSocial], 
+    [Lista_De_Devoluciones_Etiquetado].[Nombre] AS [Nombre], 
+    [Lista_De_Devoluciones_Etiquetado].[Estado] AS [Estado], 
+    [Lista_De_Devoluciones_Etiquetado].[cantidad] AS [cantidad]
+    FROM [dbo].[Lista_De_Devoluciones_Etiquetado] AS [Lista_De_Devoluciones_Etiquetado]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="movPendiente" EntityType="Self.movPendiente" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [movPendiente].[rowid] AS [rowid], 
+    [movPendiente].[rowid_erp] AS [rowid_erp], 
+    [movPendiente].[Barras] AS [Barras], 
+    [movPendiente].[Codigo] AS [Codigo], 
+    [movPendiente].[Referencia] AS [Referencia], 
+    [movPendiente].[Descripcion] AS [Descripcion], 
+    [movPendiente].[Extencion1] AS [Extencion1], 
+    [movPendiente].[Extencion2] AS [Extencion2], 
+    [movPendiente].[EstadoWMS] AS [EstadoWMS], 
+    [movPendiente].[DOCERP_fk] AS [DOCERP_fk], 
+    [movPendiente].[solicitado] AS [solicitado], 
+    [movPendiente].[Pendiente] AS [Pendiente], 
+    [movPendiente].[id] AS [id]
+    FROM [dbo].[movPendiente] AS [movPendiente]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="PV_Alista_movPendiente" EntityType="Self.PV_Alista_movPendiente" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [PV_Alista_movPendiente].[rowid] AS [rowid], 
+    [PV_Alista_movPendiente].[rowid_erp] AS [rowid_erp], 
+    [PV_Alista_movPendiente].[Barras] AS [Barras], 
+    [PV_Alista_movPendiente].[Codigo] AS [Codigo], 
+    [PV_Alista_movPendiente].[Referencia] AS [Referencia], 
+    [PV_Alista_movPendiente].[Descripcion] AS [Descripcion], 
+    [PV_Alista_movPendiente].[Extencion1] AS [Extencion1], 
+    [PV_Alista_movPendiente].[Extencion2] AS [Extencion2], 
+    [PV_Alista_movPendiente].[EstadoWMS] AS [EstadoWMS], 
+    [PV_Alista_movPendiente].[DOCERP_fk] AS [DOCERP_fk], 
+    [PV_Alista_movPendiente].[solicitado] AS [solicitado], 
+    [PV_Alista_movPendiente].[Pendiente] AS [Pendiente], 
+    [PV_Alista_movPendiente].[id] AS [id], 
+    [PV_Alista_movPendiente].[UsuarioAsigando] AS [UsuarioAsigando], 
+    [PV_Alista_movPendiente].[Pendi] AS [Pendi]
+    FROM [dbo].[PV_Alista_movPendiente] AS [PV_Alista_movPendiente]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="PV_DocERPLista" EntityType="Self.PV_DocERPLista" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [PV_DocERPLista].[Tipo] AS [Tipo], 
+    [PV_DocERPLista].[RowID] AS [RowID], 
+    [PV_DocERPLista].[RowERP] AS [RowERP], 
+    [PV_DocERPLista].[DOCERP] AS [DOCERP], 
+    [PV_DocERPLista].[NOrden_C_P] AS [NOrden_C_P], 
+    [PV_DocERPLista].[FKClienteID] AS [FKClienteID], 
+    [PV_DocERPLista].[FKPuntoEnvioID] AS [FKPuntoEnvioID], 
+    [PV_DocERPLista].[TipoDocumento] AS [TipoDocumento], 
+    [PV_DocERPLista].[FechaDoc] AS [FechaDoc], 
+    [PV_DocERPLista].[Estado] AS [Estado], 
+    [PV_DocERPLista].[UsuarioCreacion] AS [UsuarioCreacion], 
+    [PV_DocERPLista].[FechaCreacion] AS [FechaCreacion], 
+    [PV_DocERPLista].[UsuarioModificacion] AS [UsuarioModificacion], 
+    [PV_DocERPLista].[FechaModificacion] AS [FechaModificacion], 
+    [PV_DocERPLista].[UsuarioAsignado] AS [UsuarioAsignado], 
+    [PV_DocERPLista].[FechaSincronizacion] AS [FechaSincronizacion], 
+    [PV_DocERPLista].[EstadoOrigenERP] AS [EstadoOrigenERP], 
+    [PV_DocERPLista].[Prioridad] AS [Prioridad], 
+    [PV_DocERPLista].[FechaEstimadaEntrega] AS [FechaEstimadaEntrega], 
+    [PV_DocERPLista].[todos] AS [todos], 
+    [PV_DocERPLista].[Alistada] AS [Alistada], 
+    [PV_DocERPLista].[SolicitadoCantidad] AS [SolicitadoCantidad], 
+    [PV_DocERPLista].[AlistadoCantidad] AS [AlistadoCantidad], 
+    [PV_DocERPLista].[Asigando] AS [Asigando], 
+    [PV_DocERPLista].[CantidadCarguePedidoTodos] AS [CantidadCarguePedidoTodos], 
+    [PV_DocERPLista].[CantidadCarguePedidoAlistados] AS [CantidadCarguePedidoAlistados], 
+    [PV_DocERPLista].[CantidadEmpacado] AS [CantidadEmpacado], 
+    [PV_DocERPLista].[CantidadNoEmpacado] AS [CantidadNoEmpacado], 
+    [PV_DocERPLista].[Identificacion] AS [Identificacion], 
+    [PV_DocERPLista].[RazonSocial] AS [RazonSocial], 
+    [PV_DocERPLista].[NombreComercial] AS [NombreComercial], 
+    [PV_DocERPLista].[CondicionPago] AS [CondicionPago]
+    FROM [dbo].[PV_DocERPLista] AS [PV_DocERPLista]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Referencias" EntityType="Self.Referencias" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Referencias].[rowid] AS [rowid], 
+    [Referencias].[rowid_erp] AS [rowid_erp], 
+    [Referencias].[Barras] AS [Barras], 
+    [Referencias].[Codigo] AS [Codigo], 
+    [Referencias].[Referencia] AS [Referencia], 
+    [Referencias].[Descripcion] AS [Descripcion], 
+    [Referencias].[Extencion1] AS [Extencion1], 
+    [Referencias].[Extencion2] AS [Extencion2]
+    FROM [dbo].[Referencias] AS [Referencias]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK__DocERP__FK_SubTI__07C12930" Association="Self.FK__DocERP__FK_SubTI__07C12930">
+            <End Role="Opcion" EntitySet="Opcion" />
+            <End Role="DocERP" EntitySet="DocERP" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocERP__FK_SubTI__08B54D69" Association="Self.FK__DocERP__FK_SubTI__08B54D69">
+            <End Role="Opcion" EntitySet="Opcion" />
+            <End Role="DocERP" EntitySet="DocERP" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocERP__FK_TIpoD__09A971A2" Association="Self.FK__DocERP__FK_TIpoD__09A971A2">
+            <End Role="Opcion" EntitySet="Opcion" />
+            <End Role="DocERP" EntitySet="DocERP" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocERP__Moneda__0C85DE4D" Association="Self.FK__DocERP__Moneda__0C85DE4D">
+            <End Role="Opcion" EntitySet="Opcion" />
+            <End Role="DocERP" EntitySet="DocERP" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Etiquetas__FK_It__76B698BF" Association="Self.FK__Etiquetas__FK_It__76B698BF">
+            <End Role="erp_items_extenciones" EntitySet="erp_items_extenciones" />
+            <End Role="EtiquetasCliente" EntitySet="EtiquetasCliente" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PerfilEti__FKEti__43D61337" Association="Self.FK__PerfilEti__FKEti__43D61337">
+            <End Role="Etiquetas" EntitySet="Etiquetas" />
+            <End Role="PerfilEtiqueta" EntitySet="PerfilEtiqueta" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PerfilEti__FKTip__44CA3770" Association="Self.FK__PerfilEti__FKTip__44CA3770">
+            <End Role="Opcion" EntitySet="Opcion" />
+            <End Role="PerfilEtiqueta" EntitySet="PerfilEtiqueta" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Precio__ListaPre__6A30C649" Association="Self.FK__Precio__ListaPre__6A30C649">
+            <End Role="ListaPrecio" EntitySet="ListaPrecio" />
+            <End Role="Precio" EntitySet="Precio" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DB_A168DA_wmsreymonModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="EmcabezadoDevl">
+          <Key>
+            <PropertyRef Name="Rowid" />
+          </Key>
+          <Property Name="Rowid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_Co" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="Tipo_DOc" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="Fecha_DOC" Type="DateTime" Precision="3" />
+          <Property Name="Terecero" Type="Int32" />
+          <Property Name="ID_sucursal_fac" Type="Int32" />
+          <Property Name="Tipo_Tercero" Type="String" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Name="ID_CO_Fact" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="Id_tercero_Contado" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="id_tercero_rem" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="id_sucursal_rem" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="id_tercero_vendedor" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="referencia" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="id_cond_pago" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="Notas" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Doc_ERP" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Estado" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="usuario" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="fecha_Creacion" Type="DateTime" Precision="3" />
+          <Property Name="Sincro" Type="Int32" />
+          <Property Name="id_causal" Type="Int32" />
+          <Property Name="id_motivo" Type="Int32" />
+          <Property Name="id_punto_envio" Type="Int32" />
+          <Property Name="fecha_Modificiacion" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="DocERP">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="RowID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RowERP" Type="Int32" />
+          <Property Name="DOCERP1" Type="String" MaxLength="90" FixedLength="false" Unicode="false" />
+          <Property Name="NOrden_C_P" Type="Int64" />
+          <Property Name="FK_TIpoDOC" Type="Int32" />
+          <Property Name="FK_SubTIPO" Type="Int32" />
+          <Property Name="FKCO" Type="Int32" />
+          <Property Name="FechaDoc" Type="DateTime" Precision="3" />
+          <Property Name="Estado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Proveedor" Type="Int32" />
+          <Property Name="Sucursal_Proveedor" Type="Int32" />
+          <Property Name="Moneda" Type="Int32" />
+          <Property Name="Planificador" Type="Int32" />
+          <Property Name="instalacion" Type="Int32" />
+          <Property Name="ValorNeto" Type="Int64" />
+          <Property Name="UsuarioCreacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Precision="0" />
+          <Property Name="UsuarioModificacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaModificacion" Type="DateTime" Precision="0" />
+          <Property Name="UsuarioAsignado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="origen" Type="Boolean" />
+          <Property Name="FK_SubTIPOOP" Type="Int32" />
+          <Property Name="EstadoOrigenERP" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Opcion" Relationship="Self.FK__DocERP__FK_SubTI__07C12930" FromRole="DocERP" ToRole="Opcion" />
+          <NavigationProperty Name="Opcion1" Relationship="Self.FK__DocERP__FK_SubTI__08B54D69" FromRole="DocERP" ToRole="Opcion" />
+          <NavigationProperty Name="Opcion2" Relationship="Self.FK__DocERP__FK_TIpoD__09A971A2" FromRole="DocERP" ToRole="Opcion" />
+          <NavigationProperty Name="Opcion3" Relationship="Self.FK__DocERP__Moneda__0C85DE4D" FromRole="DocERP" ToRole="Opcion" />
+        </EntityType>
+        <EntityType Name="erp_items_extenciones">
+          <Key>
+            <PropertyRef Name="rowid_erp" />
+          </Key>
+          <Property Name="rowid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_cia" Type="Int32" />
+          <Property Name="itemID" Type="Int32" />
+          <Property Name="extencionDetalle1ID" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+          <Property Name="extencionDetalle2ID" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+          <Property Name="indEstado" Type="Int16" />
+          <Property Name="fechaInactivacion" Type="DateTime" Precision="3" />
+          <Property Name="fechaCreacion" Type="DateTime" Precision="3" />
+          <Property Name="fotoID" Type="Int32" />
+          <Property Name="notas" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="usuarioInactivacion" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="usuarioCreacion" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="usuarioModificacion" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="fechaDodificacion" Type="DateTime" Precision="3" />
+          <Property Name="extencion1ID" Type="String" MaxLength="2" FixedLength="true" Unicode="false" />
+          <Property Name="extencion2ID" Type="String" MaxLength="2" FixedLength="true" Unicode="false" />
+          <Property Name="rowIDmovtoEntidad" Type="Int32" />
+          <Property Name="porcMaxExcesoKit" Type="Decimal" Precision="7" Scale="4" />
+          <Property Name="porcMinExcesoKit" Type="Decimal" Precision="7" Scale="4" />
+          <Property Name="UnidadValidacionID" Type="String" MaxLength="4" FixedLength="true" Unicode="false" />
+          <Property Name="BarrasPrincipalID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="planKitID" Type="String" MaxLength="3" FixedLength="true" Unicode="false" />
+          <Property Name="itemExtGenID" Type="Int32" />
+          <Property Name="rowid_erp" Type="Int32" Nullable="false" />
+          <Property Name="stock" Type="Double" />
+          <NavigationProperty Name="EtiquetasCliente" Relationship="Self.FK__Etiquetas__FK_It__76B698BF" FromRole="erp_items_extenciones" ToRole="EtiquetasCliente" />
+        </EntityType>
+        <EntityType Name="ListaPrecio">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="RowID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Descripcion" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UsuarioCreacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FechaModificacion" Type="DateTime" Precision="3" />
+          <Property Name="UsuarioModificacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RowIDERP" Type="String" MaxLength="3" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="Precio" Relationship="Self.FK__Precio__ListaPre__6A30C649" FromRole="ListaPrecio" ToRole="Precio" />
+        </EntityType>
+        <EntityType Name="PedidoVenta">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="RowID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RowERP" Type="Int32" />
+          <Property Name="DOCERP" Type="String" MaxLength="90" FixedLength="false" Unicode="false" />
+          <Property Name="NOrden_C_P" Type="Int64" />
+          <Property Name="FKCO" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="idCIA" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Name="FKClienteID" Type="Int32" />
+          <Property Name="FKPuntoEnvioID" Type="Int32" />
+          <Property Name="TipoDocumento" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaDoc" Type="DateTime" Precision="3" />
+          <Property Name="Estado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UsuarioCreacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Precision="0" />
+          <Property Name="UsuarioModificacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaModificacion" Type="DateTime" Precision="0" />
+          <Property Name="UsuarioAsignado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaSincronizacion" Type="DateTime" Precision="3" />
+          <Property Name="EstadoOrigenERP" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Prioridad" Type="Boolean" />
+          <Property Name="SincroRemiPedido" Type="Int32" />
+          <Property Name="SincroRemi" Type="Int32" />
+          <Property Name="SincroFac" Type="Int32" />
+          <Property Name="Nota" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="SincroTransferencia" Type="Int32" />
+          <Property Name="SincroRemisionadic" Type="Int32" />
+          <Property Name="num_docto_referencia_erp" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="cond_pago_erp" Type="String" MaxLength="3" FixedLength="true" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Precio">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="RowID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RowIDERP" Type="Int32" />
+          <Property Name="ListaPrecioID" Type="Int32" />
+          <Property Name="ItemID" Type="Int32" />
+          <Property Name="ItemExtensionID" Type="Int32" />
+          <Property Name="Unidad" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Precio1" Type="Double" Nullable="false" />
+          <Property Name="FechaActivacion" Type="DateTime" Precision="0" />
+          <Property Name="FechaInactivacion" Type="DateTime" Precision="0" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="UsuarioCreacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FechaModificacion" Type="DateTime" Precision="0" />
+          <Property Name="UsuarioModificacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ListaPrecio" Relationship="Self.FK__Precio__ListaPre__6A30C649" FromRole="Precio" ToRole="ListaPrecio" />
+        </EntityType>
+        <EntityType Name="Etiquetas">
+          <Key>
+            <PropertyRef Name="rowid" />
+          </Key>
+          <Property Name="rowid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Nombre" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Ubicacion" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Contenido" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Estado" Type="Boolean" Nullable="false" />
+          <Property Name="Ref" Type="Boolean" Nullable="false" />
+          <Property Name="Barcode" Type="Boolean" Nullable="false" />
+          <Property Name="Descrip" Type="Boolean" Nullable="false" />
+          <Property Name="Ex1" Type="Boolean" Nullable="false" />
+          <Property Name="Ex2" Type="Boolean" Nullable="false" />
+          <Property Name="Precio" Type="Boolean" Nullable="false" />
+          <Property Name="Nomdoc" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="PerfilEtiqueta" Relationship="Self.FK__PerfilEti__FKEti__43D61337" FromRole="Etiquetas" ToRole="PerfilEtiqueta" />
+        </EntityType>
+        <EntityType Name="EtiquetasCliente">
+          <Key>
+            <PropertyRef Name="Rowid" />
+          </Key>
+          <Property Name="Rowid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CodigoBarras" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Referencia" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Ex1" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Ex2" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="FKTercero" Type="Int32" />
+          <Property Name="FK_Item" Type="Int32" />
+          <Property Name="Usuario" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Fecha" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Estado" Type="Boolean" />
+          <Property Name="Precio" Type="Double" />
+          <NavigationProperty Name="erp_items_extenciones" Relationship="Self.FK__Etiquetas__FK_It__76B698BF" FromRole="EtiquetasCliente" ToRole="erp_items_extenciones" />
+        </EntityType>
+        <EntityType Name="Opcion">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="RowID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AgrupacionID" Type="Int32" />
+          <Property Name="Codigo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Activo" Type="Boolean" />
+          <Property Name="UsuarioCreacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UsuarioModificacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaModificacion" Type="DateTime" Precision="3" />
+          <Property Name="Editable" Type="Boolean" />
+          <NavigationProperty Name="DocERP" Relationship="Self.FK__DocERP__FK_SubTI__07C12930" FromRole="Opcion" ToRole="DocERP" />
+          <NavigationProperty Name="DocERP1" Relationship="Self.FK__DocERP__FK_SubTI__08B54D69" FromRole="Opcion" ToRole="DocERP" />
+          <NavigationProperty Name="DocERP2" Relationship="Self.FK__DocERP__FK_TIpoD__09A971A2" FromRole="Opcion" ToRole="DocERP" />
+          <NavigationProperty Name="DocERP3" Relationship="Self.FK__DocERP__Moneda__0C85DE4D" FromRole="Opcion" ToRole="DocERP" />
+          <NavigationProperty Name="PerfilEtiqueta" Relationship="Self.FK__PerfilEti__FKTip__44CA3770" FromRole="Opcion" ToRole="PerfilEtiqueta" />
+        </EntityType>
+        <EntityType Name="PerfilEtiqueta">
+          <Key>
+            <PropertyRef Name="Rowid" />
+          </Key>
+          <Property Name="Rowid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FKTipoOrigen" Type="Int32" />
+          <Property Name="FKEtiqueta" Type="Int32" />
+          <Property Name="estado" Type="Boolean" />
+          <NavigationProperty Name="Etiquetas" Relationship="Self.FK__PerfilEti__FKEti__43D61337" FromRole="PerfilEtiqueta" ToRole="Etiquetas" />
+          <NavigationProperty Name="Opcion" Relationship="Self.FK__PerfilEti__FKTip__44CA3770" FromRole="PerfilEtiqueta" ToRole="Opcion" />
+        </EntityType>
+        <EntityType Name="DocERPLista">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="Tipo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RowERP" Type="Int32" />
+          <Property Name="RowID" Type="Int32" Nullable="false" />
+          <Property Name="DOCERP" Type="String" MaxLength="90" FixedLength="false" Unicode="false" />
+          <Property Name="FechaDoc" Type="DateTime" Precision="3" />
+          <Property Name="Estado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Proveedor" Type="Int32" />
+          <Property Name="ValorNeto" Type="Int64" />
+          <Property Name="UsuarioCreacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Precision="0" />
+          <Property Name="UsuarioModificacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaModificacion" Type="DateTime" Precision="0" />
+          <Property Name="FK_TIpoDOC" Type="Int32" />
+          <Property Name="FK_SubTIPO" Type="Int32" />
+          <Property Name="Sucursal_Proveedor" Type="Int32" />
+          <Property Name="NOrden_C_P" Type="Int64" />
+          <Property Name="Moneda" Type="Int32" />
+          <Property Name="UsuarioAsignado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="origen" Type="Boolean" />
+          <Property Name="RowidINV" Type="Int32" />
+          <Property Name="userInv" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="estadoInv" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="fechaModInv" Type="DateTime" Precision="0" />
+          <Property Name="fechaCreaInv" Type="DateTime" Precision="0" />
+          <Property Name="FechaEstimadaEntrega" Type="DateTime" Precision="3" />
+          <Property Name="todos" Type="Int32" />
+          <Property Name="Activos" Type="Int32" />
+          <Property Name="SolicitadoCantidad" Type="Int32" />
+          <Property Name="RecibidoCantidad" Type="Int32" />
+          <Property Name="Identificacion" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="RazonSocial" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="NombreComercial" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Lista_De_Devoluciones_Etiquetado">
+          <Key>
+            <PropertyRef Name="Rowid" />
+          </Key>
+          <Property Name="Rowid" Type="Int32" Nullable="false" />
+          <Property Name="Doc_ERP" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="fecha_Creacion" Type="DateTime" Precision="3" />
+          <Property Name="usuario" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="RazonSocial" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Estado" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="cantidad" Type="Int32" />
+        </EntityType>
+        <EntityType Name="movPendiente">
+          <Key>
+            <PropertyRef Name="rowid" />
+            <PropertyRef Name="rowid_erp" />
+            <PropertyRef Name="solicitado" />
+            <PropertyRef Name="Pendiente" />
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="rowid" Type="Int32" Nullable="false" />
+          <Property Name="rowid_erp" Type="Int32" Nullable="false" />
+          <Property Name="Barras" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Codigo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Referencia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Extencion1" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+          <Property Name="Extencion2" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+          <Property Name="EstadoWMS" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DOCERP_fk" Type="Int32" />
+          <Property Name="solicitado" Type="Int32" Nullable="false" />
+          <Property Name="Pendiente" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PV_Alista_movPendiente">
+          <Key>
+            <PropertyRef Name="rowid" />
+            <PropertyRef Name="rowid_erp" />
+            <PropertyRef Name="solicitado" />
+            <PropertyRef Name="Pendiente" />
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="rowid" Type="Int32" Nullable="false" />
+          <Property Name="rowid_erp" Type="Int32" Nullable="false" />
+          <Property Name="Barras" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Codigo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Referencia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Extencion1" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+          <Property Name="Extencion2" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+          <Property Name="EstadoWMS" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DOCERP_fk" Type="Int32" />
+          <Property Name="solicitado" Type="Int32" Nullable="false" />
+          <Property Name="Pendiente" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="UsuarioAsigando" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Pendi" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="PV_DocERPLista">
+          <Key>
+            <PropertyRef Name="RowID" />
+          </Key>
+          <Property Name="Tipo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RowID" Type="Int32" Nullable="false" />
+          <Property Name="RowERP" Type="Int32" />
+          <Property Name="DOCERP" Type="String" MaxLength="90" FixedLength="false" Unicode="false" />
+          <Property Name="NOrden_C_P" Type="Int64" />
+          <Property Name="FKClienteID" Type="Int32" />
+          <Property Name="FKPuntoEnvioID" Type="Int32" />
+          <Property Name="TipoDocumento" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaDoc" Type="DateTime" Precision="3" />
+          <Property Name="Estado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UsuarioCreacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Precision="0" />
+          <Property Name="UsuarioModificacion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaModificacion" Type="DateTime" Precision="0" />
+          <Property Name="UsuarioAsignado" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="FechaSincronizacion" Type="DateTime" Precision="3" />
+          <Property Name="EstadoOrigenERP" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Prioridad" Type="Boolean" />
+          <Property Name="FechaEstimadaEntrega" Type="DateTime" Precision="3" />
+          <Property Name="todos" Type="Int32" />
+          <Property Name="Alistada" Type="Int32" />
+          <Property Name="SolicitadoCantidad" Type="Int32" />
+          <Property Name="AlistadoCantidad" Type="Int32" />
+          <Property Name="Asigando" Type="Int32" />
+          <Property Name="CantidadCarguePedidoTodos" Type="Int32" />
+          <Property Name="CantidadCarguePedidoAlistados" Type="Int32" />
+          <Property Name="CantidadEmpacado" Type="Int32" />
+          <Property Name="CantidadNoEmpacado" Type="Int32" />
+          <Property Name="Identificacion" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="RazonSocial" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="NombreComercial" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="CondicionPago" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Referencias">
+          <Key>
+            <PropertyRef Name="rowid" />
+            <PropertyRef Name="rowid_erp" />
+          </Key>
+          <Property Name="rowid" Type="Int32" Nullable="false" />
+          <Property Name="rowid_erp" Type="Int32" Nullable="false" />
+          <Property Name="Barras" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Codigo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Referencia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Extencion1" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+          <Property Name="Extencion2" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+        </EntityType>
+        <Association Name="FK__DocERP__FK_SubTI__07C12930">
+          <End Role="Opcion" Type="Self.Opcion" Multiplicity="0..1" />
+          <End Role="DocERP" Type="Self.DocERP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Opcion">
+              <PropertyRef Name="RowID" />
+            </Principal>
+            <Dependent Role="DocERP">
+              <PropertyRef Name="FK_SubTIPO" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocERP__FK_SubTI__08B54D69">
+          <End Role="Opcion" Type="Self.Opcion" Multiplicity="0..1" />
+          <End Role="DocERP" Type="Self.DocERP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Opcion">
+              <PropertyRef Name="RowID" />
+            </Principal>
+            <Dependent Role="DocERP">
+              <PropertyRef Name="FK_SubTIPOOP" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocERP__FK_TIpoD__09A971A2">
+          <End Role="Opcion" Type="Self.Opcion" Multiplicity="0..1" />
+          <End Role="DocERP" Type="Self.DocERP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Opcion">
+              <PropertyRef Name="RowID" />
+            </Principal>
+            <Dependent Role="DocERP">
+              <PropertyRef Name="FK_TIpoDOC" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DocERP__Moneda__0C85DE4D">
+          <End Role="Opcion" Type="Self.Opcion" Multiplicity="0..1" />
+          <End Role="DocERP" Type="Self.DocERP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Opcion">
+              <PropertyRef Name="RowID" />
+            </Principal>
+            <Dependent Role="DocERP">
+              <PropertyRef Name="Moneda" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Etiquetas__FK_It__76B698BF">
+          <End Role="erp_items_extenciones" Type="Self.erp_items_extenciones" Multiplicity="0..1" />
+          <End Role="EtiquetasCliente" Type="Self.EtiquetasCliente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="erp_items_extenciones">
+              <PropertyRef Name="rowid_erp" />
+            </Principal>
+            <Dependent Role="EtiquetasCliente">
+              <PropertyRef Name="FK_Item" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Precio__ListaPre__6A30C649">
+          <End Role="ListaPrecio" Type="Self.ListaPrecio" Multiplicity="0..1" />
+          <End Role="Precio" Type="Self.Precio" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ListaPrecio">
+              <PropertyRef Name="RowID" />
+            </Principal>
+            <Dependent Role="Precio">
+              <PropertyRef Name="ListaPrecioID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PerfilEti__FKEti__43D61337">
+          <End Role="Etiquetas" Type="Self.Etiquetas" Multiplicity="0..1" />
+          <End Role="PerfilEtiqueta" Type="Self.PerfilEtiqueta" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Etiquetas">
+              <PropertyRef Name="rowid" />
+            </Principal>
+            <Dependent Role="PerfilEtiqueta">
+              <PropertyRef Name="FKEtiqueta" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PerfilEti__FKTip__44CA3770">
+          <End Role="Opcion" Type="Self.Opcion" Multiplicity="0..1" />
+          <End Role="PerfilEtiqueta" Type="Self.PerfilEtiqueta" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Opcion">
+              <PropertyRef Name="RowID" />
+            </Principal>
+            <Dependent Role="PerfilEtiqueta">
+              <PropertyRef Name="FKTipoOrigen" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DB_A168DA_wmsreymonEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="EmcabezadoDevl" EntityType="Self.EmcabezadoDevl" />
+          <EntitySet Name="DocERP" EntityType="Self.DocERP" />
+          <EntitySet Name="erp_items_extenciones" EntityType="Self.erp_items_extenciones" />
+          <EntitySet Name="ListaPrecio" EntityType="Self.ListaPrecio" />
+          <EntitySet Name="PedidoVenta" EntityType="Self.PedidoVenta" />
+          <EntitySet Name="Precio" EntityType="Self.Precio" />
+          <EntitySet Name="Etiquetas" EntityType="Self.Etiquetas" />
+          <EntitySet Name="EtiquetasCliente" EntityType="Self.EtiquetasCliente" />
+          <EntitySet Name="Opcion" EntityType="Self.Opcion" />
+          <EntitySet Name="PerfilEtiqueta" EntityType="Self.PerfilEtiqueta" />
+          <EntitySet Name="DocERPLista" EntityType="Self.DocERPLista" />
+          <EntitySet Name="Lista_De_Devoluciones_Etiquetado" EntityType="Self.Lista_De_Devoluciones_Etiquetado" />
+          <EntitySet Name="movPendiente" EntityType="Self.movPendiente" />
+          <EntitySet Name="PV_Alista_movPendiente" EntityType="Self.PV_Alista_movPendiente" />
+          <EntitySet Name="PV_DocERPLista" EntityType="Self.PV_DocERPLista" />
+          <EntitySet Name="Referencias" EntityType="Self.Referencias" />
+          <AssociationSet Name="FK__DocERP__FK_SubTI__07C12930" Association="Self.FK__DocERP__FK_SubTI__07C12930">
+            <End Role="Opcion" EntitySet="Opcion" />
+            <End Role="DocERP" EntitySet="DocERP" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocERP__FK_SubTI__08B54D69" Association="Self.FK__DocERP__FK_SubTI__08B54D69">
+            <End Role="Opcion" EntitySet="Opcion" />
+            <End Role="DocERP" EntitySet="DocERP" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocERP__FK_TIpoD__09A971A2" Association="Self.FK__DocERP__FK_TIpoD__09A971A2">
+            <End Role="Opcion" EntitySet="Opcion" />
+            <End Role="DocERP" EntitySet="DocERP" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DocERP__Moneda__0C85DE4D" Association="Self.FK__DocERP__Moneda__0C85DE4D">
+            <End Role="Opcion" EntitySet="Opcion" />
+            <End Role="DocERP" EntitySet="DocERP" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Etiquetas__FK_It__76B698BF" Association="Self.FK__Etiquetas__FK_It__76B698BF">
+            <End Role="erp_items_extenciones" EntitySet="erp_items_extenciones" />
+            <End Role="EtiquetasCliente" EntitySet="EtiquetasCliente" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Precio__ListaPre__6A30C649" Association="Self.FK__Precio__ListaPre__6A30C649">
+            <End Role="ListaPrecio" EntitySet="ListaPrecio" />
+            <End Role="Precio" EntitySet="Precio" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PerfilEti__FKEti__43D61337" Association="Self.FK__PerfilEti__FKEti__43D61337">
+            <End Role="Etiquetas" EntitySet="Etiquetas" />
+            <End Role="PerfilEtiqueta" EntitySet="PerfilEtiqueta" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PerfilEti__FKTip__44CA3770" Association="Self.FK__PerfilEti__FKTip__44CA3770">
+            <End Role="Opcion" EntitySet="Opcion" />
+            <End Role="PerfilEtiqueta" EntitySet="PerfilEtiqueta" />
+          </AssociationSet>
+          <FunctionImport Name="Proc_Consulta_Detalle_Devoluciones" ReturnType="Collection(DB_A168DA_wmsreymonModel.Proc_Consulta_Detalle_Devoluciones_Result)">
+            <Parameter Name="rowid_Devolucion" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="proc_consulta_marca_item" ReturnType="Collection(String)">
+            <Parameter Name="ItemRefencia" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="Proc_Consulta_Detalle_Devoluciones_Result">
+          <Property Type="Int32" Name="rowid" Nullable="false" />
+          <Property Type="Int32" Name="rowid_erp" Nullable="false" />
+          <Property Type="String" Name="Barras" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="Codigo" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Referencia" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="255" />
+          <Property Type="String" Name="Extencion1" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="Extencion2" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="bodega" Nullable="true" MaxLength="5" />
+          <Property Type="Int32" Name="cant_completa_base" Nullable="true" />
+          <Property Type="Double" Name="Precio" Nullable="true" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DB_A168DA_wmsreymonModelStoreContainer" CdmEntityContainer="DB_A168DA_wmsreymonEntities">
+          <EntitySetMapping Name="EmcabezadoDevl">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.EmcabezadoDevl">
+              <MappingFragment StoreEntitySet="EmcabezadoDevl">
+                <ScalarProperty Name="Rowid" ColumnName="Rowid" />
+                <ScalarProperty Name="ID_Co" ColumnName="ID_Co" />
+                <ScalarProperty Name="Tipo_DOc" ColumnName="Tipo_DOc" />
+                <ScalarProperty Name="Fecha_DOC" ColumnName="Fecha_DOC" />
+                <ScalarProperty Name="Terecero" ColumnName="Terecero" />
+                <ScalarProperty Name="ID_sucursal_fac" ColumnName="ID_sucursal_fac" />
+                <ScalarProperty Name="Tipo_Tercero" ColumnName="Tipo_Tercero" />
+                <ScalarProperty Name="ID_CO_Fact" ColumnName="ID_CO_Fact" />
+                <ScalarProperty Name="Id_tercero_Contado" ColumnName="Id_tercero_Contado" />
+                <ScalarProperty Name="id_tercero_rem" ColumnName="id_tercero_rem" />
+                <ScalarProperty Name="id_sucursal_rem" ColumnName="id_sucursal_rem" />
+                <ScalarProperty Name="id_tercero_vendedor" ColumnName="id_tercero_vendedor" />
+                <ScalarProperty Name="referencia" ColumnName="referencia" />
+                <ScalarProperty Name="id_cond_pago" ColumnName="id_cond_pago" />
+                <ScalarProperty Name="Notas" ColumnName="Notas" />
+                <ScalarProperty Name="Doc_ERP" ColumnName="Doc_ERP" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="usuario" ColumnName="usuario" />
+                <ScalarProperty Name="fecha_Creacion" ColumnName="fecha_Creacion" />
+                <ScalarProperty Name="Sincro" ColumnName="Sincro" />
+                <ScalarProperty Name="id_causal" ColumnName="id_causal" />
+                <ScalarProperty Name="id_motivo" ColumnName="id_motivo" />
+                <ScalarProperty Name="id_punto_envio" ColumnName="id_punto_envio" />
+                <ScalarProperty Name="fecha_Modificiacion" ColumnName="fecha_Modificiacion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DocERP">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.DocERP">
+              <MappingFragment StoreEntitySet="DocERP">
+                <ScalarProperty Name="RowID" ColumnName="RowID" />
+                <ScalarProperty Name="RowERP" ColumnName="RowERP" />
+                <ScalarProperty Name="DOCERP1" ColumnName="DOCERP" />
+                <ScalarProperty Name="NOrden_C_P" ColumnName="NOrden_C_P" />
+                <ScalarProperty Name="FK_TIpoDOC" ColumnName="FK_TIpoDOC" />
+                <ScalarProperty Name="FK_SubTIPO" ColumnName="FK_SubTIPO" />
+                <ScalarProperty Name="FKCO" ColumnName="FKCO" />
+                <ScalarProperty Name="FechaDoc" ColumnName="FechaDoc" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Proveedor" ColumnName="Proveedor" />
+                <ScalarProperty Name="Sucursal_Proveedor" ColumnName="Sucursal_Proveedor" />
+                <ScalarProperty Name="Moneda" ColumnName="Moneda" />
+                <ScalarProperty Name="Planificador" ColumnName="Planificador" />
+                <ScalarProperty Name="instalacion" ColumnName="instalacion" />
+                <ScalarProperty Name="ValorNeto" ColumnName="ValorNeto" />
+                <ScalarProperty Name="UsuarioCreacion" ColumnName="UsuarioCreacion" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="UsuarioModificacion" ColumnName="UsuarioModificacion" />
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+                <ScalarProperty Name="UsuarioAsignado" ColumnName="UsuarioAsignado" />
+                <ScalarProperty Name="origen" ColumnName="origen" />
+                <ScalarProperty Name="FK_SubTIPOOP" ColumnName="FK_SubTIPOOP" />
+                <ScalarProperty Name="EstadoOrigenERP" ColumnName="EstadoOrigenERP" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="erp_items_extenciones">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.erp_items_extenciones">
+              <MappingFragment StoreEntitySet="erp_items_extenciones">
+                <ScalarProperty Name="rowid" ColumnName="rowid" />
+                <ScalarProperty Name="id_cia" ColumnName="id_cia" />
+                <ScalarProperty Name="itemID" ColumnName="itemID" />
+                <ScalarProperty Name="extencionDetalle1ID" ColumnName="extencionDetalle1ID" />
+                <ScalarProperty Name="extencionDetalle2ID" ColumnName="extencionDetalle2ID" />
+                <ScalarProperty Name="indEstado" ColumnName="indEstado" />
+                <ScalarProperty Name="fechaInactivacion" ColumnName="fechaInactivacion" />
+                <ScalarProperty Name="fechaCreacion" ColumnName="fechaCreacion" />
+                <ScalarProperty Name="fotoID" ColumnName="fotoID" />
+                <ScalarProperty Name="notas" ColumnName="notas" />
+                <ScalarProperty Name="usuarioInactivacion" ColumnName="usuarioInactivacion" />
+                <ScalarProperty Name="usuarioCreacion" ColumnName="usuarioCreacion" />
+                <ScalarProperty Name="usuarioModificacion" ColumnName="usuarioModificacion" />
+                <ScalarProperty Name="fechaDodificacion" ColumnName="fechaDodificacion" />
+                <ScalarProperty Name="extencion1ID" ColumnName="extencion1ID" />
+                <ScalarProperty Name="extencion2ID" ColumnName="extencion2ID" />
+                <ScalarProperty Name="rowIDmovtoEntidad" ColumnName="rowIDmovtoEntidad" />
+                <ScalarProperty Name="porcMaxExcesoKit" ColumnName="porcMaxExcesoKit" />
+                <ScalarProperty Name="porcMinExcesoKit" ColumnName="porcMinExcesoKit" />
+                <ScalarProperty Name="UnidadValidacionID" ColumnName="UnidadValidacionID" />
+                <ScalarProperty Name="BarrasPrincipalID" ColumnName="BarrasPrincipalID" />
+                <ScalarProperty Name="planKitID" ColumnName="planKitID" />
+                <ScalarProperty Name="itemExtGenID" ColumnName="itemExtGenID" />
+                <ScalarProperty Name="rowid_erp" ColumnName="rowid_erp" />
+                <ScalarProperty Name="stock" ColumnName="stock" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ListaPrecio">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.ListaPrecio">
+              <MappingFragment StoreEntitySet="ListaPrecio">
+                <ScalarProperty Name="RowID" ColumnName="RowID" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="UsuarioCreacion" ColumnName="UsuarioCreacion" />
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+                <ScalarProperty Name="UsuarioModificacion" ColumnName="UsuarioModificacion" />
+                <ScalarProperty Name="RowIDERP" ColumnName="RowIDERP" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PedidoVenta">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.PedidoVenta">
+              <MappingFragment StoreEntitySet="PedidoVenta">
+                <ScalarProperty Name="RowID" ColumnName="RowID" />
+                <ScalarProperty Name="RowERP" ColumnName="RowERP" />
+                <ScalarProperty Name="DOCERP" ColumnName="DOCERP" />
+                <ScalarProperty Name="NOrden_C_P" ColumnName="NOrden_C_P" />
+                <ScalarProperty Name="FKCO" ColumnName="FKCO" />
+                <ScalarProperty Name="idCIA" ColumnName="idCIA" />
+                <ScalarProperty Name="FKClienteID" ColumnName="FKClienteID" />
+                <ScalarProperty Name="FKPuntoEnvioID" ColumnName="FKPuntoEnvioID" />
+                <ScalarProperty Name="TipoDocumento" ColumnName="TipoDocumento" />
+                <ScalarProperty Name="FechaDoc" ColumnName="FechaDoc" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="UsuarioCreacion" ColumnName="UsuarioCreacion" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="UsuarioModificacion" ColumnName="UsuarioModificacion" />
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+                <ScalarProperty Name="UsuarioAsignado" ColumnName="UsuarioAsignado" />
+                <ScalarProperty Name="FechaSincronizacion" ColumnName="FechaSincronizacion" />
+                <ScalarProperty Name="EstadoOrigenERP" ColumnName="EstadoOrigenERP" />
+                <ScalarProperty Name="Prioridad" ColumnName="Prioridad" />
+                <ScalarProperty Name="SincroRemiPedido" ColumnName="SincroRemiPedido" />
+                <ScalarProperty Name="SincroRemi" ColumnName="SincroRemi" />
+                <ScalarProperty Name="SincroFac" ColumnName="SincroFac" />
+                <ScalarProperty Name="Nota" ColumnName="Nota" />
+                <ScalarProperty Name="SincroTransferencia" ColumnName="SincroTransferencia" />
+                <ScalarProperty Name="SincroRemisionadic" ColumnName="SincroRemisionadic" />
+                <ScalarProperty Name="num_docto_referencia_erp" ColumnName="num_docto_referencia_erp" />
+                <ScalarProperty Name="cond_pago_erp" ColumnName="cond_pago_erp" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Precio">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.Precio">
+              <MappingFragment StoreEntitySet="Precio">
+                <ScalarProperty Name="RowID" ColumnName="RowID" />
+                <ScalarProperty Name="RowIDERP" ColumnName="RowIDERP" />
+                <ScalarProperty Name="ListaPrecioID" ColumnName="ListaPrecioID" />
+                <ScalarProperty Name="ItemID" ColumnName="ItemID" />
+                <ScalarProperty Name="ItemExtensionID" ColumnName="ItemExtensionID" />
+                <ScalarProperty Name="Unidad" ColumnName="Unidad" />
+                <ScalarProperty Name="Precio1" ColumnName="Precio" />
+                <ScalarProperty Name="FechaActivacion" ColumnName="FechaActivacion" />
+                <ScalarProperty Name="FechaInactivacion" ColumnName="FechaInactivacion" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="UsuarioCreacion" ColumnName="UsuarioCreacion" />
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+                <ScalarProperty Name="UsuarioModificacion" ColumnName="UsuarioModificacion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Etiquetas">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.Etiquetas">
+              <MappingFragment StoreEntitySet="Etiquetas">
+                <ScalarProperty Name="rowid" ColumnName="rowid" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Ubicacion" ColumnName="Ubicacion" />
+                <ScalarProperty Name="Contenido" ColumnName="Contenido" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Ref" ColumnName="Ref" />
+                <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+                <ScalarProperty Name="Descrip" ColumnName="Descrip" />
+                <ScalarProperty Name="Ex1" ColumnName="Ex1" />
+                <ScalarProperty Name="Ex2" ColumnName="Ex2" />
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+                <ScalarProperty Name="Nomdoc" ColumnName="Nomdoc" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EtiquetasCliente">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.EtiquetasCliente">
+              <MappingFragment StoreEntitySet="EtiquetasCliente">
+                <ScalarProperty Name="Rowid" ColumnName="Rowid" />
+                <ScalarProperty Name="CodigoBarras" ColumnName="CodigoBarras" />
+                <ScalarProperty Name="Referencia" ColumnName="Referencia" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Ex1" ColumnName="Ex1" />
+                <ScalarProperty Name="Ex2" ColumnName="Ex2" />
+                <ScalarProperty Name="FKTercero" ColumnName="FKTercero" />
+                <ScalarProperty Name="FK_Item" ColumnName="FK_Item" />
+                <ScalarProperty Name="Usuario" ColumnName="Usuario" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Opcion">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.Opcion">
+              <MappingFragment StoreEntitySet="Opcion">
+                <ScalarProperty Name="RowID" ColumnName="RowID" />
+                <ScalarProperty Name="AgrupacionID" ColumnName="AgrupacionID" />
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="UsuarioCreacion" ColumnName="UsuarioCreacion" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="UsuarioModificacion" ColumnName="UsuarioModificacion" />
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+                <ScalarProperty Name="Editable" ColumnName="Editable" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PerfilEtiqueta">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.PerfilEtiqueta">
+              <MappingFragment StoreEntitySet="PerfilEtiqueta">
+                <ScalarProperty Name="Rowid" ColumnName="Rowid" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="FKTipoOrigen" ColumnName="FKTipoOrigen" />
+                <ScalarProperty Name="FKEtiqueta" ColumnName="FKEtiqueta" />
+                <ScalarProperty Name="estado" ColumnName="estado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DocERPLista">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.DocERPLista">
+              <MappingFragment StoreEntitySet="DocERPLista">
+                <ScalarProperty Name="Tipo" ColumnName="Tipo" />
+                <ScalarProperty Name="RowERP" ColumnName="RowERP" />
+                <ScalarProperty Name="RowID" ColumnName="RowID" />
+                <ScalarProperty Name="DOCERP" ColumnName="DOCERP" />
+                <ScalarProperty Name="FechaDoc" ColumnName="FechaDoc" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Proveedor" ColumnName="Proveedor" />
+                <ScalarProperty Name="ValorNeto" ColumnName="ValorNeto" />
+                <ScalarProperty Name="UsuarioCreacion" ColumnName="UsuarioCreacion" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="UsuarioModificacion" ColumnName="UsuarioModificacion" />
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+                <ScalarProperty Name="FK_TIpoDOC" ColumnName="FK_TIpoDOC" />
+                <ScalarProperty Name="FK_SubTIPO" ColumnName="FK_SubTIPO" />
+                <ScalarProperty Name="Sucursal_Proveedor" ColumnName="Sucursal_Proveedor" />
+                <ScalarProperty Name="NOrden_C_P" ColumnName="NOrden_C_P" />
+                <ScalarProperty Name="Moneda" ColumnName="Moneda" />
+                <ScalarProperty Name="UsuarioAsignado" ColumnName="UsuarioAsignado" />
+                <ScalarProperty Name="origen" ColumnName="origen" />
+                <ScalarProperty Name="RowidINV" ColumnName="RowidINV" />
+                <ScalarProperty Name="userInv" ColumnName="userInv" />
+                <ScalarProperty Name="estadoInv" ColumnName="estadoInv" />
+                <ScalarProperty Name="fechaModInv" ColumnName="fechaModInv" />
+                <ScalarProperty Name="fechaCreaInv" ColumnName="fechaCreaInv" />
+                <ScalarProperty Name="FechaEstimadaEntrega" ColumnName="FechaEstimadaEntrega" />
+                <ScalarProperty Name="todos" ColumnName="todos" />
+                <ScalarProperty Name="Activos" ColumnName="Activos" />
+                <ScalarProperty Name="SolicitadoCantidad" ColumnName="SolicitadoCantidad" />
+                <ScalarProperty Name="RecibidoCantidad" ColumnName="RecibidoCantidad" />
+                <ScalarProperty Name="Identificacion" ColumnName="Identificacion" />
+                <ScalarProperty Name="RazonSocial" ColumnName="RazonSocial" />
+                <ScalarProperty Name="NombreComercial" ColumnName="NombreComercial" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Lista_De_Devoluciones_Etiquetado">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.Lista_De_Devoluciones_Etiquetado">
+              <MappingFragment StoreEntitySet="Lista_De_Devoluciones_Etiquetado">
+                <ScalarProperty Name="Rowid" ColumnName="Rowid" />
+                <ScalarProperty Name="Doc_ERP" ColumnName="Doc_ERP" />
+                <ScalarProperty Name="fecha_Creacion" ColumnName="fecha_Creacion" />
+                <ScalarProperty Name="usuario" ColumnName="usuario" />
+                <ScalarProperty Name="RazonSocial" ColumnName="RazonSocial" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="cantidad" ColumnName="cantidad" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="movPendiente">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.movPendiente">
+              <MappingFragment StoreEntitySet="movPendiente">
+                <ScalarProperty Name="rowid" ColumnName="rowid" />
+                <ScalarProperty Name="rowid_erp" ColumnName="rowid_erp" />
+                <ScalarProperty Name="Barras" ColumnName="Barras" />
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Referencia" ColumnName="Referencia" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Extencion1" ColumnName="Extencion1" />
+                <ScalarProperty Name="Extencion2" ColumnName="Extencion2" />
+                <ScalarProperty Name="EstadoWMS" ColumnName="EstadoWMS" />
+                <ScalarProperty Name="DOCERP_fk" ColumnName="DOCERP_fk" />
+                <ScalarProperty Name="solicitado" ColumnName="solicitado" />
+                <ScalarProperty Name="Pendiente" ColumnName="Pendiente" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PV_Alista_movPendiente">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.PV_Alista_movPendiente">
+              <MappingFragment StoreEntitySet="PV_Alista_movPendiente">
+                <ScalarProperty Name="rowid" ColumnName="rowid" />
+                <ScalarProperty Name="rowid_erp" ColumnName="rowid_erp" />
+                <ScalarProperty Name="Barras" ColumnName="Barras" />
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Referencia" ColumnName="Referencia" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Extencion1" ColumnName="Extencion1" />
+                <ScalarProperty Name="Extencion2" ColumnName="Extencion2" />
+                <ScalarProperty Name="EstadoWMS" ColumnName="EstadoWMS" />
+                <ScalarProperty Name="DOCERP_fk" ColumnName="DOCERP_fk" />
+                <ScalarProperty Name="solicitado" ColumnName="solicitado" />
+                <ScalarProperty Name="Pendiente" ColumnName="Pendiente" />
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="UsuarioAsigando" ColumnName="UsuarioAsigando" />
+                <ScalarProperty Name="Pendi" ColumnName="Pendi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PV_DocERPLista">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.PV_DocERPLista">
+              <MappingFragment StoreEntitySet="PV_DocERPLista">
+                <ScalarProperty Name="Tipo" ColumnName="Tipo" />
+                <ScalarProperty Name="RowID" ColumnName="RowID" />
+                <ScalarProperty Name="RowERP" ColumnName="RowERP" />
+                <ScalarProperty Name="DOCERP" ColumnName="DOCERP" />
+                <ScalarProperty Name="NOrden_C_P" ColumnName="NOrden_C_P" />
+                <ScalarProperty Name="FKClienteID" ColumnName="FKClienteID" />
+                <ScalarProperty Name="FKPuntoEnvioID" ColumnName="FKPuntoEnvioID" />
+                <ScalarProperty Name="TipoDocumento" ColumnName="TipoDocumento" />
+                <ScalarProperty Name="FechaDoc" ColumnName="FechaDoc" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="UsuarioCreacion" ColumnName="UsuarioCreacion" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="UsuarioModificacion" ColumnName="UsuarioModificacion" />
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+                <ScalarProperty Name="UsuarioAsignado" ColumnName="UsuarioAsignado" />
+                <ScalarProperty Name="FechaSincronizacion" ColumnName="FechaSincronizacion" />
+                <ScalarProperty Name="EstadoOrigenERP" ColumnName="EstadoOrigenERP" />
+                <ScalarProperty Name="Prioridad" ColumnName="Prioridad" />
+                <ScalarProperty Name="FechaEstimadaEntrega" ColumnName="FechaEstimadaEntrega" />
+                <ScalarProperty Name="todos" ColumnName="todos" />
+                <ScalarProperty Name="Alistada" ColumnName="Alistada" />
+                <ScalarProperty Name="SolicitadoCantidad" ColumnName="SolicitadoCantidad" />
+                <ScalarProperty Name="AlistadoCantidad" ColumnName="AlistadoCantidad" />
+                <ScalarProperty Name="Asigando" ColumnName="Asigando" />
+                <ScalarProperty Name="CantidadCarguePedidoTodos" ColumnName="CantidadCarguePedidoTodos" />
+                <ScalarProperty Name="CantidadCarguePedidoAlistados" ColumnName="CantidadCarguePedidoAlistados" />
+                <ScalarProperty Name="CantidadEmpacado" ColumnName="CantidadEmpacado" />
+                <ScalarProperty Name="CantidadNoEmpacado" ColumnName="CantidadNoEmpacado" />
+                <ScalarProperty Name="Identificacion" ColumnName="Identificacion" />
+                <ScalarProperty Name="RazonSocial" ColumnName="RazonSocial" />
+                <ScalarProperty Name="NombreComercial" ColumnName="NombreComercial" />
+                <ScalarProperty Name="CondicionPago" ColumnName="CondicionPago" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Referencias">
+            <EntityTypeMapping TypeName="DB_A168DA_wmsreymonModel.Referencias">
+              <MappingFragment StoreEntitySet="Referencias">
+                <ScalarProperty Name="rowid" ColumnName="rowid" />
+                <ScalarProperty Name="rowid_erp" ColumnName="rowid_erp" />
+                <ScalarProperty Name="Barras" ColumnName="Barras" />
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Referencia" ColumnName="Referencia" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Extencion1" ColumnName="Extencion1" />
+                <ScalarProperty Name="Extencion2" ColumnName="Extencion2" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Proc_Consulta_Detalle_Devoluciones" FunctionName="DB_A168DA_wmsreymonModel.Store.Proc_Consulta_Detalle_Devoluciones">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DB_A168DA_wmsreymonModel.Proc_Consulta_Detalle_Devoluciones_Result">
+                <ScalarProperty Name="rowid" ColumnName="rowid" />
+                <ScalarProperty Name="rowid_erp" ColumnName="rowid_erp" />
+                <ScalarProperty Name="Barras" ColumnName="Barras" />
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Referencia" ColumnName="Referencia" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Extencion1" ColumnName="Extencion1" />
+                <ScalarProperty Name="Extencion2" ColumnName="Extencion2" />
+                <ScalarProperty Name="bodega" ColumnName="bodega" />
+                <ScalarProperty Name="cant_completa_base" ColumnName="cant_completa_base" />
+                <ScalarProperty Name="Precio" ColumnName="Precio" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="proc_consulta_marca_item" FunctionName="DB_A168DA_wmsreymonModel.Store.proc_consulta_marca_item" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

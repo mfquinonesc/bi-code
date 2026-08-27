@@ -1,0 +1,773 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@model List<BI_REYMON.Utilidades.ProyeccionList>
+
+@{
+
+    ViewBag.Title = "Ventas Totales";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string color = "";
+    string mes = DateTime.Now.ToString("MM");
+    int periodo = int.Parse(String.Format(ViewBag.fe + mes));
+
+    List<decimal> ProNeta = new List<decimal>();
+    List<decimal> VenNeta = new List<decimal>();
+    List<decimal> TotalReal = new List<decimal>();
+    List<decimal> CTNETA = new List<decimal>();
+    List<decimal> ONLNETA = new List<decimal>();
+    List<decimal> AcumProNeta = new List<decimal>();
+    List<decimal> AcumProCT = new List<decimal>();
+    List<decimal> AcumRealCT = new List<decimal>();
+    List<decimal> AcumNetaCT = new List<decimal>();
+    List<decimal> AcumProTienda = new List<decimal>();
+    List<decimal> AcumProOut = new List<decimal>();
+    List<decimal> AcumNetaOnl = new List<decimal>();
+    List<decimal> AcumProOnl = new List<decimal>();
+}
+<!--Estilos-->
+<Style>
+
+    table {
+        font-size: 12px;
+        padding: 0;
+        margin: 0;
+    }
+
+        table.dataTable tbody td {
+            padding: 6px 8px;
+            padding-top: 6px;
+            padding-right: 8px;
+            padding-bottom: 6px;
+            padding-left: 8px;
+        }
+
+    .table-responsive tr {
+        border: #000000 1px solid;
+        border-color: gainsboro;
+    }
+
+    .table > tbody > tr > td,
+    .table > tbody > tr > th,
+    .table > tfoot > tr > td {
+        padding: 5px;
+    }
+
+    .table > thead > tr > th,
+    .table > tbody > tr > th,
+    .table > tfoot > tr > th,
+    .table > thead > tr > td,
+    .table > tbody > tr > td,
+    .table > tfoot > tr > td {
+        border-color: gainsboro;
+    }
+
+    h2 {
+        text-align: center;
+    }
+</Style>
+
+<!--Encabezado-->
+<div class="row">
+    <!--Titulo-->
+    <div class="col-md-3" style="padding: 0; float: right; width: 180px;">
+        <div style="float:right;">
+            <button class="btnTitlee2" style="vertical-align:middle">
+                <span class="TitleePeq">BI&nbsp;</span>
+                <span class="Titlee2Peq"></span>
+            </button>
+        </div>
+    </div>
+    <a id="Exportar" style="float: right; font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; margin-top: 8px" class="btn btn-success btn-sm">Exportar</a>
+    <h3 style="float:right;">&nbsp;&nbsp;</h3><h3 style="float:right;">&nbsp;&nbsp;</h3>
+    <!--Select-->
+    <div style="display:block;float:right;margin-top: 8px;">
+        <label class="form-label">AÑO</label>
+        <select id="fecha" style="width:100px;" autofocus onchange="Buscar()">
+            @{
+                double currentYear = DateTime.Now.Year;
+                double startYear = 2014;
+                for (double year = currentYear; year >= startYear; year--)
+                {
+                    string selected = (year == ViewBag.fe) ? "selected" : "";
+                    if (year <= currentYear)
+                    {
+                        <option @selected>@year</option>
+                    }
+                }
+            }
+        </select>
+    </div>
+    <h3 style="float:right;">&nbsp;&nbsp;</h3> <div class="col-xs-12 col-sm-12 col-md-12"><hr style="margin-top:5px" /></div>
+</div>
+
+<br>
+
+<!--Contenido-->
+<div style="overflow-y:hidden;overflow-x:auto">
+    <table class="table-responsive " id="TablaPedidos" style="border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+        <tr style="color:#222d32;">
+            <!-- Encabezados con boton expandible -->
+            <th></th>
+            <th align="center" style="width: 500px; font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; min-width: 200px; background-color: #C0D8C0; ">VENTA NETA<img id="imgoculto6" src="~/Content/img/IconMenos.png" onclick="mostrar6()" /></th>
+            <th align="center" style="width: 500px; font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; min-width: 200px; background-color: #F5EEDC; ">CANAL TRADICIONAL<img id="imgoculto" src="~/Content/img/Icon.png" onclick="mostrar()" /></th>
+            <th align="center" style="width: 500px; font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; min-width: 150px; background-color: #DD4A48; ">TIENDA<img id="imgoculto3" src="~/Content/img/Icon.png" onclick="mostrar3()" /></th>
+            <th align="center" style="width: 500px; font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; min-width: 200px; background-color: #ECB390; "> OUTLET <img id="imgoculto2" src="~/Content/img/Icon.png" onclick="mostrar2()" /></th>
+            <th align="center" style="width: 500px; font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; min-width: 150px; background-color: #7882A4; "> ONLINE<img id="imgoculto5" src="~/Content/img/Icon.png" onclick="mostrar5()" /></th>
+            <th align="center" style="width: 100px; font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; min-width: 100px; background-color: #9EB23B; "> OTROS<img id="imgoculto7" src="~/Content/img/Icon.png" onclick="mostrar7()" /></th>
+        </tr>
+        <tr id="tre">
+
+            @*GENERAL*@
+            <td style="width:100px;">
+                <table class="table" style="border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                    <tr style="color:#222d32;">
+                        <th> MES</th>
+                    </tr>
+                    <tbody>
+                        @foreach (var item in ViewBag.Ventastotales)
+                        {
+                            if (item.RMONTH != null)
+                            {
+                                <tr>
+                                    <td style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;"><strong> @item.RMONTH </strong></td>
+                                </tr>
+                            }
+                            else { }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr><td style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;"><strong>ACUM</strong> </td></tr>
+                        <tr><td style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;"><strong>TOTAL</strong> </td></tr>
+                    </tfoot>
+                </table>
+            </td>
+
+            @*VENTA TOTAL*@
+            <td>
+                <table id='oculto6' class="table table-responsive table-condensed" style="width:350px ;border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; text-align:center;">
+                    <tr style="color:#222d32;">
+                        <th style="text-align: center; background-color: #C0D8C0">PROYECCI&Oacute;N</th>
+                        <th style="text-align: center; background-color: #C0D8C0">VENTA NETA</th>
+                        <th style="text-align: center; background-color: #C0D8C0">CUM%</th>
+                    </tr>
+                    <tbody>
+                        @foreach (var item in ViewBag.Ventastotales)
+                        {
+                            if (item.RMONTH != null)
+                            {
+                                decimal PROYECCION = item.PREREYMON + item.PRETIENDA + item.PREPROYECTOS + item.PREONLINE;
+                                ProNeta.Add(PROYECCION);
+
+                                if (item.PERIODO <= periodo) { AcumProNeta.Add(PROYECCION); }
+                                decimal VENTAS = (item.EJECONSIGNACION + item.EJEEXPORT + item.EJEREYMON + item.EJEDEVTRA + item.DESCU) + (item.EJEPAGINA + item.EJEMARKET) + item.EJEPROYECTOS + item.EJETIENDA;
+                                VenNeta.Add(VENTAS);
+                                decimal CUM = 0;
+                                if (PROYECCION != 0) { CUM = (VENTAS / PROYECCION) * 100; }
+
+                                if (CUM <= 70) { color = "#F2DEDE"; } else if (CUM >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+
+                                <tr>
+                                    <!-- Valor Venta total - Proyeccion -->
+                                    <td>@String.Format("${0:###,0.}", PROYECCION)</td>
+                                    <!-- Valor Venta total - Venta Neta -->
+                                    <td>@String.Format("${0:###,0.}", VENTAS)</td>
+                                    <!-- Valor Venta total - CUMP% -->
+                                    <td style="background-color: @color;">@String.Format("{0:###,0.}%", CUM)</td>
+                                </tr>
+                            }
+                            else { }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                            @{
+                                decimal acumneta = 0;
+                                if (AcumProNeta.Sum() != 0)
+                                {
+                                    acumneta = (VenNeta.Sum() / AcumProNeta.Sum()) * 100;
+                                }
+                                if (acumneta <= 70) { color = "#F2DEDE"; } else if (acumneta >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+
+                            }
+                            <td>
+                                @String.Format("${0:###,0.}", AcumProNeta.Sum())
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", VenNeta.Sum())
+                            </td>
+                            <td style="background-color: @color;">
+                                @String.Format("{0:###,0.}%", acumneta)
+                            </td>
+                        </tr>
+                        <tr style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                            @{
+                                decimal CumNeta = 0;
+                                if (ProNeta.Sum() != 0) { CumNeta = (VenNeta.Sum() / ProNeta.Sum()) * 100; }
+
+                                if (CumNeta <= 70) { color = "#F2DEDE"; } else if (CumNeta >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                            }
+                            <td>
+                                @String.Format("${0:###,0.}", ProNeta.Sum())
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", VenNeta.Sum())
+                            </td>
+                            <td style="background-color: @color;">
+                                @String.Format("{0:###,0.}%", CumNeta)
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </td>
+
+            @*CANAL TRADICIONAL*@
+            <td>
+                <table id='oculto' style="display:none;width:1200px;border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;" class="table table-responsive table-condensed">
+                    <tr style="color:#222d32;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                        <th style="background-color: #F5EEDC">PROYECCI&Oacute;N</th>
+                        <th style="background-color: #F5EEDC" id="color">CONSIGNACIONES</th>
+                        <th style="background-color: #F5EEDC" id="color">EXPORTACIONES</th>
+                        <th style="background-color: #F5EEDC" id="color">FACTURADO</th>
+                        <th style="background-color: #F5EEDC" id="color">DEVOLUCIONES</th>
+                        <th style="background-color: #F5EEDC" id="color">VENTA REAL</th>
+                        <th style="background-color: #F5EEDC" id="color">DESCUENTOS</th>
+                        <th style="background-color: #F5EEDC">VENTA NETA</th>
+                        <th style="background-color: #F5EEDC">CUM %</th>
+                    </tr>
+                    <tbody>
+                        @foreach (var item in ViewBag.Ventastotales)
+                        {
+                            if (item.RMONTH != null)
+                            {
+                                decimal REAL = item.EJECONSIGNACION + item.EJEEXPORT + item.EJEREYMON + item.EJEDEVTRA;
+                                TotalReal.Add(REAL);
+                                decimal NETA = REAL + item.DESCU;
+                                CTNETA.Add(NETA);
+                                if (item.PERIODO <= periodo) { AcumProCT.Add(item.PREREYMON); AcumNetaCT.Add(NETA); AcumRealCT.Add(REAL); }
+                                decimal CUM = 0;
+                                if (item.PREREYMON != 0) { CUM = (NETA / item.PREREYMON) * 100; }
+                                if (CUM <= 70) { color = "#F2DEDE"; } else if (CUM >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                                <tr>
+                                    <!-- Campo Proyeccion  -->
+                                    <td>@String.Format("$ {0:###,0.}", item.PREREYMON)</td>
+                                    <td>@String.Format("$ {0:###,0.}", item.EJECONSIGNACION)</td>
+                                    <td>@String.Format("$ {0:###,0.}", item.EJEEXPORT)</td>
+                                    <td>@String.Format("$ {0:###,0.}", item.EJEREYMON)</td>
+                                    <td>@String.Format("$ {0:###,0.}", item.EJEDEVTRA)</td>
+                                    <td>@String.Format("$ {0:###,0.}", REAL)</td>
+                                    <td>@String.Format("$ {0:###,0.}", item.DESCU)</td>
+                                    <!-- Campo Venta Neta  -->
+                                    <td>@String.Format("$ {0:###,0.}", NETA)</td>
+                                    <!-- Campo CUM%  -->
+                                    <td style="background-color: @color;">@String.Format("{0:###,0.}%", CUM)</td>
+                                </tr>
+                            }
+                            else { }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                            @{
+                                decimal AcumCT = 0;
+                                if (AcumProCT.Sum() != 0) { AcumCT = (AcumRealCT.Sum() / AcumProCT.Sum()) * 100; }
+
+                                if (AcumCT <= 70) { color = "#F2DEDE"; } else if (AcumCT >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                            }
+                            <td>
+                                @String.Format("${0:###,0.}", AcumProCT.Sum())
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.ConCT)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.ExCT)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.FaCT)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.DeCT)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", AcumRealCT.Sum())
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.DesCT)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", AcumNetaCT.Sum())
+                            </td>
+                            <td style="background-color: @color; ">
+                                @String.Format("{0:###,0.}%", AcumCT)
+                            </td>
+                        </tr>
+                        <tr style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                            @{
+                                decimal CumCT = 0;
+                                if (ViewBag.ProCT != 0) { CumCT = (TotalReal.Sum() / ViewBag.ProCT) * 100; }
+
+                                if (CumCT <= 70) { color = "#F2DEDE"; } else if (CumCT >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                            }
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.ProCT)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.ConCT)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.ExCT)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.FaCT)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.DeCT)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", TotalReal.Sum())
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.DesCT)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", CTNETA.Sum())
+                            </td>
+                            <td style="background-color: @color; ">
+                                @String.Format("{0:###,0.}%", CumCT)
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </td>
+
+            @*TIENDA*@
+            <td>
+                <table id='oculto3' style="display:none;width:350px;border-color:gainsboro;" class="table table-responsive table-condensed">
+                    <tr style="color:#222d32;">
+                        <th style="background-color: #DD4A48">PROYECCI&Oacute;N</th>
+                        <th style="background-color: #DD4A48">VENTAS</th>
+                        <th style="background-color: #DD4A48">CUM %</th>
+                    <tbody>
+                        @foreach (var item in ViewBag.Ventastotales)
+                        {
+                            if (item.RMONTH != null)
+                            {
+                                decimal CUM = 0;
+                                if (item.PRETIENDA != 0) { CUM = (item.EJETIENDA / item.PRETIENDA) * 100; }
+                                if (item.PERIODO < periodo) { AcumProTienda.Add(item.PRETIENDA); }
+                                if (CUM <= 70) { color = "#F2DEDE"; } else if (CUM >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                                <tr>
+                                    <td>@String.Format("${0:###,0.}", item.PRETIENDA)</td>
+                                    <td>@String.Format("${0:###,0.}", item.EJETIENDA)</td>
+                                    <td style="background-color: @color; ">@String.Format("{0:###,0.}%", CUM)</td>
+                                </tr>
+                            }
+                            else { }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                            @{
+                                decimal AcumTienda = 0;
+                                if (AcumProTienda.Sum() != 0) { AcumTienda = (ViewBag.VentTi / AcumProTienda.Sum()) * 100; }
+
+                                if (AcumTienda <= 70) { color = "#F2DEDE"; } else if (AcumTienda >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                            }
+                            <td>
+                                @String.Format("${0:###,0.}", AcumProTienda.Sum())
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.VentTi)
+                            </td>
+                            <td style="background-color: @color; " >
+                                @String.Format("{0:###,0.}%", AcumTienda)
+                            </td>
+                        </tr>
+                        <tr style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                            @{
+                                decimal CumTienda = 0;
+                                if (ViewBag.ProTi != 0) { CumTienda = (ViewBag.VentTi / ViewBag.ProTi) * 100; }
+
+                                if (CumTienda <= 70) { color = "#F2DEDE"; } else if (CumTienda >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                            }
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.ProTi)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.VentTi)
+                            </td>
+                            <td style="background-color: @color; ">
+                                @String.Format("{0:###,0.}%", CumTienda)
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </td>
+
+            @*OUTLET*@
+            <td>
+                <table id='oculto2' style="display:none;width:300px;border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;" class="table table-responsive table-condensed">
+                    <tr style="color:#222d32;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                        <th style="background-color: #ECB390">PROYECCI&Oacute;N</th>
+                        <th style="background-color: #ECB390">VENTA ( CARPA, NUEVAS TIENDAS )</th>
+                        <th style="background-color: #ECB390">ACUM%</th>
+                    </tr>
+                    <tbody>
+                        @foreach (var item in ViewBag.Ventastotales)
+                        {
+                            if (item.RMONTH != null)
+                            {
+                                decimal CUM = 0;
+                                if (item.PREPROYECTOS != 0) { CUM = (item.EJEPROYECTOS / item.PREPROYECTOS) * 100; }
+                                if (item.PERIODO <= periodo) { AcumProOut.Add(item.PREPROYECTOS); }
+                                if (CUM <= 70) { color = "#F2DEDE"; } else if (CUM >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                                <tr>
+                                    <!-- Campo Proyeccion -->
+                                    <td>@String.Format("$ {0:###,0.}", item.PREPROYECTOS)</td>
+                                    <!-- Campo Venta Neta -->
+                                    <td>@String.Format("$ {0:###,0.}", item.EJEPROYECTOS)</td>
+                                    <!-- Campo CUM% -->
+                                    <td style="background-color: @color; ">@String.Format("{0:###,0.}%", CUM)</td>
+                                </tr>
+                            }
+                            else { }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                            @{
+                                decimal AcumOULET = 0;
+
+                                if (AcumProOut.Sum() != 0) { AcumOULET = (ViewBag.VenPro / AcumProOut.Sum()) * 100; }
+
+                                if (AcumOULET <= 70) { color = "#F2DEDE"; } else if (AcumOULET >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                            }
+                            <td>
+                                @String.Format("${0:###,0.}", AcumProOut.Sum())
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.VenPro)
+                            </td>
+                            <td style="background-color: @color; " >
+                                @String.Format("{0:###,0.}%", AcumOULET)
+                            </td>
+                        </tr>
+                        <tr style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                            @{
+                                decimal CumOULET = 0;
+
+                                if (ViewBag.ProPro != 0) { CumOULET = (ViewBag.VenPro / ViewBag.ProPro) * 100; }
+
+                                if (CumOULET <= 70) { color = "#F2DEDE"; } else if (CumOULET >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                            }
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.ProPro)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.VenPro)
+                            </td>
+                            <td style="background-color: @color; ">
+                                @String.Format("{0:###,0.}%", CumOULET)
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </td>
+
+            @*ONLINE*@
+            <td>
+                <table id='oculto5' style="display:none;width:450px;border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; text-align:center;" class="table  table-responsive table-condensed ">
+                    <tr style="color:#222d32; text-align:center;">
+                        <th style=" background-color: #7882A4">PROYECCI&Oacute;N</th>
+                        <th style=" background-color: #7882A4">VENTA WEB</th>
+                        <th style=" background-color: #7882A4">MARKETPLACE</th>
+                        <th style=" background-color: #7882A4">VENTA NETA</th>
+                        <th style=" background-color: #7882A4">CUM%</th>
+                    <tbody>
+                        @foreach (var item in ViewBag.Ventastotales)
+                        {
+                            if (item.RMONTH != null)
+                            {
+                                decimal CUM = 0;
+                                decimal NETA = item.EJEPAGINA + item.EJEMARKET;
+                                ONLNETA.Add(NETA);
+                                if (item.PERIODO <= periodo) { AcumProOnl.Add(item.PREONLINE); AcumNetaOnl.Add(NETA); }
+
+                                if (item.PREONLINE != 0) { CUM = (NETA / item.PREONLINE) * 100; }
+                                if (CUM <= 70) { color = "#F2DEDE"; } else if (CUM >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                                <tr style="text-align:center">
+                                    <td>@String.Format("${0:###,0.}", item.PREONLINE)</td>
+                                    <td>@String.Format("${0:###,0.}", item.EJEPAGINA)</td>
+                                    <td>@String.Format("${0:###,0.}", item.EJEMARKET)</td>
+                                    <td>@String.Format("${0:###,0.}", NETA)</td>
+                                    <td style="background-color: @color; ">@String.Format("{0:##,0.}%", CUM)</td>
+                                </tr>
+                            }
+                            else { }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                            @{
+                                decimal AcumONLINE = 0;
+                                if (AcumProOnl.Sum() != 0) { AcumONLINE = (ONLNETA.Sum() / AcumProOnl.Sum()) * 100; }
+
+                                if (AcumONLINE <= 70) { color = "#F2DEDE"; } else if (AcumONLINE >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                            }
+                            <td>
+                                @String.Format("${0:###,0.}", AcumProOnl.Sum())
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.Venpag)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.VenMark)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ONLNETA.Sum())
+                            </td>
+                            <td style="background-color: @color; ">
+                                @String.Format("{0:###,0.}%", AcumONLINE)
+                            </td>
+                        </tr>
+                        <tr style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                            @{
+                                decimal CumONLINE = 0;
+                                if (ViewBag.ProOnl != 0) { CumONLINE = (ONLNETA.Sum() / ViewBag.ProOnl) * 100; }
+
+                                if (CumONLINE <= 70) { color = "#F2DEDE"; } else if (CumONLINE >= 90) { color = "#DFF0D8"; } else { color = "#FCF8E3"; }
+                            }
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.ProOnl)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.Venpag)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ViewBag.VenMark)
+                            </td>
+                            <td>
+                                @String.Format("${0:###,0.}", ONLNETA.Sum())
+                            </td>
+                            <td style="background-color: @color; ">
+                                @String.Format("{0:###,0.}%", CumONLINE)
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </td>
+
+            @*OTROS*@
+            <td>
+                <table id='oculto7' style="display:none;width:100px;border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; text-align:center;" class="table  table-responsive table-condensed ">
+                    <tr style="color:#222d32; text-align:center;">
+                        <th style=" background-color: #9EB23B">VENTA NETA</th>
+                    </tr>
+                    <tbody>
+                        @foreach (var item in ViewBag.Ventastotales)
+                        {
+                            if (item.RMONTH != null)
+                            {
+                                <tr>
+                                    <td>@String.Format("${0:###,0.}", 0)</td>
+                                </tr>
+                            }
+                            else { }
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+
+                            <td style="background-color: @color; ">
+                                @String.Format("{0:###,0.}%", 0)
+                            </td>
+                        </tr>
+                        <tr style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+
+                            <td style="background-color: @color; ">
+                                @String.Format("{0:###,0.}%", 0)
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </td>
+
+        </tr>
+    </table>
+</div>
+
+<!-- para enviar los datos y poder visualizalo en el index-->
+<form class="" id="form">
+    <input type="hidden" value="Ventas Totales" name="nombre" />
+    <input type="hidden" value="@DateTime.Now.ToString("hh:mm:ss")" name="hora" />
+    <input type="hidden" value="@DateTime.Now.ToString("dd/MM/yyyy")" name="fecha" />
+</form>
+
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (Menu item in ViewBag.me)
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+}
+
+<script>
+
+    //Select Fecha Estilo
+    $('select').select2({
+        required: true
+    });
+
+    //Mostrar la Ultima Actualizacion de Informacion para el modulo
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+    })
+
+    //Funciones para ocultar y mostrar cada tabla por cada modulo
+    function mostrar() {
+        if (!$('#oculto').is(":visible")) {
+                $('#oculto').show();
+            $("#imgoculto").attr("src", "@Url.Content("~/Content/img/IconMenos.png")");
+            //$("#CN").value("TC")
+
+        } else {
+               $("#oculto").hide();
+            $("#imgoculto").attr("src", "@Url.Content("~/Content/img/Icon.png")");
+            $("#imgoculto").attr("value", 'canal tradicional ');
+        //    $("#CN").value("CANAL TRADICIONAL")
+        }
+
+    }
+    function mostrar2() {
+        if (!$('#oculto2').is(":visible")) {
+                $('#oculto2').show();
+                $("#imgoculto2").attr("src", "@Url.Content("~/Content/img/IconMenos.png")");
+
+        } else {
+               $("#oculto2").hide();
+                $("#imgoculto2").attr("src", "@Url.Content("~/Content/img/Icon.png")");
+        }
+
+    }
+    function mostrar3() {
+        if (!$('#oculto3').is(":visible")) {
+                $('#oculto3').show();
+                $("#imgoculto3").attr("src", "@Url.Content("~/Content/img/IconMenos.png")");
+
+        } else {
+               $("#oculto3").hide();
+                $("#imgoculto3").attr("src", "@Url.Content("~/Content/img/Icon.png")");
+        }
+
+    }
+    function mostrar5() {
+        if (!$('#oculto5').is(":visible")) {
+                $('#oculto5').show();
+                $("#imgoculto5").attr("src", "@Url.Content("~/Content/img/IconMenos.png")");
+
+        } else {
+               $("#oculto5").hide();
+                $("#imgoculto5").attr("src", "@Url.Content("~/Content/img/Icon.png")");
+        }
+
+    }
+    function mostrar6() {
+
+        if (!$('#oculto6').is(":visible")) {
+            $('#oculto6').show();
+            $("#imgoculto6").attr("src", "@Url.Content("~/Content/img/IconMenos.png")");
+        } else {
+
+            $("#oculto6").hide();
+            $("#imgoculto6").attr("src", "@Url.Content("~/Content/img/icon.png")");
+
+        }
+    }
+    function mostrar7() {
+
+        if (!$('#oculto7').is(":visible")) {
+            $('#oculto7').show();
+            $("#imgoculto7").attr("src", "@Url.Content("~/Content/img/IconMenos.png")");
+        } else {
+
+            $("#oculto7").hide();
+            $("#imgoculto7").attr("src", "@Url.Content("~/Content/img/icon.png")");
+
+        }
+    }
+    /*Fin de Fucniones*/
+
+    /*Filtrar*/
+    function Buscar() {
+        location.href = "../Finanzas/ProyeccionVentas?filtro=" + $('#fecha').val();
+    }
+
+    //Exportar Excel
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(decodeURIComponent(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+
+            var header = $("#TablaPedidos").find("tr");
+
+            tab_text += "<tr>" + header[0].innerHTML + "</tr>";
+            tab_text += "<tr>" + header[1].innerHTML + "</tr>";
+
+            var rows = $("#TablaPedidos tr td").length;
+
+            for (j = 0; j < rows.length; j++) {
+                tab_text = tab_text + "<tr bgcolor='' >" + rows[j].innerHTML + "</tr>";
+            }
+
+            tab_text = tab_text + "</table>";
+
+            // Reemplazar elementos con IDs que contienen números
+            tab_text = tab_text.replace(/<img id="imgoculto\d+"[^>]+>/g, '');
+
+            // Ahora, reemplazar el elemento sin número en el ID
+            tab_text = tab_text.replace(/<img id="imgoculto"[^>]+>/g, '');
+
+            // Ahora "tab_text" contiene el código HTML modificado
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    })()
+
+    $("#Exportar").click(function () {
+        var NombreArchivo = "Reymon" + moment().format('DD-MM-YYYY');
+        var blobURL = tableToExcel('TablaPedidos', 'ProyeccionVentas');
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+    });
+
+</script>
+
+<script>ModalProcesandoHiden();</script>

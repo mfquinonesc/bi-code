@@ -1,0 +1,21 @@
+﻿@media print {
+    * {
+    font-family:Calibri!important;
+    }
+    td {
+        border: 1px solid lightgray !important;
+        text-align: center;
+    }
+
+    tfoot {
+        display: table-header-group
+    }
+
+    #encabezado {
+        background-color: dimgrey !important;
+        color: white;
+    }
+    table {
+        border-spacing: 0;
+    }
+}

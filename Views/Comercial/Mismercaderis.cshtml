@@ -1,0 +1,201 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@{
+    ViewBag.Title = "Mis Mercaderistas";
+    ViewBag.layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.usuario = Session["curUser"];
+}
+
+<!-- Modal Busqueda Avanzada -->
+<div class="modal fade" id="lista" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <!--Tittle Modal-->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Busqueda Avanzada</h4>
+            </div>
+            <!--Content Modal-->
+            <div class="modal-body">
+                <div class="container" style="width:100%;">
+                    <div class="panel-group">
+                        <!--CLIENTES-->
+                        <div class="panel panel-info">
+                            <div class="panel-heading">CLIENTE</div>
+                            <div class="panel-body">
+                                <!--Grupo1-->
+                                <div class="row">
+                                    <!--ZONA-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Zona:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="zona" name="zona" style="width:100%" class="form-control js-example-basic-single">
+                                                    <option value="" selected>Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!--AÑO-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Año:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="año" name="año" style="width:100%" class="form-control js-example-basic-single">
+                                                    @{
+                                                        double currentYear = DateTime.Now.Year;
+                                                        double startYear = 2014;
+                                                        for (double year = currentYear; year >= startYear; year--)
+                                                        {
+                                                            string selected = (year == ViewBag.fe) ? "selected" : "";
+                                                            if (year <= currentYear)
+                                                            {
+                                                                <option @selected>@year</option>
+                                                            }
+                                                        }
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--Button Generar Consulta-->
+                <div class="modal-footer">
+                    &nbsp;&nbsp; <input class="c btn btn-primary" id="filtro" style="float:right;" type="button" value="Generar consulta" onclick=" Filtro()" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Encabezado-->
+<div id="divsuperior" style="padding: 0" class="row">
+    <div id="ContTitulo" class="col-xs-6 col-md-4" style="margin-top:0px">
+        <h4 id="Titulo" class="texto" style="margin-top:0px;font-size: 20px ; float:left; font-weight:600; color:#386285;">Ranking</h4>
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-8">
+        <!--Titulo BI-->
+        <div class="col-md-3" style="padding: 0;float: right;width: 214px;">
+            <div style="float:right;">
+                <button class="btnTitlee" style="vertical-align:middle">
+                    <span class="Titlee">BI&nbsp;</span>
+                    <span class="Titlee2"></span>
+                </button>
+            </div>
+        </div>
+        <!--Button Exportar-->
+        <a id="Exportar" style="float:right;margin-top: 8px;" class="btn btn-sm btn-success">Exportar</a>
+        <h3 style="float:right;margin-top:0px; margin-bottom:0px;">&nbsp;&nbsp;</h3>
+        <!--Busqueda Avanzada-->
+        <h3 type="button" class="btn btn-info btn-sm " style="float:right;margin-top:8px;" data-toggle="modal" data-target="#lista">Busqueda Avanzada</h3> <br>
+        <br>
+        <br>
+        <br>
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md-12"><hr style="margin-top:5px" /></div>
+</div>
+
+<!--Table-->
+<div id="TablaMisMercaderistasRefe">
+    <div style="overflow-y:hidden;overflow-x:auto;">
+        @Html.Raw(ViewBag.list)
+    </div>
+</div>
+
+<!--Fecha De Modificacion-->
+<form class="" id="form">
+    <input type="hidden" value="Monitor Op" name="nombre" />
+    <input type="hidden" value="@DateTime.Now.ToString("hh:mm:ss")" name="hora" />
+    <input type="hidden" value="@DateTime.Now.ToString("dd/MM/yyyy")" name="fecha" />
+</form>
+
+@{
+    if (ViewBag.masdasde == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (Menu item in ViewBag.me)
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+}
+<!--Finish Fecha De Modificacion-->
+<!--Javascript-->
+<script>
+
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+        $('select').select2({
+            required: true
+        });
+        Cargarzona("");
+    })
+    function Cargarzona(id) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "Selectzon",
+            data: { id: id },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#zona').empty();
+                $('#zona').append(data);
+            },
+            error: function (data) {
+                Mensaje('error', 'Error Al Cargar Registros, Porfavor Refrezcar Pagina')
+                ModalProcesandoHiden();
+            }
+        })
+    }
+    function Filtro() {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "FiltroMisMercaderistas",
+            data: {
+                zona: $('#zona').val(),
+                año: $('#año').val(),
+            },
+            success: function (data) {
+                $('#TablaMisMercaderistasRefe').empty();
+                $('#TablaMisMercaderistasRefe').append(data.dataDetalle);
+                $('#lista').modal('hide');
+                ModalProcesandoHiden();
+            },
+            error: function (data) {
+                Mensaje('error', 'Error Al Cargar Registros')
+                ModalProcesandoHiden();
+            }
+        })
+    }
+
+</script>
+
+<script>ModalProcesandoHiden();</script>

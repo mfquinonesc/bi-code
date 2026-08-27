@@ -1,0 +1,25 @@
+﻿#Tabla tr th {
+    padding: 3px 3px;
+    border-color: gainsboro;
+}
+
+#Tabla tr td {
+    padding: 3px 3px;
+    border-color: gainsboro;
+}
+
+#Tabla {
+    border-color: gainsboro;
+}
+
+body {
+    font-family: Arial;
+}
+
+.ColorFondoEncabezado {
+    background-color: dimgrey;
+}
+
+.ColorFondoEncabezadoClaro {
+    background-color: gray;
+}

@@ -1,0 +1,573 @@
+﻿@using BI_REYMON.Models;
+@using BI_REYMON.Models.BI_REYMON;
+
+@{
+
+
+    string Dia = DateTime.Now.AddDays(-1).ToString("dd/MM/yyyy");
+    List<ProyeccionWeb> Proyeccion = ViewBag.Proyeccion;
+    List<Devolucion> Devo = ViewBag.Devoluciones;
+    List<Falabella> falabellas = ViewBag.Falabella;
+    decimal? AcumProyecccion = 0;
+    decimal? AcumVenWeb = 0;
+    decimal? AcumVenDafiti = 0;
+    decimal? AcumVenLineo = 0;
+    decimal? AcumVenMerca = 0;
+    decimal? AcumVenFala = 0;
+    decimal? AcumVenMayo = 0;
+    decimal? AcumVenTotal = 0;
+    decimal? AcumVenExito = 0;
+    decimal? AcumDevoluciones = 0;
+    decimal? AcumCantDevoluciones = 0;
+    decimal? TotalPro = Proyeccion.Sum(X => X.PROMAYOR + X.PROWEB + X.PROMERLIB + X.PROLINIO + X.PRODAFITI + X.PROEXITO + X.PROFALLA);
+    decimal? TotalVen = Proyeccion.Sum(X => X.VENMAYOR + X.VENWEB + X.VENMERLIB + X.VENLINIO + X.VENDAFITI + X.VENEXITO + X.VENFALA);
+
+    decimal? TotalCump = (TotalPro != 0) ? ((TotalVen / TotalPro) * 100) : (0);
+
+    ViewBag.valorfactura = (ViewBag.valorfactura != null) ? (ViewBag.valorfactura) : (0);
+
+    int MesActual = int.Parse(DateTime.Now.ToString("yyyyMM"));
+    ViewBag.title = "Página Web";
+}
+@functions{
+    public string Color(decimal? valor)
+    {
+        string ColorNum;
+
+        if (valor >= 90) { ColorNum = "success"; }
+        else if (valor >= 71 && valor <= 89) { ColorNum = "warning"; }
+        else { ColorNum = "danger"; }
+        return ColorNum;
+    }
+
+    public string Color2(decimal? valor)
+    {
+        string ColorNum;
+
+        if (valor >= 90) { ColorNum = "#24D79E"; }
+        else if (valor >= 71 && valor <= 89) { ColorNum = "#FF712A"; }
+        else { ColorNum = "#AF2424"; }
+        return ColorNum;
+    }
+}
+
+<Style>
+
+    .table > tbody > tr > td,
+    .table > tbody > tr > th,
+    .table > tfoot > tr > td {
+        padding: 6px;
+    }
+
+    table {
+        font-size: 12px;
+        font-family: Calibri;
+        padding: 0;
+        margin: 0;
+    }
+
+        table.dataTable tbody td {
+            padding: 6px 8px;
+            padding-top: 8px;
+            padding-right: 10px;
+            padding-bottom: 8px;
+            padding-left: 10px;
+        }
+
+    #color {
+        background: #FFDEAD;
+    }
+
+    .slider {
+        background-color: #ECF0F1;
+        position: center;
+    }
+
+    hr {
+        border-top: 1px solid #bbbbbb;
+        margin-bottom: 0px !important;
+        margin-top: 0px !important;
+    }
+</Style>
+
+<style>
+
+
+    #contenedor {
+        float: left;
+        width: 1400px;
+    }
+
+    #tabla1 {
+        float: left;
+        width: 1200px;
+        vertical-align: central;
+    }
+
+    #tabla2 {
+        float: right;
+        width: 200px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    .table-responsive tr {
+        border: #000000 1px solid;
+        border-color: gainsboro;
+    }
+
+    .table > thead > tr > th,
+    .table > tbody > tr > th,
+    .table > tfoot > tr > th,
+    .table > thead > tr > td,
+    .table > tbody > tr > td,
+    .table > tfoot > tr > td {
+        border-color: gainsboro;
+    }
+</style>
+
+<!--Responsive-->
+<style>
+
+    @@media only screen and (max-width: 910px) {
+        #Divresponsive {
+            overflow-x: scroll;
+            overflow-y: hidden;
+            white-space: nowrap;
+        }
+    }
+</style>
+
+<!--Select And Export-->
+<div class="row">
+    <div class="col-sm-4">
+        <h3 style="font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">Dashboard Pagina Web</h3>
+    </div>
+    <div class="col-sm-8">
+        <a id="Exportar" style="float:right;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;" class="btn btn-success btn-sm">Exportar</a>
+        <h3 style="float:right;">&nbsp;&nbsp;</h3>
+
+        <div style="display:block;float:right;margin-top: 0px;">
+            <label class="form-label">AÑO</label>
+            <select data-width="auto" style="float:right;padding:4.5px 6px;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;" tabindex="-1" id="fecha" onchange="Buscar()">
+
+                @{
+                    double y = 0;
+                    double j = 0;
+                    double t = 0;
+                    y = Convert.ToDouble(DateTime.Now.Year);
+                    j = 2018;
+                    for (t = y; t >= j; t -= 1)
+                    {
+                        string variable = "";
+
+                        if (t == int.Parse(ViewBag.ano))
+                        {
+                            variable = "Selected";
+                        }
+                        if (t <= y)
+                        {
+                            <option @variable>@t</option>
+                        }
+                    }
+                }
+
+
+            </select>
+
+            <h3 style="float:right;">&nbsp;&nbsp;</h3>
+        </div>
+    </div>
+</div>
+
+<br />
+
+<style class="cp-pen-styles">
+    .scrolling-wrapper {
+        overflow-x: scroll;
+        overflow-y: hidden;
+        white-space: nowrap;
+    }
+
+        .scrolling-wrapper .card {
+            display: inline-block;
+        }
+
+    .scrolling-wrapper-flexbox {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+        .scrolling-wrapper-flexbox .card {
+            flex: 0 0 auto;
+            margin-right: 3px;
+        }
+
+    .card {
+        height: 75px;
+        text-align: center;
+    }
+
+    .scrolling-wrapper, .scrolling-wrapper-flexbox {
+        height: 75px;
+        width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+        .scrolling-wrapper::-webkit-scrollbar, .scrolling-wrapper-flexbox::-webkit-scrollbar {
+            display: none;
+        }
+
+    .vl {
+        margin-top: 13px;
+        border-left: 2px solid #D0D3D4;
+        height: 50px;
+        width: 1px;
+    }
+
+    .v2 {
+        margin-top: 13px;
+        height: 50px;
+        width: 1px;
+    }
+</style>
+
+<div class="row" style="border: solid solid solid solid; background:#ECF0F1">
+
+    <!--Primera Columna-->
+    <div class="slider col-md-12 " style="background-color: #ecf0f1 ">
+
+        <div class="card texto col-md-3" style="margin-bottom:10px;font-size: 14px;">
+            <div class="v2" style="width:100%!important;">
+                <strong>Presupuesto Mes</strong>
+                <h3 style="margin-top:3px;"><strong class="valores"> @String.Format("{0:$###,0.}", ViewBag.totalproyecion)</strong></h3>
+                <h6 style="font-size:10px;color:gray">@DateTime.Now.ToString("MMMM")</h6>
+            </div>
+        </div>
+
+        <div class="card texto col-md-3" style="margin-bottom:10px;font-size: 14px;">
+            <div class="vl" style="width:100%!important;">
+                <strong>Ventas Mes</strong>
+                <h3 style="margin-top:3px;"><strong class="valores">@String.Format("{0:$###,0.}", (ViewBag.totalventa) ?? (0))</strong></h3>
+                <h6 style="font-size:10px;color:gray">@DateTime.Now.ToString("MMMM")</h6>
+            </div>
+        </div>
+
+        <div class="card texto col-md-3" style="margin-bottom:10px;font-size: 14px;">
+            <div class="vl" style="width:100%!important;">
+                <strong>Cumplimiento</strong>
+                <h3 style="margin-top:3px;"><strong class="valores" style="color:@Color2(ViewBag.cum)">@String.Format("{0:###,0.}%", ViewBag.cum)</strong></h3>
+                <h6 style="font-size:10px;color:gray">@DateTime.Now.ToString("MMMM")</h6>
+            </div>
+        </div>
+
+        <div class="card texto col-md-3" style="margin-bottom:10px;font-size: 14px;">
+            <div class="vl" style="width:100%!important;">
+                <strong>Inventario E-Ecomerce</strong>
+                <h3 style="margin-top:3px;"><strong class="valores">@String.Format("{0:###,0.}", ViewBag.invecommerce)</strong></h3>
+                <h6 style="font-size:10px;color:gray">@DateTime.Now.ToString("MMMM")</h6>
+            </div>
+        </div>
+    </div>
+
+    <!--Segunda Columna-->
+    <div class="slider col-md-12 " style="background-color: #ecf0f1 ">
+
+        <div class="card texto col-md-3" style="margin-bottom:10px;font-size: 14px;">
+            <div class="v2" style="width:100%!important;">
+                <strong>Valor facturado día anterior</strong>
+                <h3 style="margin-top:3px;"><strong class="valores">@String.Format("{0:$###,0.}", ViewBag.valorfactura)</strong></h3>
+                <h6 style="font-size:10px;color:gray">@Dia</h6>
+            </div>
+        </div>
+
+        <div class="card texto col-md-3" style="margin-bottom:10px;font-size: 14px;">
+            <div class="vl" style="width:100%!important;">
+                <strong>Pedidos facturados día anterior</strong>
+                <h3 style="margin-top:3px;"><strong class="valores">@String.Format("{0:###,0.}", ViewBag.Ndepedidos)</strong></h3>
+                <h6 style="font-size:10px;color:gray">@Dia</h6>
+            </div>
+        </div>
+
+        <div class="card texto col-md-3" style="margin-bottom:10px;font-size: 14px;">
+            <div class="vl" style="width:100%!important;">
+                <strong>Costo Total Inventario</strong>
+                <h3 style="margin-top:3px;"><strong class="valores">@String.Format("{0:$###,0.}", ViewBag.CostoTotalInv)</strong></h3>
+                <h6 style="font-size:11px;color:gray">@DateTime.Now.ToString("dd/MM/yyy")</h6>
+            </div>
+        </div>
+
+        <div class="card texto col-md-3" style="margin-bottom:10px;font-size: 14px;">
+            <div class="vl" style="width:100%!important;">
+                <strong><input title="Mostrar Devoluciones y Valor" type="button" id="botonocultamuestra" value="+ Ver Devoluciones Por Mes +" style="font-size: 14px; cursor: pointer; margin: 15px; padding: 5px; border-radius: 5px; background-color: #E3E5E6; font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif " /></strong>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div style="overflow:scroll">
+    <table id="VenPagWeb" style="width: 1310px; margin-left: auto; margin-right: auto; ">
+        <tbody>
+            <tr>
+                <td>
+                    <table class="table table-responsive table-condensed vh-100" style="margin-top:2%; width: 100%; border-color: gainsboro; font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; margin-left: auto; margin-right: auto;">
+                        <tr>
+                            <th id="proyeccion" colspan="11" class="text-center" style="background-color:dimgrey; color:white; font-size:14px; font-family:Calibri">PROYECCIÓN @ViewBag.ano</th>
+                        </tr>
+                        <tr style="color:#222d32;">
+                            <th style="text-align:center;vertical-align:middle ; color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">MES</th>
+                            <th style="text-align:center;">PRESUPUESTO E-COMMERC</th>
+                            <th style="text-align:center;">VENTA P&Aacute;GINA WEB</th>
+                            <th style="text-align:center;">VENTA DAFITI</th>
+                            <th style="text-align:center;">VENTA LINIO</th>
+                            <th style="text-align:center;">VENTA MERCADO LIBRE</th>
+                            <th style="text-align:center;">VENTA FALABELLA</th>
+                            <th style="text-align:center;">VENTA &Eacute;XITO</th>
+                            <th style="text-align:center;">VENTA MAYORISTA</th>
+                            <th style="text-align:center;">TOTAL VENTA E-COMMERCE</th>
+                            <th style="text-align: center; vertical-align: middle ;">CUMP%</th>
+                        <tbody>
+
+                            @foreach (var item in Proyeccion)
+                            {
+                                decimal? VentasFala = falabellas.Where(z => z.Id == int.Parse(item.PERIODO.ToString().Substring(4, 2))).Select(z => z.Valor).FirstOrDefault();
+                                decimal? TotalProyeccion = item.PROMAYOR + item.PROWEB + item.PROMERLIB + item.PROLINIO + item.PRODAFITI + item.PROEXITO + item.PROFALLA;
+                                //decimal? TotalVentas = item.VENWEB + item.VENDAFITI + item.VENLINIO + item.VENMERLIB + VentasFala + item.VENEXITO + item.VENMAYOR;
+                                decimal? TotalVentas = item.VENWEB + item.VENDAFITI + item.VENLINIO + item.VENMERLIB + item.VENFALA + item.VENEXITO + item.VENMAYOR;
+                                decimal? Cumplimiento = (TotalProyeccion != 0) ? ((TotalVentas / TotalProyeccion) * 100) : (0);
+                                if (item.PERIODO <= MesActual)
+                                {
+                                    AcumProyecccion = AcumProyecccion + TotalProyeccion;
+                                    AcumVenWeb = AcumVenWeb + item.VENWEB;
+                                    AcumVenDafiti = AcumVenDafiti + item.VENDAFITI;
+                                    AcumVenLineo = AcumVenLineo + item.VENLINIO;
+                                    AcumVenMerca = AcumVenMerca + item.VENMERLIB;
+
+                                    //AcumVenFala += VentasFala;
+                                    AcumVenFala += item.VENFALA;
+                                    AcumVenExito = AcumVenExito + item.VENEXITO;
+                                    AcumVenMayo = AcumVenMayo + item.VENMAYOR;
+                                    AcumVenTotal = AcumVenTotal + TotalVentas;
+                                }
+                                <tr>
+                                    <td style="text-align:center; color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">@item.RMONTH</td>
+                                    <!-- Valor Venta total - Proyeccion -->
+                                    <td style="text-align:center;">@String.Format("${0:###,0.}", TotalProyeccion)</td>
+                                    <!-- Valor grandes superficies  -->
+                                    <td style="text-align:center;">@String.Format("${0:###,0.}", item.VENWEB)</td>
+                                    <!-- Valor consignaciones  -->
+                                    <td style="text-align:center;">@String.Format("${0:###,0.}", item.VENDAFITI)</td>
+                                    <!-- Valor Venta total - Facturado -->
+                                    <td style="text-align:center;">@String.Format("${0:###,0.}", item.VENLINIO)</td>
+                                    <!-- Valor Venta total - Venta Real -->
+                                    <td style="text-align:center;">@String.Format("${0:###,0.}", item.VENMERLIB) </td>
+                                    <!-- Valor Venta total - Descuentos -->
+                                    <td style="text-align:center;">@String.Format("${0:###,0.}", item.VENFALA)</td>
+                                    @*<td style="text-align:center;">@String.Format("${0:###,0.}", VentasFala)</td>*@
+
+                                    <!-- Valor Venta total - Venta Neta -->
+                                    <td style="text-align:center;">@String.Format("${0:###,0.}", item.VENEXITO)</td>
+                                    <!-- Valor Venta total - Venta Neta -->
+                                    <td style="text-align:center;">@String.Format("${0:###,0.}", item.VENMAYOR)</td>
+                                    <!-- Valor Venta total - Venta Neta -->
+                                    <td style="text-align:center;" id="color">@String.Format("${0:###,0.}", TotalVentas)</td>
+                                    <!-- Valor Venta total - CUMP% -->
+                                    <td style="text-align:center;" class=@Color(Cumplimiento)>@String.Format("{0:###,0.}%", Cumplimiento)</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+
+                            @{
+                                decimal? AcumCumplimiento = (AcumProyecccion != 0) ? ((AcumVenTotal / AcumProyecccion) * 100) : (0);
+
+                            }
+                            <tr style="background-color:#E3E5E6; text-align:center;">
+                                <td style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;"><strong> ACUM.</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", AcumProyecccion)</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", AcumVenWeb)</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", AcumVenDafiti)</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", AcumVenLineo)</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", AcumVenMerca)</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", AcumVenFala)</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", AcumVenExito)</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", AcumVenMayo)</strong></td>
+                                <td id="color"><strong>@String.Format("${0:###,0.}", AcumVenTotal)</strong></td>
+                                <td class=@Color(AcumCumplimiento)><strong>@String.Format("{0:###,0.}%", AcumCumplimiento)</strong></td>
+                            </tr>
+
+
+                            <tr style="background-color: #E3E5E6; text-align: center;">
+                                <td style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;"><strong> TOTAL</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", TotalPro)</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", Proyeccion.Sum(x => x.VENWEB))</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", Proyeccion.Sum(x => x.VENDAFITI))</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", Proyeccion.Sum(x => x.VENLINIO))</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", Proyeccion.Sum(x => x.VENMERLIB))</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", Proyeccion.Sum(x => x.VENFALA))</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", Proyeccion.Sum(x => x.VENEXITO))</strong></td>
+                                <td><strong>@String.Format("${0:###,0.}", Proyeccion.Sum(x => x.VENMAYOR))</strong></td>
+                                <td id="color"><strong>@String.Format("${0:###,0.}", TotalVen)</strong></td>
+                                <td style="text-align:center; " class=@Color(TotalCump)><strong>@String.Format("{0:###,0.}%", TotalCump)</strong></td>
+                            </tr>
+
+                        </tfoot>
+                    </table>
+                </td>
+                <td>
+                    <h8>&nbsp;</h8>
+                    <table id='divocultamuestra' class="table table-responsive table-condensed vh-100" style="margin-top:2%; width: 200px; border-color: gainsboro; font-family: Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif; display: none;">
+                        <tbody>
+                            <tr>
+                                <th colspan="2" class="text-center" style="background-color:dimgrey; color:white; font-size:14px; font-family:Calibri">&nbsp;</th>
+                            </tr>
+                            <tr>
+                                <th style="text-align: center; vertical-align: middle ;">Devoluciones </th>
+                                <th style="text-align:center;">Valor Devoluciones</th>
+                            </tr>
+                            @foreach (var item in Devo)
+                            {
+                                if (item.Periodo <= MesActual)
+                                {
+                                    AcumDevoluciones = AcumDevoluciones + item.Valor;
+                                    AcumCantDevoluciones = AcumCantDevoluciones + item.Cantidad;
+                                }
+                                <tr>
+                                    <td style="text-align:center;">@item.Cantidad</td>
+                                    <td style="text-align:center;">@String.Format("{0:$###,0.}", item.Valor)</td>
+                                </tr>
+                            }
+
+
+                        <tfoot>
+                            <tr style="background-color: #E3E5E6; text-align: center;">
+                                <td style="text-align:center;"><strong>@String.Format("{0:###,0.}", AcumCantDevoluciones)</strong></td>
+                                <td style="text-align:center;"><strong>@String.Format("{0:$###,0.}", AcumDevoluciones)</strong></td>
+
+                            </tr>
+                            <tr style="background-color: #E3E5E6; text-align: center;">
+                                <td style="text-align:center;"><strong>@String.Format("{0:###,0.}", Devo.Sum(X => X.Cantidad))</strong></td>
+                                <td style="text-align:center;"><strong>@String.Format("{0:$###,0.}", Devo.Sum(X => X.Valor))</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                </td>
+            </tr>
+        </tbody>
+        <tr><td></td></tr>
+    </table>
+</div>
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else
+    {
+
+        <input type="hidden" id="r" value="" />
+        if (ViewBag.me.FechaModificacion != null)
+        {
+            <input type="hidden" id="ed" value="@ViewBag.me.FechaModificacion" />
+
+        }
+        else
+        {
+            <input type="hidden" id="ed" value="@DateTime.Now" />
+        }
+
+    }
+}
+
+<script>
+
+    //Select Fecha Estilo
+    $('select').select2({
+        required: true
+    });
+
+    function Alerta() {
+        ModalProcesandoShow();
+        $.ajax({
+            success: function (data) {
+
+            },
+            error: function (error) {
+                alert("Error Cargar Registros");
+            }
+        })
+    }
+
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+    })
+
+    $(document).ready(function () {
+        $("#botonocultamuestra").click(function () {
+            $("#divocultamuestra").each(function () {
+                displaying = $(this).css("display");
+                if (displaying == "block") {
+                    $(this).fadeOut('slow', function () {
+                        $(this).css("display", "none");
+                    });
+                } else {
+                    $(this).fadeIn('slow', function () {
+                        $(this).css("display", "block");
+                    });
+                }
+            });
+        });
+    });
+
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+            debugger
+            var header = $("#VenPagWeb").find("tr");
+            tab_text += "<tr >" + header[0].innerHTML + "</tr>";
+            tab_text += "<tr >" + header[1].innerHTML + "</tr>";
+
+            var rows = $("#VenPagWeb tr td").length;
+            debugger
+            for (j = 0; j < rows.length; j++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+            }
+            tab_text = tab_text + "</table>";
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    })()
+
+    $("#Exportar").click(function () {
+        var tex = document.getElementById("proyeccion").textContent;
+        var NombreArchivo = "Reymon Pag Web " + tex /*+ moment().format('DD-MM-YYYY')*/;
+        var blobURL = tableToExcel('TablaPedidos', 'ProyeccionVentas');
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+
+    });
+
+    function Buscar() {
+        location.href = "../PaginaWeb/IndexWeb?FiltroFecha=" + $('#fecha').val();
+    }
+
+    ModalProcesandoHiden();
+</script>
+

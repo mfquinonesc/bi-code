@@ -1,0 +1,225 @@
+﻿@using System;
+@using BI_REYMON.Utilidades;
+@using BI_REYMON.Models.BI_REYMON;
+@{
+    Layout = null;
+    Double total = 0;
+    Double totalven = 0;
+}
+
+
+<style>
+    #tablaCartera tr th {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #tablaCartera tr td {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #tablaCartera {
+        border-color: gray;
+    }
+</style>
+
+<style>
+    #tablaCartera tr th {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #tablaCartera tr td {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #tablaCartera {
+        border-color: gray;
+    }
+</style>
+
+
+<div style="overflow-y:hidden;overflow-x:auto">
+    <table id="tablaCartera" class="table table-lg table-responsive table-bordered">
+        <thead style="color:#222d32;">
+
+            <div class="container-fluid" style="height:47px !important; border-style:solid; border-width:1px; text-align:center">
+                @{
+                    if (ViewBag.vender != null)
+                    {
+                        if (ViewBag.vender.Count > 0)
+                        {
+                            string ase = ViewBag.vender[0];
+                            <h4>Asesor:<strong> @ase</strong>  </h4>
+                        }
+                    }
+                }
+            </div>
+
+            <tr style='background-color:darkgrey'>
+                <td width="15%"><strong>RAZON SOCIAL</strong></td>
+                <td width="15%"><strong>SUCURSAL</strong></td>
+                <td width="5%"><strong>NUMERO FACTRA</strong></td>
+                <td width="5%"><strong>FECHA FACTURA</strong></td>
+                <td width="5%"><strong>FACTURA PRONTO PAGO</strong></td>
+                <td width="5%"><strong>FACTURA VENCE</strong></td>
+                <td width="5%"><strong>DIAS</strong></td>
+                <td width="5%"><strong>FINANCIA</strong></td>
+                <td width="5%"><strong>SALDO</strong></td>
+                @if (ViewBag.comercial == "")
+                {
+                    <td width="15%"><strong>ASESOR</strong></td>
+                }
+                <td width="15%"><strong>OBSERVACIONES</strong></td>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (listadoCartera item in ViewBag.lista)
+            {
+                int cantidad = item.cantidad + 2;
+                total += (double)(double)item.valor;
+                if (item.valorven == null)
+                {
+                    totalven += (double)(double)0;
+                }
+                else
+                {
+                    totalven += (double)(double)item.valorven;
+                }
+
+                <tr class="columna">
+                    <th rowspan="@cantidad" valign="middle">@item.razonSocial - @item.telefono</th>
+                    <td style="display: none;"></td>
+                    <td style="display: none;"></td>
+                    <td style="display: none;"></td>
+                    <td style="display: none;"></td>
+                    <td style="display: none;"></td>
+                    <td style="display: none;"></td>
+                    <td style="display: none;"></td>
+                    <td style="display: none;"></td>
+                    <td style="display: none;"></td>
+                </tr>
+
+                string design = "";
+
+                foreach (Inf_CarteraCiente item2 in item.listaDetalle)
+                {
+                    //COLORES FILAS
+                    design = "";
+                    DateTime fecha = DateTime.Now;
+                    DateTime fechaAct = item2.FechaVence;
+                    DateTime fechaMas10 = fecha.AddDays(+10);
+                    if (item2.FechaVence > fechaMas10)
+                    {
+                        design = " style=background-color:#FFFFFF";
+                    }
+                    else if (item2.FechaVence <= fecha)
+                    {
+                        design = "style=background-color:#F6CECE";
+                    }
+                    else if (item2.FechaVence <= fechaMas10 || item2.FechaVence > fecha)
+                    {
+                        design = " style=background-color:#FFFF99";
+                    }
+                    //FINISH COLORES FILAS
+                    int cantidad2 = item.cantidad + 1;
+
+                    <tr style="text-align:center;">
+                        <th id="primeraColumna" rowspan="@cantidad2" style="display: none;"><b>@item.razonSocial - @item.telefono</b></th>
+                        <td @design>@item2.Sucursal</td>
+                        <td @design>@item2.Factura</td>
+                        <td @design>@item2.FechaFactura.ToString("yyyy-MM-dd")</td>
+                        @if (item2.FechaProntoPago.Value.Month < 10)
+                        {
+                            if (item2.FechaProntoPago.Value.Day < 10)
+                            {
+                                <td @design>@item2.FechaProntoPago.Value.Year-@("0" + item2.FechaProntoPago.Value.Month)-@("0" + item2.FechaProntoPago.Value.Day)</td>
+                            }
+                            else
+                            {
+                                <td @design>@item2.FechaProntoPago.Value.Year-@("0" + item2.FechaProntoPago.Value.Month)-@item2.FechaProntoPago.Value.Day</td>
+                            }
+                        }
+                        else
+                        {
+                            if (item2.FechaProntoPago.Value.Day < 10)
+                            {
+                                <td @design>@item2.FechaProntoPago.Value.Year-@item2.FechaProntoPago.Value.Month-@("0" + item2.FechaProntoPago.Value.Day)</td>
+                            }
+                            else
+                            {
+                                <td @design>@item2.FechaProntoPago.Value.Year-@item2.FechaProntoPago.Value.Month-@item2.FechaProntoPago.Value.Day</td>
+                            }
+
+                        }
+                        <td @design>@item2.FechaVence.ToString("yyyy-MM-dd")</td>
+                        <td @design>@item2.Dias</td>
+                        <td @design>@item2.Financia</td>
+                        <td @design>@String.Format("$ {0:###,0.}", item2.Saldo)</td>
+                        <td @design>@item2.Obs</td>
+                        <td style="display: none;"></td>
+                    </tr>
+                }
+
+                <!--VALORES TOTALES-->
+                <tr>
+                    <!--Total Vencido-->
+                    <td colspan="6">
+                        @if (item.valorven > 0)
+                        {
+                            <div class="row">
+                                <div class="col-md-10">
+                                    <span class="pull-left" style="color:red"><strong>Total vencido @String.Format("$ {0:###,0.}", @item.valorven)</strong></span>
+                                </div>
+
+                            </div>
+                        }
+                    </td>
+
+                    <!--Total Total-->
+                    <td colspan="3">
+                        <div class="row">
+                            <div class="col-md-10">
+                                <span class="pull-left"><strong>Total @String.Format("$ {0:###,0.}", @item.valor)</strong></span>
+                            </div>
+                        </div>
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td></td>
+                <td colspan="6">
+                    <div class="row">
+                        <div class="col-md-10">
+                            <span class="pull-left" style="color:red"><strong>Total vencido @String.Format("$ {0:###,0.}", totalven)</strong></span>
+                        </div>
+
+                    </div>
+                </td>
+                <td colspan="3">
+                    <div class="row">
+                        <div class="col-md-10">
+                            <span class="pull-left"><strong>Total @String.Format("$ {0:###,0.}", total)</strong></span>
+                        </div>
+
+                    </div>
+                </td>
+            </tr>
+        </tfoot>
+
+    </table>
+</div>
+
+
+
+

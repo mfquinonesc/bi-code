@@ -1,0 +1,124 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@{
+    Layout = null;
+    List<Top_Ventas> LineaHombre = ViewBag.LineaHombre;
+    List<Top_Ventas> LineaRefHombre = ViewBag.LineaRefHombre;
+
+    /*Meses(Referencia) HOMBRE*/
+    var ListMesesHombre = LineaHombre.Select(x => x.Referencia).ToList();
+    string referenciaHombre = String.Join(", ", ListMesesHombre);
+
+    /*Val MUJER*/
+    var ListValBrutoHombre = LineaHombre.Select(x => x.Val).ToList();
+    var ListaIntHombre = ListValBrutoHombre.Select(Convert.ToInt64);
+    string ValBrutoHombre = String.Join(", ", ListaIntHombre);
+}
+
+<style>
+
+    #GraficHombre {
+        height: 400px;
+        width: 400px;
+        margin 0px;
+    }
+</style>
+
+
+<!--Grafico Lineal HOMBRE-->
+<div class="col-md-12 text-center">
+    <canvas id="myChartHombre" style="margin-top:20px"></canvas>
+</div>
+
+<table style="border-top:1px solid #E7E7E7; margin-top:3px; width:100% ">
+    <tbody>
+        <tr>
+            <td colspan="3" style="text-align:center;padding-right:0px;">
+                <strong style="font-size:14px;" class="texto">
+                    <i class="fa fa-line-chart" aria-hidden="true"> REF MAS VENDIDA</i>
+                </strong>
+            </td>
+            @foreach (var item in LineaRefHombre)
+            {
+                <td style="background-color:#EBEBEB;padding-right:0px;text-align:center">
+                    <strong style="font-size:14px;" class="texto">
+                        <i class="fa fa-barcode" aria-hidden="true"> @item.Referencia</i>
+                    </strong>
+                </td>
+            }
+        </tr>
+    </tbody>
+</table>
+
+
+<script>
+
+    var ctxHombre = document.getElementById('myChartHombre').getContext("2d");
+    var myChartHombre = new Chart(ctxHombre, {
+        type: 'line',
+        data: {
+            labels: [@referenciaHombre],
+            datasets: [{
+                label: "Valor",
+                borderColor: "#203862",
+                pointBorderColor: "#203862",
+                pointBackgroundColor: "#203862",
+                pointHoverBackgroundColor: "#203862",
+                pointHoverBorderColor: "#203862",
+                pointBorderWidth: 3,
+                pointHoverRadius: 3,
+                pointHoverBorderWidth: 1,
+                pointRadius: 3,
+                fill: false,
+                borderWidth: 4,
+                data: [@ValBrutoHombre]
+            }]
+        },
+        options: {
+            legend: {
+                position: "bottom"
+            },
+            tooltips: {
+                callbacks: {
+                    label: function (t, d) {
+
+                        var xLabel = d.datasets[t.datasetIndex].label;
+                        var yLabel = t.yLabel >= 1000 ? '' + t.yLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : '' + t.yLabel;
+                        return xLabel + ': ' + yLabel;
+                    }
+                }
+            },
+            scales: {
+                yAxes: [{
+                    ticks: {
+                        fontColor: "rgba(0,0,0,0.5)",
+                        fontStyle: "bold",
+                        beginAtZero: true,
+                        maxTicksLimit: 5,
+                        padding: 20,
+                        callback: function (value, index, labels) {
+                            if (parseInt(value) >= 1000) {
+                                return '' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            }
+                        }
+                    },
+                    gridLines: {
+                        drawTicks: false,
+                        display: false
+                    }
+                }],
+                xAxes: [{
+                    gridLines: {
+                        zeroLineColor: "transparent"
+                    },
+                    ticks: {
+                        padding: 20,
+                        fontColor: "rgba(0,0,0,0.5)",
+                        fontStyle: "bold"
+                    }
+                }],
+            }
+        },
+    });
+
+</script>
+

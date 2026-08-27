@@ -1,0 +1,282 @@
+﻿@using BI_REYMON.Utilidades
+
+@{
+    Layout = null;
+}
+
+<!--Graficas-->
+<div class="row">
+
+    <!--Grafica #1-->
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <div id="grafica_mensual" style=" min-width: 360px; height: 400px; margin: 0 auto"></div><br />
+                <input type="button" id="GraficaAprobados" class="btn btn-info" value="Mostrar Detalle" />
+            </div>
+        </div>
+    </div>
+
+    <!--Grafica #2-->
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <div id="grafica_mensual1" style="height:400px"></div><br />
+                <input type="button" id="GraficaRetenidos" class="btn btn-danger" value="Mostrar Detalles" />
+            </div>
+        </div>
+    </div>
+
+</div>
+´
+@{
+
+    DateTime fecha = DateTime.Today;
+    DateTime fecha123 = ViewBag.fecha123;
+
+    if (ViewBag.NombreMes == "ENERO")
+    {
+        fecha = new DateTime(fecha123.Year, 01, 01);
+    }
+    else if (ViewBag.NombreMes == "FEBRERO")
+    {
+        fecha = new DateTime(fecha123.Year, 02, 01);
+    }
+    else if (ViewBag.NombreMes == "MARZO")
+    {
+        fecha = new DateTime(fecha123.Year, 03, 01);
+    }
+    else if (ViewBag.NombreMes == "ABRIL")
+    {
+        fecha = new DateTime(fecha123.Year, 04, 01);
+    }
+    else if (ViewBag.NombreMes == "MAYO")
+    {
+        fecha = new DateTime(fecha123.Year, 05, 01);
+    }
+    else if (ViewBag.NombreMes == "JUNIO")
+    {
+        fecha = new DateTime(fecha123.Year, 06, 01);
+    }
+    else if (ViewBag.NombreMes == "JULIO")
+    {
+        fecha = new DateTime(fecha123.Year, 07, 01);
+    }
+    else if (ViewBag.NombreMes == "AGOSTO")
+    {
+        fecha = new DateTime(fecha123.Year, 08, 01);
+    }
+    else if (ViewBag.NombreMes == "SEPTIEMBRE")
+    {
+        fecha = new DateTime(fecha123.Year, 09, 01);
+    }
+    else if (ViewBag.NombreMes == "OCTUBRE")
+    {
+        fecha = new DateTime(fecha123.Year, 10, 01);
+    }
+    else if (ViewBag.NombreMes == "NOVIEMBRE")
+    {
+        fecha = new DateTime(fecha123.Year, 11, 01);
+    }
+    else if (ViewBag.NombreMes == "DICIEMBRE")
+    {
+        fecha = new DateTime(fecha123.Year, 12, 01);
+    }
+
+}
+
+<!--Guardar Fecha Consultada-->
+<input type="text" id="Fecha" value="@fecha.ToString()" style="visibility:hidden" />
+
+<!--Totales Grafica-->
+<div class="col-md-12">
+    <div class="panel panel-default">
+        <div class="panel-body">
+
+            <!--Total Unidades-->
+            <div class="col-md-2 col-sm-2 col-xs-5 no-padding">
+                <label>Total unidades: </label>@String.Format(" {0:###,0.}", @ViewBag.TotalUnidades)
+            </div>
+
+            <!--Pedidos-->
+            <div class="col-md-2 col-sm-2 col-xs-5 no-padding">
+                <label>Pedidos: </label> @ViewBag.TotalPedidos
+            </div>
+
+            <!--Promedio x dia-->
+            <div class="col-md-2 col-sm-2 col-xs-5 no-padding">
+                @if (ViewBag.TotalPedidos == 0 || ViewBag.diasMensual == 0)
+                {
+                    <label> Promedio x día: 0 </label>
+                }
+                else
+                {
+                    <label>Promedio x día: </label> @(ViewBag.TotalPedidos / ViewBag.diasMensual)
+                }
+            </div>
+
+            <!--Pedidos Retenidos-->
+            <div class="col-md-2 col-sm-2 col-xs-5 no-padding">
+                <label>Pedidos Retenidos: </label> @ViewBag.cantidadret
+            </div>
+
+            <!--Pedidos Aprobado-->
+            <div class="col-md-2 col-sm-2 col-xs-5 no-padding">
+                <label>Pedidos Aprobados: </label> @ViewBag.cantidadap
+            </div>
+
+            <!--Valor Total Pedidos-->
+            @if (ViewBag.TotalValor != null)
+            {
+                <div class="col-md-2 col-sm-2 col-xs-5 no-padding">
+                    <label>Valor Total Pedidos: </label> @String.Format("${0:###,0.}", ViewBag.TotalValor)
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+<!--Graficas Highcharts-->
+<script>
+
+     $('#grafica_mensual1').highcharts({
+        title:{text: ""},
+        subtitle:{ text: 'Retenidos Mes: @ViewBag.NombreMes' },
+        colors: ['#dd4b39', ],
+        yAxis: {title:{text: ""}},
+         xAxis: {
+             categories: [
+            @foreach(DatoValorGrafica curReg in ViewBag.GraficaMensual1)
+             {
+                <Text>['</Text>@(string.Format("{0:dd}   /", curReg.DatoFecha))<strong>@(String.Format("   {0:#,#}", curReg.Valor)) </strong> <Text>'],  </Text>
+             }
+        ],
+        "labels": {"rotation": -60,}},
+        series: [{
+        name: 'Cantidad',
+                    type: 'column',
+                    data: [
+                        @foreach(DatoValorGrafica curReg in ViewBag.GraficaMensual1)
+                        {
+                            <Text >['</Text>@curReg.Dato<Text>',</Text> @curReg.Valor<Text>],  </Text>
+                        }
+                    ],
+                    showInLegend: false,
+                }]
+        });
+
+    $('#grafica_mensual').highcharts({
+        chart: {type: 'column'},
+        title: {text: ""},
+        subtitle: {
+            text: 'Aprobados Mes: @ViewBag.NombreMes'},
+            xAxis: {
+            categories: [
+            @foreach (DatoValorGrafica curReg in ViewBag.GraficaMensual)
+                {
+                    <Text>['</Text>@(string.Format("{0:dd}   /", curReg.DatoFecha)) <strong>@(String.Format("   {0:#,#}", curReg.Valor ))</strong> <Text>'],  </Text>
+                }
+                ],
+                "labels": {"rotation": -60,}
+            },
+        yAxis: [{ min: 0, title: { text: 'ALISTADO' } },
+            {
+                title: { text: 'PENDIENTE' },
+                opposite: true
+            }],
+            legend: {
+                shadow: false,
+
+            },
+            tooltip: {
+                shared: false
+            },
+            plotOptions: {
+                column: {
+                grouping: false,
+                shadow: false,
+                borderWidth: 0,
+                }
+            },
+            series: [{
+                name: 'PENDIENTE',
+                color: 'rgba(84, 208, 237, 1)',
+                data: [@foreach (DatoValorGrafica curReg in ViewBag.GraficaMensual)
+                        {
+                            <Text>['</Text>@curReg.Dato<Text>',</Text>@curReg.Valor<Text>],  </Text>
+                        }],
+                pointPadding: 0.1,
+                pointPlacement: -0.1
+            },{
+                name: 'ALISTADO',
+                color: 'rgba(12, 39, 61, 1)',
+                data: [@foreach (DatoValorGrafica curReg in ViewBag.GraficaMensual)
+                        {
+                            <Text>['</Text>@curReg.Dato<Text>',</Text>@curReg.CNT_REM<Text>],  </Text>
+                        }],
+                pointPadding: 0.0,
+                pointPlacement: -0.1
+            },]
+    });
+
+</script>
+
+<!--Click Mostrar Detalles-->
+<script>
+
+    /*Mostrar Detalle (Azul)*/
+    $('#GraficaAprobados').on('click', function () {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "MostrarDetalle",
+            data: {
+                Opcion: 1,
+                fecha: $('#Fecha').val(),
+            },
+            success: function (Data) {
+                ModalProcesandoHiden();
+                $('#tablePedido').empty();
+                $('#tablePedido').append(Data.dataGraficaMensual);
+            },
+            error: function (error) {
+                Mensaje('error', 'Error Al Cargar Registros')
+                ModalProcesandoHiden();
+            }
+        })
+    });
+
+    /*Mostrar Detalle (Rojo)*/
+    $('#GraficaRetenidos').on('click', function () {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "MostrarDetalle",
+            data: {
+                Opcion: 2,
+                fecha: $('#Fecha').val(),
+            },
+            success: function (Data) {
+                ModalProcesandoHiden();
+                $('#tablePedido').empty();
+                $('#tablePedido').append(Data.dataGraficaMensual);
+            },
+            error: function (error) {
+                Mensaje('error', 'Error Al Cargar Registros')
+                ModalProcesandoHiden();
+            }
+        })
+    });
+
+</script>
+
+<!--Funcion Datatable Total-->
+<script>
+    function KeyUp_FormatoModena(n) {
+        n = String(n).replace(/\D/g, "");
+        return n === '' ? n : Number(n).toLocaleString();
+    }
+</script>
+
+<script>
+    ModalProcesandoHiden();
+</script>

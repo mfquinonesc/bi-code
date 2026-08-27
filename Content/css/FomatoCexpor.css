@@ -1,0 +1,170 @@
+﻿#Tabla tr td {
+    padding: 3px 3px;
+    border-color: transparent;
+}
+
+.tabla12 {
+    display: none;
+}
+
+#Tabla {
+    border-color: gainsboro;
+}
+
+td {
+    border: hidden;
+    font-size: 11px !important;
+}
+
+.td {
+    border-right: 2px solid;
+    border-left: 2px solid;
+    padding: 3px;
+    font-size: 11px;
+}
+
+.td1 {
+    border-top: 2px solid;
+    border-right: 2px solid;
+    border-left: 2px solid;
+    font-size: 11px;
+}
+
+.td2 {
+    border-bottom: 1px solid;
+    border-top: 1px solid;
+    border-right: 1px solid;
+    border-left: 1px solid;
+}
+
+.td22 {
+    border-bottom: 1px solid;
+    border-top: 1px solid;
+}
+
+.td6 {
+    border-bottom: 1px solid;
+    border-top: 1px solid;
+    border-right: 1px solid;
+    border-left: 1px solid;
+}
+
+.tbody {
+    border: 1px solid;
+    text-align: center;
+    background-color: white;
+    font-size: 10px;
+}
+
+.td3 {
+    border-bottom: 1px solid;
+    border-top: 1px solid;
+}
+
+.td4 {
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+    border-left: 2px solid;
+}
+
+#colortabla {
+    font-size: 12px !important;
+    background-color: ghostwhite;
+}
+
+#colortabla2 {
+    background-color: #bbb5b5;
+}
+
+#Tabladatos {
+    width: 100%;
+}
+
+.datos {
+    padding: 0 !important;
+}
+
+body {
+    font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,sans-serif;
+    line-height: unset;
+    counter-reset: section;
+    text-align: justify;
+}
+
+@page {
+    size: letter;
+}
+
+@media print {
+    #CheckBox {
+        border: 0 !important;
+        display: none;
+    }
+
+    .autoExpand {
+        border: 0 !important;
+        overflow: hidden;
+    }
+
+
+    body {
+        line-height: unset;
+    }
+
+    #total {
+        font-size: 8px;
+        position: absolute;
+        page-break-before: always;
+        page-break-after: always;
+        bottom: 0;
+        counter-increment: pageTotal;
+        right: 0;
+
+    }
+
+    h5 {
+        margin-top:35px;
+        font-size: 6px;
+        position: absolute;
+        page-break-before: always;
+        page-break-after: always;
+        bottom: -10.5px;
+        right: 690px;
+        display:block!important;
+    }
+    .Remision {
+        margin-bottom:0!important;
+    }
+
+
+    h4 {
+        font-size: 8px;
+        position: absolute;
+        page-break-before: always;
+        page-break-after: always;
+        bottom: 0;
+        counter-increment: NumPag;
+        right: 0;
+    }
+
+        h4::before {
+            font-size: 8px;
+            position: relative;
+            top: 5px;
+            right: 10px;
+            content: counter(NumPag) " de ";
+        }
+
+        h4::after {
+            font-size: 8px;
+            position: relative;
+            top: 11px;
+            right: 10px;
+            content: counter(pageTotal);
+        }
+
+
+    .print {
+        display: none;
+    }
+}

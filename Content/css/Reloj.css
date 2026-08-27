@@ -1,0 +1,75 @@
+﻿/*Reloj*/
+
+* {
+    margin: 0;
+    padding: 0;
+    border-box: 0;
+}
+
+body {
+    background-image: url('../img/TV/Foto1.png') !important;
+    background-size: cover;
+}
+
+.wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    position: absolute;
+    color: white;
+}
+
+.widget {
+    /*background-color: black;
+    opacity: 0.8;
+    border-radius: 10em;*/
+    margin: 25px;
+    position: relative;
+    top: 38em;
+    left: 30em;
+}
+
+    .widget p {
+        display: inline;
+        position: relative;
+    }
+
+.fecha {
+    font-family: 'Google Sans', sans-serif;
+    text-align: center;
+    font-size: 2em;
+    padding: 20px;
+    width: 100%;
+    background-color: black;
+    opacity: 0.9;
+    margin-bottom: 5px;
+    box-sizing: border-box;
+    border-radius: 25px 25px 0 0
+}
+
+.fechas {
+    font-family: 'Google Sans', sans-serif;
+    text-align: center;
+    font-size: 2em;
+    padding: 20px;
+    width: 100%;
+    background-color: black;
+    opacity: 0.9;
+    margin-bottom: 5px;
+    box-sizing: border-box;
+    /*border-radius: 25px 25px 0 0*/
+}
+
+.reloj {
+    font-family: 'Google Sans', sans-serif;
+    text-align: center;
+    font-size: 5em;
+    padding: 20px;
+    width: 100%;
+    background-color: black;
+    opacity: 0.9;
+    box-sizing: border-box;
+    border-radius: 0 0 25px 25px;
+    font-weight: normal;
+}
+

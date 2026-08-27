@@ -1,0 +1,642 @@
+﻿@{
+    ViewBag.Title = "KpiSuministros";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.usuario = Session["curUser"];
+    decimal ProyecNov = 0;
+}
+
+<Style>
+
+    .table > tbody > tr > td,
+    .table > tbody > tr > th,
+    .table > tfoot > tr > td {
+        padding: 5px;
+    }
+
+    table {
+        font-size: 12px;
+        padding: 0;
+        margin: 0;
+    }
+
+        table.dataTable tbody td {
+            padding: 6px 8px;
+            padding-top: 6px;
+            padding-right: 8px;
+            padding-bottom: 6px;
+            padding-left: 8px;
+        }
+</Style>
+
+<style>
+
+    h2 {
+        text-align: center;
+    }
+
+    .table-responsive tr {
+        border: #000000 1px solid;
+        border-color: gainsboro;
+    }
+
+    .table > thead > tr > th,
+    .table > tbody > tr > th,
+    .table > tfoot > tr > th,
+    .table > thead > tr > td,
+    .table > tbody > tr > td,
+    .table > tfoot > tr > td {
+        border-color: gainsboro;
+    }
+</style>
+
+<!--Encabezado-->
+<div id="divsuperior" style="padding: 0" class="row">
+    <div id="ContTitulo" class="col-xs-6 col-md-4" style="margin-top:0px"></div>
+    <div class="col-xs-6 col-sm-6 col-md-8">
+        <!--Titulo BI-->
+        <div class="col-md-3" style="padding: 0;float: right;width: 214px;">
+            <div style="float:right;">
+                <button class="btnTitlee2" style="vertical-align:middle">
+                    <span class="TitleePeq">BI&nbsp;</span>
+                    <span class="Titlee2Peq"></span>
+                </button>
+            </div>
+        </div>
+        <!--Button Tabla-->
+        <button style="float:right;margin-top:8px;" type="button" class="btn btn-sm btn-info" data-toggle="collapse" data-target="#demo">Tabla</button>
+        <h3 style="float:right;">&nbsp;&nbsp;</h3>
+        <!--Button Exportar Tabla 2-->
+        <a id="Exportar2" style="float:right;margin-top: 8px;" class="btn btn-sm btn-success">Exportar Tabla2</a>
+        <h3 style="float:right;">&nbsp;&nbsp;</h3>
+        <!--Button Exportar Tabla 1-->
+        <a id="Exportar" style="float:right;margin-top: 8px;" class="btn btn-sm btn-success">Exportar Tabla1</a>
+        <h3 style="float:right;">&nbsp;&nbsp;</h3>
+
+        <!--Select-->
+        <div style="display:block;float:right;margin-top: 8px;">
+            <label class="form-label">AÑO</label>
+            <select id="fecha" style="width:100px;" autofocus onchange="Buscar()">
+
+                @{
+                    double y = 0;
+                    double j = 0;
+                    double t = 0;
+                    y = Convert.ToDouble(DateTime.Now.Year);
+                    j = 2020;
+                    for (t = y; t >= j; t -= 1)
+                    {
+                        string variable = "";
+
+                        if (t == ViewBag.fe)
+                        {
+                            variable = "Selected";
+                        }
+                        if (t <= y)
+                        {
+                            <option @variable>@t</option>
+                        }
+                    }
+                }
+            </select>
+        </div>
+
+        <h3 style="float:right;">&nbsp;&nbsp;</h3>
+        <div id="ConteEscritorio" style="float: right;width:107px" class="col-md-2"></div>
+        <br>
+        <br>
+        <br>
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <hr style="margin-top:5px" />
+    </div>
+</div>
+
+<!--TABLA PRINCIPAL-->
+<div style="overflow-y:hidden;overflow-x:auto">
+
+    <table id="TablaPrincipal" class="table-responsive" style="border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+
+        <tr>
+
+            @*GENERAL*@
+            <td>
+                <table id="TablaGeneral" class="table table-responsive table-condensed" style="width: 155px ;border-color: gainsboro; text-align: center;">
+
+                    <thead>
+                        <tr style="color:#222d32;">
+                            <th style="text-align: center; vertical-align: middle;"> MES</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in ViewBag.months)
+                        {
+
+                            <tr>
+                                <td style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;"><strong> @item.RMONTH </strong></td>
+                            </tr>
+                        }
+                    </tbody>
+
+                    <tfoot>
+                        <tr><td style="color:gray; background-color: #E3E5E6;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;"><strong>ACUM. ENE-JUL</strong> </td></tr>
+                    </tfoot>
+
+                </table>
+            </td>
+
+            @*GRIS*@
+            <td>
+                <table id="TablaGris" class="table table-responsive table-condensed" style="width: 500px ;border-color: gainsboro; text-align: center;">
+
+                    <thead>
+                        <tr style="color: #222d32; ">
+                            <th style="text-align: center; vertical-align: middle; background-color: #3A3838; color: white; ">EC COMPRA (DIRECTOS)</th>
+                            <th style="text-align: center; vertical-align: middle; background-color: #3A3838; color: white; ">PROYECCI&Oacute;N DE COMPRA</th>
+                            <th style="text-align: center; vertical-align: middle; background-color: #3A3838; color: white; ">CUMPLIMIENTO</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in ViewBag.months)
+                        {
+                            <tr>
+                                @if (item.RMONTH.ToLower() == "Noviembre".ToLower())
+                                {
+                                    ProyecNov = (item.PROY_COMPRA * (decimal?)0.6);
+                                }
+                                <td>@String.Format("${0:###,0.}", item.EC)</td>
+                                @if (item.RMONTH.ToLower() == "diciembre".ToLower())
+                                {
+                                    <td>@String.Format("${0:###,0.}", ProyecNov)</td>
+                                }
+                                else
+                                {
+                                    <td>@String.Format("${0:###,0.}", item.PROY_COMPRA)</td>
+                                }
+                                <td>@String.Format("{0:###,0.}%", item.EC != 0 && item.PROY_COMPRA != 0 ? (item.EC / item.PROY_COMPRA) * 100 : 0)</td>
+                            </tr>
+                        }
+                    </tbody>
+
+                    <tfoot>
+                        <tr style="color: gray; background-color: #E3E5E6;">
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+
+                </table>
+            </td>
+
+            @*CAFE*@
+            <td>
+                <table id="TablaCafe" class="table table-responsive table-condensed" style="width: 500px ;border-color: gainsboro; text-align: center;">
+
+                    <thead>
+                        <tr style="color: #222d32;">
+                            <th style="text-align: center; vertical-align: middle; background-color: #833C0C; color: white; ">CL</th>
+                            <th style="text-align: center; vertical-align: middle; background-color: #833C0C; color: white; ">PROYECCI&Oacute;N DE CONSUMO</th>
+                            <th style="text-align: center; vertical-align: middle; background-color: #833C0C; color: white; ">CUMPLIMIENTO</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in ViewBag.months)
+                        {
+                            <tr>
+                                <td>@String.Format("${0:###,0.}", item.CL)</td>
+                                <td>@String.Format("${0:###,0.}", item.PROY_CONSUMO)</td>
+                                <td>@String.Format("{0:###,0.}%", item.CL != 0 && item.PROY_CONSUMO != 0 ? (item.CL / item.PROY_CONSUMO) * 100 : 0)</td>
+                            </tr>
+                        }
+                    </tbody>
+
+                    <tfoot>
+                        <tr style="color: gray; background-color: #E3E5E6;">
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+
+                </table>
+            </td>
+
+            @*VERDE*@
+            <td>
+                <table id="TablaVerde" class="table table-responsive table-condensed" style="width: 700px ;border-color: gainsboro; text-align: center;">
+
+                    <thead>
+                        <tr style="color: #222d32;">
+                            <th style="text-align: center; vertical-align: middle; background-color: #00B050; color: white; ">CIERRE DE MATERIA PRIMA(DIRECTOS M15)</th>
+                            <th style="text-align: center; vertical-align: middle; background-color: #00B050; color: white; ">CIERRE DE MATERIA PRIMA PROYECTADO</th>
+                            <th style="text-align: center; vertical-align: middle; background-color: #00B050; color: white; ">CUMPLIMIENTO</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in ViewBag.months)
+                        {
+                            <tr>
+                                <td>@String.Format("${0:###,0.}", item.M15 != null ? item.M15 : 0)</td>
+                                <td>@String.Format("${0:###,0.}", item.PRIMA_PROY != null ? item.PRIMA_PROY : 0) </td>
+                                <td>@String.Format("{0:###,0.}%", item.M15 != 0 && item.M15 != null && item.PRIMA_PROY != 0 && item.PRIMA_PROY != null ? (item.M15 / item.PRIMA_PROY) * 100 : 0)</td>
+                            </tr>
+                        }
+                    </tbody>
+
+                    <tfoot>
+                        <tr style="color: gray; background-color: #E3E5E6;">
+                            <td colspan="2"></td>
+                            <td>ROTACI&Oacute;N PROM.</td>
+                        </tr>
+                    </tfoot>
+
+                </table>
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+<!--TABLA OCULTA-->
+<div class="collapse" id="demo">
+    <section class="widget">
+        <div class="col-lg-4" style=" margin-top: 20px; margin-bottom: 20px; padding: 0px; ">
+            <div style="overflow-y:hidden;overflow-x:auto;">
+                <table id="TablaSecundaria" class="table-responsive" style="border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;">
+                    <tr>
+                        @*GRUPO*@
+                        <td>
+                            <table id="TablaGrupo" class="table table-responsive table-condensed" style="width: 500px ;border-color: gainsboro; text-align: center;">
+
+                                <thead>
+                                    <tr style="color: #222d32; ">
+                                        <th style="text-align: center; vertical-align: middle; background-color: #00B050; color: white; ">GRUPO</th>
+                                        <th style="text-align: center; vertical-align: middle; background-color: #00B050; color: white; ">VALUE</th>
+                                        <th style="text-align: center; vertical-align: middle; background-color: #00B050; color: white; ">CUMPLIMIENTO</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    @foreach (var item in ViewBag.months)
+                                    {
+                                        <tr>
+                                            <td>Grupo</td>
+                                            <td>@String.Format("${0:###,0.}", item.EC)</td>
+                                            <td>Porcentaje</td>
+                                        </tr>
+                                    }
+                                </tbody>
+
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!--Grafica-->
+<section class="widget">
+    <div class="col-lg-8" style=" margin-top: 20px; margin-bottom: 20px; padding: 0px; ">
+        <div style="overflow-y:hidden;overflow-x:auto;">
+            <div id="chartdiv1" style="width:1200px"></div>
+        </div>
+    </div>
+</section>
+
+<script>
+
+    //Select Fecha Estilo
+    $('select').select2({
+        required: true
+    });
+
+    function KeyUp_FormatoModena(n) {
+        n = String(n).replace(/\D/g, "");
+        return n === '' ? n : Number(n).toLocaleString();
+    }
+
+    /*DATATABLE*/
+    var TablaGeneral = $('#TablaGeneral').DataTable({
+        processing: true,
+        paging: false,
+        ordering: false,
+        info: false,
+        searching: false,
+    });
+    var TablaGris = $('#TablaGris').DataTable({
+        footerCallback: function (row, data, start, end) {
+
+            var api = this.api(), data;
+            // Remove the formatting to get integer data for summation
+            var intVal = function (i) {
+                return typeof i === 'string' ? i.replace(/[\$,.%<div class="b"></div>]/g, '') * 1 : typeof i === 'number' ? i : 0;
+            };
+            /*Total over all pages*/
+            total0 = api
+                .column(0)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            total1 = api
+                .column(1)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            total2 = api
+                .column(2)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            /*Total over this page*/
+            pageTotal0 = api
+                .column(0, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            pageTotal1 = api
+                .column(1, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            pageTotal2 = api
+                .column(2, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            // Update footer
+            this.api().column(0).footer().innerHTML = ('<strong>' + '$' + KeyUp_FormatoModena(pageTotal0) + '</strong>');
+            this.api().column(1).footer().innerHTML = ('<strong>' + '$' + KeyUp_FormatoModena(pageTotal1) + '</strong>');
+            this.api().column(2).footer().innerHTML = ('<strong>' + '' + KeyUp_FormatoModena(((pageTotal0 / pageTotal1) * 100).toFixed()) + '%' + '</strong>');
+        },
+        processing: true,
+        paging: false,
+        ordering: false,
+        info: false,
+        searching: false,
+    });
+    var TablaCafe = $('#TablaCafe').DataTable({
+        footerCallback: function (row, data, start, end) {
+
+            var api = this.api(), data;
+            // Remove the formatting to get integer data for summation
+            var intVal = function (i) {
+                return typeof i === 'string' ? i.replace(/[\$,.%<div class="b"></div>]/g, '') * 1 : typeof i === 'number' ? i : 0;
+            };
+            /*Total over all pages*/
+            total0 = api
+                .column(0)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            total1 = api
+                .column(1)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            total2 = api
+                .column(2)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            /*Total over this page*/
+            pageTotal0 = api
+                .column(0, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            pageTotal1 = api
+                .column(1, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            pageTotal2 = api
+                .column(2, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            // Update footer
+            this.api().column(0).footer().innerHTML = ('<strong>' + '$' + KeyUp_FormatoModena(pageTotal0) + '</strong>');
+            this.api().column(1).footer().innerHTML = ('<strong>' + '$' + KeyUp_FormatoModena(pageTotal1) + '</strong>');
+            this.api().column(2).footer().innerHTML = ('<strong>' + '' + KeyUp_FormatoModena(((pageTotal0 / pageTotal1) * 100).toFixed()) + '%' + '</strong>');
+        },
+        processing: true,
+        paging: false,
+        ordering: false,
+        info: false,
+        searching: false,
+    });
+    var TablaVerde = $('#TablaVerde').DataTable({
+        processing: true,
+        paging: false,
+        ordering: false,
+        info: false,
+        searching: false,
+    });
+    var TablaGrupo = $('#TablaGrupo').DataTable({
+        processing: true,
+        paging: false,
+        ordering: false,
+        info: false,
+        searching: false,
+    });
+
+    /*Exportar En Excel*/
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+            var header = $("#TablaPrincipal").find("tr");
+            tab_text += "<tr >" + header[0].innerHTML + "</tr>";
+            var rows = $("#TablaPrincipal tr td").length;
+
+            for (j = 0; j < rows.length; j++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+            }
+            tab_text = tab_text + "</table>";
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    })()
+    $("#Exportar").click(function () {
+        var NombreArchivo = "Tabla1-" + moment().format('DD-MM-YYYY');
+        var blobURL = tableToExcel('TablaPrincipal', 'KpiSuministros');
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+    });
+
+    var tableToExcel2 = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+            var header = $("#TablaSecundaria").find("tr");
+            tab_text += "<tr >" + header[0].innerHTML + "</tr>";
+            var rows = $("#TablaSecundaria tr td").length;
+
+            for (j = 0; j < rows.length; j++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+            }
+            tab_text = tab_text + "</table>";
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    })()
+    $("#Exportar2").click(function () {
+        var NombreArchivo = "Tabla2-" + moment().format('DD-MM-YYYY');
+        var blobURL = tableToExcel2('TablaSecundaria', 'KpiSuministros');
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+    });
+
+</script>
+
+<script>
+
+    /*Grafica*/
+    var chart = Highcharts.chart('chartdiv1', {
+        chart: {
+            type: 'column',
+            backgroundColor: '#1F2227',
+        },
+        title: {
+            text: 'PROYECCION VS ENTRADAS',
+            style: {
+                color: '#FFFFFF',
+                fontWeight: 'bold'
+            }
+        },
+        subtitle: {
+            text: ''
+        },
+        yAxis: {
+            min: 0,
+            title: {
+                text: 'Valores',
+                style: {
+                    color: '#FFFFFF',
+                    fontWeight: 'bold'
+                }
+            },
+            labels: {
+                format: '{value:,.0f}',
+                style: {
+                    color: '#FFFFFF',
+                }
+            }
+        },
+        xAxis: {
+            categories: [
+             @foreach(var item in ViewBag.months)
+             {
+                <Text>
+                '@item.RMONTH',
+                </Text>
+             }
+            ],
+            crosshair: true,
+        },
+        tooltip: {
+            headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+            pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                '<td style="padding:0"><b>{point.y:,.0f}</b></td></tr>',
+            footerFormat: '</table>',
+            shared: true,
+            useHTML: true,
+        },
+        plotOptions: {
+            column: {
+                pointPadding: 0.2,
+                borderWidth: 0,
+            }
+        },
+        colors: ['#4472C4', '#ED7D31'],
+        series: [
+
+
+            {
+                name: 'Proyeccion Compra ',
+                data: [ @foreach (var item in ViewBag.months)
+                {
+                    if (item.RMONTH.ToLower() != "diciembre".ToLower())
+                    {
+                        <Text>
+                        @String.Format("{0:###0.}", item.PROY_COMPRA),
+                        </Text>
+                    }
+                    else
+                    {
+                        <Text>
+                        @String.Format("{0:###0.}", ProyecNov),
+                        </Text>
+                    }
+                }]
+            },
+
+
+            {
+                name: 'EC Compra Directo ',
+                data: [ @foreach (var item in ViewBag.months)
+             {
+                <Text>
+                    @String.Format("{0:###0.}", item.EC),
+                </Text>
+                }]
+            },
+        ],
+    });
+
+    function Buscar() {
+        location.href = "../Compras/KpiSuministros?filtro=" + $('#fecha').val();
+    }
+
+</script>
+
+<!--Cargar-->
+<script>ModalProcesandoHiden();</script>

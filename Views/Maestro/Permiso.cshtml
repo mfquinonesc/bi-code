@@ -1,0 +1,178 @@
+﻿
+@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script>
+
+    ModalProcesandoHiden();
+
+
+</script>
+<script>
+    $(function () {
+        $("#alertmod_gridU").hide();
+
+        $(".dragli").draggable({
+            appendTo: "body",
+            revert: "invalid",
+            helper: "original",
+            start: function (event, ui) {
+
+            }
+        });
+
+        $("#droppable ul,#droppable2 ul").sortable({
+            items: "li:not(.placeholder)",
+            sort: function () {
+                $(this).removeClass("ui-state-default");
+            }
+        });
+
+        $("#droppable,#droppable2").droppable({
+            accept: ".dragli",
+            drop: function (event, ui) {
+                // Recuperar Identificador del usuario
+                var thisUser = ui.draggable;
+                $("<li class='dragli' id='" + thisUser.attr('id') + "'></li>").text(thisUser.text()).appendTo($(this).find(".placeholder"));
+                ui.draggable.remove();
+                if ($(this).attr('id') == 'droppable') {
+                    // Insertar
+                    $.get('Permiso?oper=add&MenuID=' + thisUser.attr('id') + "&RowID=@ViewBag.Rol.RowID");
+
+                } else {
+                    // Eliminar
+                    $.get('Permiso?oper=delete&MenuID=' + thisUser.attr('id') + "&RowID=@ViewBag.Rol.RowID");
+                }
+            }
+        });
+    });
+</script>
+
+<style>
+    li.dragli {
+        list-style-type: none;
+        margin: 5px;
+        padding: 5px 14px;
+        border: 1px solid;
+        color: black;
+        border-radius: 3px;
+        background-color: #90A4AE;
+        color: #fffffa;
+        font-weight: bold;
+        text-align: center;
+        -webkit-box-shadow: -1px 3px 4px 0px rgba(50, 50, 50, 0.18);
+        -moz-box-shadow: -1px 3px 4px 0px rgba(50, 50, 50, 0.18);
+        box-shadow: -1px 3px 4px 0px rgba(50, 50, 50, 0.11);
+        cursor: move;
+        -moz-transition: all 100ms ease-out;
+        -o-transition: all 100ms ease-out;
+        -webkit-transition: all 100ms ease-out;
+        transition: all 100ms ease-out;
+    }
+
+        li.dragli:hover {
+            -moz-transform: scale(1.1);
+            -webkit-transform: scale(1.1);
+            transform: scale(1.1);
+            -moz-transition: all 100ms ease-out;
+            -o-transition: all 100ms ease-out;
+            -webkit-transition: all 100ms ease-out;
+            transition: all 100ms ease-out;
+        }
+
+    b {
+        color: black;
+    }
+
+    .Contenedor {
+        width: 300px;
+        height: auto;
+        background: #FFFFFF;
+        border-color: #006600;
+        text-align: center;
+        padding: 5px;
+        border: 1px solid #BDBDBD;
+        border-radius: 3px;
+        font-size: 1.05em;
+        font-family: sans-serif;
+        -moz-transition: all 500ms ease-in;
+        -o-transition: all 500ms ease-in;
+        -webkit-transition: all 500ms ease-in;
+        transition: all 500ms ease-in;
+    }
+
+    i#Arrastrar {
+        -moz-transform: rotate(120deg);
+        -ms-transform: rotate(120deg);
+        -o-transform: rotate(120deg);
+        -webkit-transform: rotate(120deg);
+        transform: rotate(120deg);
+    }
+</style>
+<h1>Permisos del Rol</h1>
+<div class="row" id="div_menu" style="margin-bottom:20px">
+    <div class="col-md-12">
+        <div class="nav">
+            <span>
+                <a href="@Url.Action( "ListaRol","Maestro",new {   @rih = Request.Params["rih"] })" class="alink">
+                    <i class="glyphicon glyphicon-list-alt"></i>&nbsp;<span class="lang" key="VISTA">Vista</span>
+                </a>
+            </span>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <h4 style="font-weight: 100;">Asociar Men&uacute;s al Rol:<b>  @ViewBag.Rol.Nombre</b></h4>
+        <hr style="margin: 0px;margin-bottom:5px" />
+    </div>
+</div>
+<br />
+<div class="col-md-12">
+    <div class="col-md-6">
+        <form name="filter" id="filter" method="post">
+            <table border="0" align="left">
+                <tr valign="top">
+                    <td>
+                        <div id="droppable" class="ui-widget-header Contenedor">
+                            <ul class="col-sort">
+                                <li class="placeholder"><b>Men&uacute;s del Rol</b></li>
+                                @if (ViewBag.listaRol != null)
+                                {
+                                    foreach (RolMenu item in ViewBag.listaRol)
+                                    {
+                                        <li class="dragli" id="@item.MenuID">@item.Menu.Nombre</li>
+                                    }
+                                }
+
+                            </ul>
+                        </div>
+                    </td>
+                    <td width="60"></td>
+                    <td valign="top">
+                        <div id="droppable2" class="Contenedor">
+                            <ul class="col-sort">
+                                <li class="placeholder"><b>Men&uacute;s Disponibles</b></li>
+                                @foreach (Menu item in ViewBag.listaDisponible)
+                                {
+                                    <li class="dragli" id="@item.RowID">@item.Nombre</li>
+                                }
+                            </ul>
+                        </div>
+                    </td>
+
+                </tr>
+            </table>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <h3 style="font-weight:100"><i class="fa fa-info-circle" style="color:#2196F3"></i> Informaci&oacute;n</h3>
+        <hr />
+        <article style="font-size:1.2em;">
+            <p><i class="fa fa-arrows" id="Arrastrar"></i> Arrastrar las diferentes opciones de "Men&uacute;s Disponibles" que desea asociar al Rol.</p>
+            <p><i class="fa fa-share-square-o"></i> Para remover un Men&uacute; del Rol, arrastrelo hacia "Men&uacute;s Disponibles".</p>
+        </article>
+    </div>
+</div>

@@ -1,0 +1,400 @@
+﻿@using BI_REYMON.Models;
+@using BI_REYMON.Utilidades;
+@{
+    Layout = null;
+    ViewBag.Tittle = "ModalMonitorOp";
+    decimal? Total1 = 0, Total2 = 0, Total3 = 0, Total4 = 0, Total5 = 0;
+    decimal? Total1_1 = 0, Total2_1 = 0, Total3_1 = 0, Total4_1 = 0, Total5_1 = 0;
+    decimal? SumaTotal = 0;
+    decimal? SumaTotal2 = 0;
+}
+
+<style>
+    .ColorFondoEncabezado {
+        background-color: dimgrey;
+    }
+
+    .ColorFondoEncabezadoClaro {
+        background-color: gray;
+    }
+</style>
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <h2 class="modal-title">Detalle</h2>
+</div>
+
+<div class="modal-body">
+    <div class="table" style="overflow:auto;height:570px">
+
+        @if (ViewBag.Dato != "pvc")
+        {
+            foreach (Act_SeguimientoOp item in ViewBag.Seguimiento)
+            {
+                if (item.CORTE != 0 || item.ESTAMPACION != 0 || item.CONFECCION != 0)
+                {
+
+                    <table id="Tabla" class="table table-responsive table-bordered">
+                        <thead>
+                            <tr style="background:#707B7C; color:#fff; text-align:center; ">
+                                <th style="text-align:center">TEP</th>
+                                <th style="text-align:center">PROCESO</th>
+                                <th style="text-align:center">FECHA</th>
+                                <th style="text-align:center">CANTIDAD</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (Inf_OP_TEP item2 in ViewBag.Tep)
+                            {
+                                <tr>
+                                    <td style="text-align:center">@item2.TEP</td>
+                                    <td style="text-align:center">@item2.CENTRO_TRABAJO</td>
+                                    <td style="text-align:center">@String.Format("{0:dd/MM/yyyy}", item2.FECHA)</td>
+                                    <td style="text-align:center">@String.Format("{0:###,0.}", item2.CANT)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else { }
+                break;
+            }
+            foreach (Inf_OP_Transito item in ViewBag.Transito)
+            {
+                if (item.EOP != null)
+                {
+                    <h3 class="modal-title">Entradas</h3>
+                    <hr />
+                    <table id="Tabla" class="table table-responsive table-bordered">
+                        <thead>
+                            <tr style="background:#707B7C; color:#fff; text-align:center; ">
+                                <th style="text-align:center">EOP</th>
+                                <th style="text-align:center">FECHA</th>
+                                <th style="text-align:center">CANTIDAD</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (Inf_OP_Transito item2 in ViewBag.Transito)
+                            {
+                                <tr>
+                                    <td style="text-align:center">@item2.EOP</td>
+                                    <td style="text-align:center">@String.Format("{0:dd/MM/yyyy}", item2.FECHA)</td>
+                                    <td style="text-align:center">@String.Format("{0:###,0.}", item2.TRANSITO)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else { }
+                break;
+            }
+            <hr />
+        }
+        else
+        {
+            int contadorIncom = ((IList<op_Sku>)ViewBag.incom).Count;
+            int contadorCom = ((IList<op_Sku>)ViewBag.com).Count;
+            int k = 0;
+
+            <table id="Tabla2" class="table table-responsive table-bordered">
+
+                <thead>
+                    <!--SE NECESITA SOLO UN DATO,ENTONCES SE RECORRE UNA VEZ Y SE TOMA LOS DATOS DE LA POSICION [0]-->
+                    @for (int i = 0; i < 1; i++)
+                    {
+                        <tr style="background-color: gainsboro">
+                            <th style="text-align: center" colspan="3">@ViewBag.incom[i].op</th>
+                            <th style="text-align: center" colspan="10">@ViewBag.incom[i].descripcion</th>
+                        </tr>
+
+                        <tr style="background-color: #CCE5FF">
+                            <td style="text-align: center">REF</td>
+                            <td style="text-align: center">COLOR</td>
+                            <td style="text-align: center">LINEA</td>
+                            <!--DEPENDE DE LA TALLA SE CREA LOS SUBTITULOS-->
+                            @if (ViewBag.talla[i].talla == "XS" || ViewBag.talla[i].talla == "S" || ViewBag.talla[i].talla == "M" || ViewBag.talla[i].talla == "L" || ViewBag.talla[i].talla == "XL")
+                            {
+                                <th style="text-align: center;">XS</th>
+                                <th style="text-align: center;">S</th>
+                                <th style="text-align: center;">M</th>
+                                <th style="text-align: center;">L</th>
+                                <th style="text-align: center;">XL</th>
+                            }
+                            else if (ViewBag.talla[i].talla == "2" || ViewBag.talla[i].talla == "4" || ViewBag.talla[i].talla == "6" || ViewBag.talla[i].talla == "8" || ViewBag.talla[i].talla == "10")
+                            {
+                                <th style="text-align: center;">2</th>
+                                <th style="text-align: center;">4</th>
+                                <th style="text-align: center;">6</th>
+                                <th style="text-align: center;">8</th>
+                                <th style="text-align: center;">10</th>
+                            }
+                            else if (ViewBag.talla[i].talla == "30" || ViewBag.talla[i].talla == "34")
+                            {
+                                <th style="text-align: center;">30</th>
+                                <th style="text-align: center;">32</th>
+                                <th style="text-align: center;">34</th>
+                                <th style="text-align: center;">36</th>
+                                <th style="text-align: center;">38</th>
+                            }
+                            else if (ViewBag.talla[i].talla == "32" || ViewBag.talla[i].talla == "34")
+                            {
+                                <th style="text-align: center;">32</th>
+                                <th style="text-align: center;">34</th>
+                                <th style="text-align: center;">36</th>
+                                <th style="text-align: center;">38</th>
+                                <th style="text-align: center;">40</th>
+                            }
+                            else
+                            {
+                                <th style="text-align: center;">10</th>
+                                <th style="text-align: center;">12</th>
+                                <th style="text-align: center;">14</th>
+                                <th style="text-align: center;">16</th>
+                                <th style="text-align: center;">18</th>
+                            }
+
+                            <th style="text-align:center;background-color:#E3E5E6">TOTAL</th>
+                            <th style="text-align:center;background-color:#CCE5FF">PTE</th>
+                        </tr>
+                    }
+                </thead>
+
+                <tbody style="background-color:white;text-align:center;">
+                    <!--TOMA LAS REFERENCIAS COLOR Y LINEAS QUE HAY-->
+                    @for (int i = 0; i < contadorIncom; i++)
+                    {
+                        //Suma De Filas, Registra Una Nueva Empieza en 0
+                        decimal? SumaFila = 0, SumaFila2 = 0;
+                        @:<tr>
+                            <td style="text-align: center;">@ViewBag.incom[i].referencia</td>
+                            <td style="text-align: center;">@ViewBag.incom[i].color</td>
+                            <td>@ViewBag.incom[i].linea</td>
+                            <!---->
+                            for (int x = 0; x < contadorCom; x++)
+                            {
+
+                                if (ViewBag.com[k].color == ViewBag.incom[i].color && ViewBag.com[k].referencia == ViewBag.incom[i].referencia &&
+                                   (ViewBag.com[k].talla == "XS" || ViewBag.com[k].talla == "2" || ViewBag.com[k].talla == "10" || ViewBag.com[k].talla == "30" || ViewBag.com[k].talla == "32"))
+                                {
+
+                                    //SUMA POR FILA
+                                    SumaFila += ViewBag.com[k].cant_pla;
+                                    SumaFila2 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    //SUMA POR COLUMA
+                                    Total1 += ViewBag.com[k].cant_pla; ;
+                                    Total1_1 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    //SUMA TOTAL
+                                    //SUMA TOTAL
+                                    SumaTotal += ViewBag.com[k].cant_pla;
+                                    SumaTotal2 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    <td style="text-align: center;"><span style="color: #0080FF;">@String.Format("{0:###,0.}", ViewBag.com[k].cant_comp)</span>/<span>@String.Format("{0:###,0.}", ViewBag.com[k].cant_pla)</span></td>
+                                    <!-- [k] Que Sea Igual ContadorCom -1 porque empieza en Posicion [1] por el Count -->
+                                    if (k == (contadorCom - 1))
+                                    {
+                                        <th style="text-align: center;"></th>
+                                        <th style="text-align: center;"></th>
+                                        <th style="text-align: center;"></th>
+                                        <th style="text-align: center;"></th>
+                                        <th style="text-align: center; background-color: #E3E5E6;">@String.Format("{0:###,0.}", SumaFila)</th>
+                                        <th style="text-align: center; background-color: #CCE5FF;">@String.Format("{0:###,0.}", SumaFila2)</th>
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        k++;
+                                    }
+
+                                }
+                                else
+                                {
+                                    <td style="text-align: center;"></td>
+                                }
+
+
+                                if (ViewBag.com[k].color == ViewBag.incom[i].color && ViewBag.com[k].referencia == ViewBag.incom[i].referencia &&
+                                   (ViewBag.com[k].talla == "S" || ViewBag.com[k].talla == "4" || ViewBag.com[k].talla == "12" || ViewBag.com[k].talla == "32" || ViewBag.com[k].talla == "34"))
+                                {
+
+                                    //SUMA POR FILA
+                                    SumaFila += ViewBag.com[k].cant_pla;
+                                    SumaFila2 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    //SUMA POR COLUMA
+                                    Total2 += ViewBag.com[k].cant_pla; ;
+                                    Total2_1 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    //SUMA TOTAL
+                                    //SUMA TOTAL
+                                    SumaTotal += ViewBag.com[k].cant_pla;
+                                    SumaTotal2 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+                                    <td style="text-align: center;"><span style="color: #0080FF;">@String.Format("{0:###,0.}", ViewBag.com[k].cant_comp)</span>/<span>@String.Format("{0:###,0.}", ViewBag.com[k].cant_pla)</span></td>
+                                    <!-- [k] Que Sea Igual ContadorCom -1 porque empieza en Posicion [1] por el Count -->
+                                    if (k == (contadorCom - 1))
+                                    {
+                                        <th style="text-align: center;"></th>
+                                        <th style="text-align: center;"></th>
+                                        <th style="text-align: center;"></th>
+                                        <th style="text-align: center; background-color: #E3E5E6;">@String.Format("{0:###,0.}", SumaFila)</th>
+                                        <th style="text-align: center; background-color: #CCE5FF;">@String.Format("{0:###,0.}", SumaFila2)</th>
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        k++;
+                                    }
+
+                                }
+                                else
+                                {
+                                    <td style="text-align: center;"></td>
+                                }
+
+
+                                if (ViewBag.com[k].color == ViewBag.incom[i].color && ViewBag.com[k].referencia == ViewBag.incom[i].referencia &&
+                                   (ViewBag.com[k].talla == "M" || ViewBag.com[k].talla == "6" || ViewBag.com[k].talla == "14" || ViewBag.com[k].talla == "34" || ViewBag.com[k].talla == "36"))
+                                {
+                                    //SUMA POR FILA
+                                    SumaFila += ViewBag.com[k].cant_pla;
+                                    SumaFila2 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    //SUMA POR COLUMA
+                                    Total3 += ViewBag.com[k].cant_pla; ;
+                                    Total3_1 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    //SUMA TOTAL
+                                    //SUMA TOTAL
+                                    SumaTotal += ViewBag.com[k].cant_pla;
+                                    SumaTotal2 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    <td style="text-align: center;"><span style="color: #0080FF;">@String.Format("{0:###,0.}", ViewBag.com[k].cant_comp)</span>/<span>@String.Format("{0:###,0.}", ViewBag.com[k].cant_pla)</span></td>
+                                    <!-- [k] Que Sea Igual ContadorCom -1 porque empieza en Posicion [1] por el Count -->
+                                    if (k == (contadorCom - 1))
+                                    {
+                                        <th style="text-align: center;"></th>
+                                        <th style="text-align: center;"></th>
+                                        <th style="text-align: center; background-color: #E3E5E6;">@String.Format("{0:###,0.}", SumaFila)</th>
+                                        <th style="text-align: center; background-color: #CCE5FF;">@String.Format("{0:###,0.}", SumaFila2)</th>
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        k++;
+                                    }
+
+                                }
+                                else
+                                {
+                                    <td style="text-align: center;"></td>
+                                }
+
+
+                                if (ViewBag.com[k].color == ViewBag.incom[i].color && ViewBag.com[k].referencia == ViewBag.incom[i].referencia &&
+                                   (ViewBag.com[k].talla == "L" || ViewBag.com[k].talla == "8" || ViewBag.com[k].talla == "16" || ViewBag.com[k].talla == "36" || ViewBag.com[k].talla == "38"))
+                                {
+                                    //SUMA POR FILA
+                                    SumaFila += ViewBag.com[k].cant_pla;
+                                    SumaFila2 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    //SUMA POR COLUMA
+                                    Total4 += ViewBag.com[k].cant_pla; ;
+                                    Total4_1 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    //SUMA TOTAL
+                                    //SUMA TOTAL
+                                    SumaTotal += ViewBag.com[k].cant_pla;
+                                    SumaTotal2 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+                                    <td style="text-align: center;"><span style="color: #0080FF;">@String.Format("{0:###,0.}", ViewBag.com[k].cant_comp)</span>/<span>@String.Format("{0:###,0.}", ViewBag.com[k].cant_pla)</span></td>
+                                    <!-- [k] Que Sea Igual ContadorCom -1 porque empieza en Posicion [1] por el Count -->
+                                    if (k == (contadorCom - 1))
+                                    {
+                                        <th style="text-align: center;"></th>
+                                        <th style="text-align: center; background-color: #E3E5E6;">@String.Format("{0:###,0.}", SumaFila)</th>
+                                        <th style="text-align: center; background-color: #CCE5FF;">@String.Format("{0:###,0.}", SumaFila2)</th>
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        k++;
+                                    }
+
+                                }
+                                else
+                                {
+                                    <td style="text-align: center;"></td>
+                                }
+
+                                if (ViewBag.com[k].color == ViewBag.incom[i].color && ViewBag.com[k].referencia == ViewBag.incom[i].referencia &&
+                                   (ViewBag.com[k].talla == "XL" || ViewBag.com[k].talla == "10" || ViewBag.com[k].talla == "18" || ViewBag.com[k].talla == "38" || ViewBag.com[k].talla == "40"))
+                                {
+                                    //SUMA POR FILA
+                                    SumaFila += ViewBag.com[k].cant_pla;
+                                    SumaFila2 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    //SUMA POR COLUMA
+                                    Total5 += ViewBag.com[k].cant_pla; ;
+                                    Total5_1 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    //SUMA TOTAL
+                                    SumaTotal += ViewBag.com[k].cant_pla;
+                                    SumaTotal2 += ViewBag.com[k].cant_pla - ViewBag.com[k].cant_comp;
+
+                                    <td style="text-align: center;"><span style="color: #0080FF;">@String.Format("{0:###,0.}", ViewBag.com[k].cant_comp)</span>/<span>@String.Format("{0:###,0.}", ViewBag.com[k].cant_pla)</span></td>
+                                    <!-- [k] Que Sea Igual ContadorCom -1 porque empieza en Posicion [1] por el Count -->
+                                    if (k == (contadorCom - 1))
+                                    {
+                                        <th style="text-align: center; background-color: #E3E5E6;">@String.Format("{0:###,0.}", SumaFila)</th>
+                                        <th style="text-align: center; background-color: #CCE5FF;">@String.Format("{0:###,0.}", SumaFila2)</th>
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        k++;
+                                    }
+
+                                }
+                                else
+                                {
+                                    <td style="text-align: center;"></td>
+                                }
+
+                                <th style="font-size:12px;background-color:#E3E5E6;text-align:center;">@String.Format("{0:###,0.}", SumaFila)</th>
+                                <th style="font-size:12px;background-color:#CCE5FF;text-align:center;">@String.Format("{0:###,0.}", SumaFila2)</th>
+                                break;
+                            }
+                        @:</tr>
+                    }
+
+                </tbody>
+
+                <tfoot>
+                    <tr style="background-color:gainsboro;">
+                        <th colspan="3" style="text-align:center;"> TOTAL:</th>
+                        <th style="text-align: center;">@String.Format("{0:###,0.}", Total1)</th>
+                        <th style="text-align: center;">@String.Format("{0:###,0.}", Total2)</th>
+                        <th style="text-align: center;">@String.Format("{0:###,0.}", Total3)</th>
+                        <th style="text-align: center;">@String.Format("{0:###,0.}", Total4)</th>
+                        <th style="text-align: center;">@String.Format("{0:###,0.}", Total5)</th>
+                        <th style="text-align: center;">@String.Format("{0:###,0.}", SumaTotal)</th>
+                        <th style="text-align: center;"></th>
+                    </tr>
+                    <tr style="background-color:#CCE5FF;">
+                        <th colspan="3" style="text-align:center;">PENDIENTE</th>
+                        <th style="text-align: center;">@String.Format("{0:###,0.}", Total1_1)</th>
+                        <th style="text-align: center;">@String.Format("{0:###,0.}", Total2_1)</th>
+                        <th style="text-align: center;">@String.Format("{0:###,0.}", Total3_1)</th>
+                        <th style="text-align: center;">@String.Format("{0:###,0.}", Total4_1)</th>
+                        <th style="text-align: center;">@String.Format("{0:###,0.}", Total5_1)</th>
+                        <th style="text-align: center;"></th>
+                        <th style="text-align: center;">@String.Format("{0:###,0.}", SumaTotal2)</th>
+                    </tr>
+                </tfoot>
+
+            </table>
+
+        }
+
+    </div>
+</div>

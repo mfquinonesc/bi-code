@@ -1,0 +1,84 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    ViewBag.Title = "Despacho";
+}
+
+<br />
+<script>
+
+    ModalProcesandoHiden();
+
+
+</script>
+<div class="row panel">
+    <h1>Listado de Formatos</h1>
+    <hr />
+    <div class="row" id="div_menu">
+        <div class="col-md-12">
+            <div class="col-md-2">
+                <span>
+                    <a href="@Url.Action( "Plantilla","Maestro",new {   @rih = Request.Params["rih"] })" class="btn btn-default">
+                        <i class="fa fa-plus-circle"></i>&nbsp;<span class="lang">Nuevo</span>
+                    </a>
+                </span>
+            </div>
+        </div>
+    </div>
+    <hr />
+    <div class="col-md-12">
+        <table id="table" class="table table-condensed table-striped table-bordered table-hover table-checkable table-responsive">
+            <thead>
+                <tr>
+                    <th style="width:7%">No.</th>
+                    <th class="lang">Asunto</th>
+                    <th class="lang">Descripci&oacute;n</th>
+                    <th class="lang">Estado</th>
+                    <th style="width:3%"></th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var Plantillas in ((List<PlantillasCliente>)ViewBag.ListadoPlantillas))
+                {
+                    <tr>
+                        <td>#@Plantillas.RowID</td>
+                        <td>@Plantillas.Asunto</td>
+                        <td>@Plantillas.Descripcion.Normalize()</td>
+                        <td>
+                            @if (Plantillas.Estado == true)
+                            {
+                                <label>Activo</label> }
+                            else
+                            {
+                                <label>InActivo</label>
+                            }
+                        </td>
+                        <td><a class="btn btn-default btn-xs" href="@Url.Action("Plantilla", "Maestro", new { @rowid = @Plantillas.RowID, @rih = Request.Params["rih"] })"><i class="fa fa-edit"></i> Editar</a></td>
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<!--PLUGIN TABLA-->
+<script>
+    ModalProcesandoHiden();
+    $('Table').dataTable({
+        "language": {
+            "paginate": {
+                "previous": "Anterior",
+                "next": "Siguiente",
+            },
+            "info": "Mostrando página _PAGE_ de _PAGES_",
+            "infoEmpty": "No existen registros para presentar",
+            "emptyTable": "Sin información disponible en la tabla",
+            "lengthMenu": "Ver _MENU_ registros",
+            "search": "Buscar:",
+            "sInfoFiltered": "(filtrado de _MAX_ registros totales)",
+        }
+    });
+
+</script>
+

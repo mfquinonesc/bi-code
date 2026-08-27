@@ -1,0 +1,113 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    Layout = null;
+    List<Top_Ventas> LineaMujer = ViewBag.LineaMujer;
+    List<Top_Ventas> LineaRefMujer = ViewBag.LineaRefMujer;
+
+    /*Meses(Referencia) MUJER*/
+    var ListMesesMujer = LineaMujer.Select(x => x.Referencia).ToList();
+    string referenciaMujer = String.Join(", ", ListMesesMujer);
+
+    /*Val MUJER*/
+    var ListValBrutoMujer = LineaMujer.Select(x => x.Val).ToList();
+    var ListaIntMujer = ListValBrutoMujer.Select(Convert.ToInt64);
+    string ValBrutoMujer = String.Join(", ", ListaIntMujer);
+}
+
+<div class="col-md-12 text-center">
+    <canvas id="myChartMujer" style="margin-top:20px"></canvas>
+</div>
+
+<table style="border-top:1px solid #E7E7E7; margin-top:3px; width:100% ">
+    <tbody>
+        <tr>
+            <td colspan="3" style="text-align:center;padding-right:0px;">
+                <strong style="font-size:14px;" class="texto">
+                    <i class="fa fa-line-chart" aria-hidden="true"> REF MAS VENDIDA</i>
+                </strong>
+            </td>
+            @foreach (var item in LineaRefMujer)
+            {
+                <td style="background-color:#EBEBEB;padding-right:0px;text-align:center">
+                    <strong style="font-size:14px;" class="texto">
+                        <i class="fa fa-barcode" aria-hidden="true"> @item.Referencia</i>
+                    </strong>
+                </td>
+            }
+        </tr>
+    </tbody>
+</table>
+
+
+<script>
+
+    var ctxMujer = document.getElementById('myChartMujer').getContext("2d")
+    var myChartMujer = new Chart(ctxMujer, {
+        type: 'line',
+        data: {
+            labels: [@referenciaMujer],
+            datasets: [{
+                label: "Valor",
+                borderColor: "#FF0066",
+                pointBorderColor: "#FF0066",
+                pointBackgroundColor: "#FF0066",
+                pointHoverBackgroundColor: "#FF0066",
+                pointHoverBorderColor: "#FF0066",
+                pointBorderWidth: 3,
+                pointHoverRadius: 3,
+                pointHoverBorderWidth: 1,
+                pointRadius: 3,
+                fill: false,
+                borderWidth: 3,
+                data: [@ValBrutoMujer]
+            }]
+        },
+        options: {
+            legend: {
+                position: "bottom"
+            },
+            tooltips: {
+                callbacks: {
+                    label: function (t, d) {
+
+                        var xLabel = d.datasets[t.datasetIndex].label;
+                        var yLabel = t.yLabel >= 1000 ? '' + t.yLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : '' + t.yLabel;
+                        return xLabel + ': ' + yLabel;
+                    }
+                }
+            },
+            scales: {
+                yAxes: [{
+                    ticks: {
+                        fontColor: "rgba(0,0,0,0.5)",
+                        fontStyle: "bold",
+                        beginAtZero: true,
+                        maxTicksLimit: 5,
+                        padding: 20,
+                        callback: function (value, index, labels) {
+                            if (parseInt(value) >= 1000) {
+                                return '' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            }
+                        }
+                    },
+                    gridLines: {
+                        drawTicks: false,
+                        display: false
+                    }
+                }],
+                xAxes: [{
+                    gridLines: {
+                        zeroLineColor: "transparent"
+                    },
+                    ticks: {
+                        padding: 20,
+                        fontColor: "rgba(0,0,0,0.5)",
+                        fontStyle: "bold"
+                    }
+                }],
+            }
+        }
+    });
+
+</script>

@@ -1,0 +1,405 @@
+﻿
+@using BI_REYMON.Models.BI_REYMON;
+@model EncabezadoTVShow
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script>
+    $(document).ready(function () {
+        if (@Model.RowID>0) {
+            $('#rol').attr("disabled",true)
+            $('#GuardarG').hide();
+        }
+    })
+</script>
+
+<div class="row">
+    <div class="col-md-2">
+        <span style="color:#3c8dbc">
+            <i class="fa fa-list"></i>
+            <a href="@Url.Action("ListadoTVShow","TV")">Lista</a>
+        </span>
+
+    </div>
+</div>
+<br />
+<div class="panel panel-default">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-10">
+                <header>
+                    <h2>TV Show</h2>
+                </header>
+                <div class="form-group  row">
+                    <div class="col-md-3">
+                        <label>Rol</label>
+                    </div>
+                    <div class="col-md-3">
+                        <select name="rol" id="rol">
+                            <option value="">-Seleccionar-</option>
+                            @foreach (Rol item in ViewBag.rol)
+                            {
+                                if (Model.RowID > 0)
+                                {
+                                    if (Model.RolID == item.RowID)
+                                    {
+                                        <option selected value="@item.RowID">@item.Nombre</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@item.RowID">@item.Nombre</option>
+                                    }
+                                }
+                                else
+                                {
+                                    <option value="@item.RowID">@item.Nombre</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-1"><button id="GuardarG" onclick="GuardarEncabezado()" class="btn btn-success">Guardar</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.RowID > 0)
+{
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-md-10">
+                    <div class="">
+                        <form class="" id="form" name="form">
+                            <input type="hidden" name="rowid" id="rowid" value="0" />
+                            <div class="form-group  row">
+                                <div class="col-md-3">
+                                    <label>Duracion</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <input type="number" style="width:270px;text-align:center" id="duracion" name="duracion" required /><label>&emsp; Segundos</label>
+                                </div>
+                            </div>
+                            <div class="form-group  row">
+                                <div class="col-md-3">
+                                    <label>Secuencia</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <input type="number" style="width:270px;text-align:center" id="secuencia" name="secuencia" required />
+                                </div>
+                            </div>
+                            <div class="form-group  row">
+                                <div class="col-md-3">
+                                    <label>Tipo</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <select name="tipo" id="tipo" required class="form-control">
+                                        <option value="">-- Seleccionar --</option>
+                                        @foreach (Tipo item in ViewBag.Tipo)
+                                        {
+                                            <option value="@item.RowID">@item.Nombre</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group  row" id="div_url" style="display:none">
+                                <div class="col-md-3">
+                                    <label>URL</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="row" id="img">
+                                        <div class="col-md-8">
+                                            <input type="text" placeholder="URL" class="form-control" id="url_img" name="url_img" />
+                                            <input type="file" id="url_img_file" name="url_img_file" />
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button type="button" class="btn btn-primary" onclick="cargarIMG()">Cargar</button>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="videoL">
+                                        <div class="col-md-8">
+                                            <input type="text" required id="url_videoL" name="url_videoL" />
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button type="button" class="btn btn-primary" onclick="cargarVideoL()">Cargar</button>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="videoY">
+                                        <div class="col-md-8">
+                                            <label>https://www.youtube.com/embed/</label>
+                                            <input type="text" required id="url_videoY" name="url_videoY" />
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button type="button" class="btn btn-primary" onclick="cargarVideoY()">Cargar</button>
+                                        </div>
+                                    </div>
+                                    <div class="row" id="reporte">
+                                        <div class="col-md-8">
+                                            <input class="form-control" id="url_reporte" name="url_reporte" />
+
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button type="button" class="btn btn-primary" onclick="cargarReporte()">Cargar</button>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row ">
+                                <div class="col-md-6 col-md-offset-2" id="frameupload" style="display:none">
+                                    <img src="" style="width:500px;height:400px" id="img_reg" />
+                                    <iframe style="width:500px;height:400px" id="frame1" frameborder="0" allowfullscreen></iframe>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <button class="btn btn-success" type="button" onclick="guardar()">Guardar</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-md-12" id="tabla">
+                    @Html.Raw(ViewBag.tablaListado)
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+
+    function GuardarEncabezado()
+    {
+        if ($('#rol').val()=="") {
+            return;
+        }
+        $.ajax({
+            url:"GuardarEncabezadoTVShow",
+            data:{
+                rowid:@Model.RowID,
+                rol:$('#rol').val()
+            },
+            success:function(data)
+            {
+                Mensaje('success',data.mensaje)
+                location.href="../TV/RegistroTVShow?rowid="+data.rowid
+            },
+            error:function(err,data)
+            {
+                var a =JSON.parse(err.responseText)
+                Mensaje('error',a.mensaje)
+            }
+        })
+    }
+    function EliminarRegistro(rowid)
+    {
+        if (confirm("Desea eliminar el Registro")==false) {
+            return;
+        }
+        $.ajax({
+            url: "EliminarRegistroTVShow",
+            data: { rowid: rowid },
+            success: function (data)
+            {
+                Mensaje('success',"Eliminado correctamente")
+
+                TablaListado();
+
+            }
+        })
+    }
+    function CargarInfoRegistro(rowid)
+    {
+        if (confirm("Desea Editar El Registro") == false) {
+            return;
+        }
+        $.ajax({
+            url: "InfoRegistroTVShow",
+            data: { rowid: rowid },
+            success: function (data) {
+                $('#rowid').val(data.rowid)
+                $('#secuencia').val(data.secuencia)
+                $('#duracion').val(data.duracion)
+
+                $("#tipo").val(data.tipo).trigger("change");
+
+                if (data.nombre_tipo=="Imagen") {
+                    $('#url_img').val(data.url)
+                }
+                if (data.nombre_tipo == "Video LOCAL") {
+                    $('#url_videoL').val(data.url)
+                }
+                if (data.nombre_tipo == "Video YOUTUBE") {
+                    $('#url_videoY').val(data.url)
+                }
+                if (data.nombre_tipo == "Reporte") {
+
+                    $("#url_reporte").val(data.tipo_reporte).trigger("change");
+                }
+            }
+        })
+    }
+    function TablaListado()
+    {
+        $.ajax({
+            url: "TablaTVShow",
+            data:{
+                rowid:@Model.RowID
+                },
+            success: function (data)
+            {
+                $('#tabla').empty()//.append(data);
+                $('#tabla').append(data)//.append(data);
+            }
+        })
+    }
+    function guardar() {
+        var validator = $("#form").validate();
+        if (!validator.form()) {
+            return;
+        }
+
+        var formData = new FormData(document.getElementById("form"));
+        formData.append("rowid_encabezado",@Model.RowID);
+        $.ajax({
+            type: "post",
+            url: "GuardarTVShow",
+            contentType: false,
+            processData: false,
+            data: formData,
+            success: function (data) {
+
+                Mensaje('success',data)
+                TablaListado();
+                document.getElementById("form").reset();
+                $('#rowid').val(0);
+                $('#frameupload').hide();
+                $('#img_reg').hide();
+                $('#frame1').hide();
+                $('#img_reg').attr('src', "");
+                $('#frame1').attr('src', "");
+                $('#url_img').val('');
+                $("#tipo").val("").trigger("change");
+                $("#url_reporte").val("").trigger("change");
+                $('#url_video').val('')
+                $('#div_url').hide();
+            },
+            error: function (error) {
+                Mensaje('error',error.responseText)
+
+            }
+        })
+
+    }
+    function cargarReporte()
+    {
+        if ($('#url_reporte').val() == "") {
+            Mensaje('error',"Se debe seleccionar un reporte")
+            return;
+        }
+        $('#img_reg').hide();
+        $('#frame1').show();
+        $('#frameupload').fadeIn(3000);
+        $('#frame1').attr('src',$('#url_reporte option:selected').text());
+
+    }
+    function cargarIMG()
+    {
+        if ($('#url_img').val() == "") {
+            Mensaje('error',"Se agregar una Imagen")
+            return;
+        }
+        $('#img_reg').show();
+        $('#frame1').hide();
+        var url = $('#url_img').val()
+        $('#frameupload').fadeIn(3000);
+        try
+        {
+
+            $('#img_reg').attr('src', url);
+        }
+        catch(error)
+        {}
+
+    }
+    function cargarVideoL()
+    {
+        if ($('#url_videoL').val() == "") {
+            Mensaje('error',"Se debe seleccionar colocar una url Valida")
+            return;
+        }
+        $('#img_reg').hide();
+        $('#frame1').show();
+        $('#frameupload').fadeIn(3000);
+        $('#frame1').attr('src',"../Recursos/Video/"+ $('#url_videoL').val()+"?autoplay=1");
+
+    }
+    function cargarVideoY()
+    {
+        if ($('#url_videoY').val() == "") {
+            Mensaje('error',"Se debe seleccionar colocar una url Valida")
+            return;
+        }
+        $('#img_reg').hide();
+        $('#frame1').show();
+        $('#frameupload').fadeIn(3000);
+
+        $('#frame1').attr('src',"https://www.youtube.com/embed/"+ $('#url_videoY').val()+"?autoplay=1");
+
+    }
+    $(document).ready(function () {
+        $('select').select2({
+            required: true,
+            width: '100%'
+        });
+        $('#tipo').change(function () {
+            $('#frameupload').hide();
+            $('#img_reg').hide();
+            $('#frame1').hide();
+            $('#img_reg').attr('src', "");
+            $('#frame1').attr('src', "");
+            $('#div_url').show();
+            var valor = $('#tipo option:selected').text();
+            if (valor=="Imagen") {
+                $('#reporte').hide();
+                $('#videoL').hide();
+                $('#videoY').hide();
+                $('#img').show();
+            }
+            else if (valor == "Video LOCAL") {
+                $('#reporte').hide();
+                $('#videoL').show();
+                $('#videoY').hide();
+                $('#img').hide();
+            }
+            else if (valor == "Video YOUTUBE") {
+                $('#reporte').hide();
+                $('#videoL').hide();
+                $('#videoY').show();
+                $('#img').hide();
+            }
+            else if (valor == "Reporte") {
+                $('#reporte').show();
+                $('#videoL').hide();
+                $('#videoY').hide();
+                $('#img').hide();
+            }
+            else
+            {
+                $('#div_url').hide();
+            }
+        })
+    })
+    ModalProcesandoHiden();
+
+</script>

@@ -1,0 +1,153 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+
+    Layout = null;
+    int auto = 1;
+
+}
+
+<!--Tabla-->
+<div id="tablePedido">
+    <table id="tbl1" style="width: 100%; ">
+
+        <thead>
+            <tr>
+                <th style="width: 20px; text-align: center; vertical-align: middle;">N°</th>
+                <th width='20%' style=" text-align: center; vertical-align: middle;">Pedido</th>
+                <th width='20%' style=" text-align: center; vertical-align: middle;">Cliente</th>
+                <th width='10%' style=" text-align: center; vertical-align: middle;">Punto de envio</th>
+                <th width='10%' style=" text-align: center; vertical-align: middle;">Cantidad</th>
+                <th width='10%' style=" text-align: center; vertical-align: middle;">Fecha</th>
+                <th width='10%' style=" text-align: center; vertical-align: middle;">Fecha Entrega</th>
+            </tr>
+
+            <tr style=" background-color: #D6EAF8 ; ">
+                <td colspan="4" style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+                <td style="text-align: center; vertical-align: middle; border: 1px dotted black;"></td>
+                <td colspan="2" style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+            </tr>
+
+        </thead>
+
+        <tfoot>
+            <tr>
+                @for (int i = 1; i <= 7; i++)
+                {
+                    <td style="border-bottom: 1px solid; text-align: center; vertical-align: middle;"></td>
+                }
+            </tr>
+        </tfoot>
+
+        <tbody>
+            @foreach (GraficaDespacho y in ViewBag.GraficaMensual2)
+            {
+                <tr>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@auto</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@y.Pedido</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;" id="w">@y.Cliente</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;" id="w">@y.Punto</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@(y.CantPed != 0 ? String.Format("{0:#,#}", y.CantPed) : "0")</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@string.Format("{0:dd/MM/yy}", y.Fecha)</td>
+                    <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@string.Format("{0:dd/MM/yy}", y.FechaEntrega)</td>
+                </tr>
+
+                auto++;
+            }
+        </tbody>
+
+    </table>
+</div>
+
+<!--DataTable-->
+<script>
+
+    $('#tbl1 tfoot tr td').each(function () {
+        var title = $(this).text();
+        var title = $(this).text();
+        var width = 'width: 100%;';
+        var id = '';
+        $(this).html('<input type="text" style="' + width + '" ' + id + ' placeholder="Buscar ' + title + '" />');
+    });
+    var datatable = $('#tbl1').DataTable({
+        "footerCallback": function (row, data, start, end) {
+            var api = this.api(), data;
+
+            // Remove the formatting to get integer data for summation
+            var intVal = function (i) {
+                return typeof i === 'string' ?
+                    i.replace(/[\$,.%<div class="b"></div>]/g, '') * 1 :
+                    typeof i === 'number' ?
+                        i : 0;
+            };
+            /*Total over all pages*/
+            total4 = api
+                .column(4)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+
+            /*Total over this page*/
+            pageTotal4 = api
+                .column(4, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            //Validación
+
+            // Update Thead
+            this.api().context[0].aoHeader[1][0].cell.innerHTML = ('<strong>' + 'TOTAL:' + '</strong>');
+            this.api().context[0].aoHeader[1][4].cell.innerHTML = ('<strong>' + '' + KeyUp_FormatoModena(pageTotal4) + '</strong>');
+
+        },
+        "dom": 'lrtp',
+        "order": [[0, "asc"]],
+        'orderCellsTop': true,
+        'fixedHeader': true,
+        "searching": true,
+        "bFilter": true,
+        "language": {
+            "decimal": ",",
+            "thousands": ".",
+            "sProcessing": "Procesando...",
+            "sLengthMenu": "Mostrar _MENU_ registros",
+            "sZeroRecords": "No se encontraron resultados",
+            "sEmptyTable": "Ningún dato disponible en esta tabla",
+            "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+            "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+            "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+            "sInfoPostFix": "",
+            "sSearch": "Buscar:",
+            "sUrl": "",
+            "sInfoThousands": ",",
+            "sLoadingRecords": "Cargando...",
+            "oPaginate": {
+                "sFirst": "Primero",
+                "sLast": "Último",
+                "sNext": "Siguiente",
+                "sPrevious": "Anterior"
+            },
+            "oAria": {
+                "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+            }
+        },
+        "lengthMenu": [[10, 50, 100, -1], [10, 50, 100, "Todos"]],
+        "iDisplayLength": -1
+    });
+    datatable.columns().every(function () {
+        var that = this;
+        $('input', this.footer()).on('keyup change', function () {
+            if (that.search() !== this.value) {
+                that
+                    .search(this.value)
+                    .draw();
+            }
+        });
+    });
+
+</script>

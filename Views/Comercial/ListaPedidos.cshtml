@@ -1,0 +1,525 @@
+﻿
+@model List<BI_REYMON.Models.BI_REYMON.ListaPedidos>
+
+
+@{
+
+    ViewBag.Title = "Analisis de Pedidos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.rol = Session["rolUser"];
+
+}
+
+
+<style>
+    #myTable_wrapper {
+        overflow-y: hidden;
+        overflow-x: auto;
+    }
+</style>
+
+
+<!-- Modal -->
+<div class="modal fade" id="lista" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Busqueda Avanzada</h4>
+            </div>
+            <div class="modal-body">
+                <div class="panel panel-info">
+                    <div class="panel-heading"></div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Asesor:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <select id="asesor" name="asesor" style="width:100%" class="form-control js-example-basic-single">
+                                            <option value="">Seleccione...</option>
+
+
+                                            @foreach (var item in ViewBag.asesor)
+                                            {
+                                                <option value="@item.Id">@item.Label</option>
+
+                                            }
+
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            @foreach (BI_REYMON.Models.BI_REYMON.Rol D in ViewBag.Rol)
+                            {
+                                if (D.Nombre != "Clientes")
+                                {
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Mercaderista:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="mercaderista" name="mercaderista" style="width:100%" class="form-control js-example-basic-single select2">
+                                                    <option value="">Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Cliente:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <select id="cliente" name="cliente" style="width:100%" class="form-control js-example-basic-single select2">
+                                            <option value="0">Seleccione...</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4"></div>
+                                    <div class="col-md-8">
+                                        <select id="cambiar" name="cambiar" style="width:100%" class="form-control js-example-basic-single select2">
+                                            <option value="1">Fecha Creacion Pedidos</option>
+                                            <option value="2">Fecha Entrega Pedidos</option>
+                                            <option value="3">Fecha Despacho Pedidos</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Desde:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <input type="text" id="fecha" class="select2 form-control" style=" border-radius: 5px;" value="@DateTime.Now.ToString("yyyyMMdd")" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Hasta:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <input type="text" id="fecha1" class="select2 form-control" style=" border-radius: 5px;" value="@DateTime.Now.ToString("yyyyMMdd")" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Estado:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <select id="estado" tabindex="-1" style="width:100%" class="form-control select2">
+                                            <option value="">TODOS</option>
+                                            @foreach (BI_REYMON.Models.BI_REYMON.Estado item in ((List<BI_REYMON.Models.BI_REYMON.Estado>)ViewBag.estados).OrderBy(x => x.Nombre).ToList())
+
+
+                                            {
+                                                <option value="@item.Nombre">@item.Nombre</option>
+                                            }
+                                        </select>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Condicion Pago:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <select id="condicion" name="condicion" style="width:100%" class="form-control js-example-basic-single select2">
+                                            <option value="">Todos</option>
+                                            @foreach (BI_REYMON.Utilidades.Objeto item in ViewBag.condicion)
+                                            {
+                                                <option value="@item.Label">@item.Label</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Zona:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <select id="zona" name="zona" style="width:100%" class="form-control js-example-basic-single">
+                                            <option value="" selected>Seleccione...</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="modal-footer">
+                    &nbsp;&nbsp; <input class="c btn btn-primary" id="filtro" style="float:right;" type="button" value="Generar consulta" onclick=" filtro()" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Encabezado -->
+<div class="row">
+    <div class="col-xs-6 col-md-4" style="margin-top:10px"></div>
+    <div class="col-xs-6 col-sm-6 col-md-8" style="padding-right:0px; padding-left:0px;">
+        <div class="col-md-3" style="padding: 0;float: right;width: 214px;">
+            <div style="float:right;">
+                <button class="btnTitlee" style="vertical-align:middle">
+                    <span class="Titlee">BI&nbsp;</span>
+                    <span class="Titlee2"></span>
+                </button>
+            </div>
+        </div>
+        <a id="Exportar" onclick="tableToExcel()" style="float:right;margin-top: 8px;margin-right:8px;" class="btn btn-sm btn-success">Exportar</a>
+        <h3 id="Espacios" style="float:right;">&nbsp;&nbsp;</h3>
+        <h3 id="Espacios" style="float:right;">&nbsp;&nbsp;</h3>
+        <h3 type="button" id="mod" class="btn btn-info btn-sm " style="float:right;margin-top: 8px;" data-toggle="modal" data-target="#lista">Busqueda Avanzada</h3>
+        <br>
+        <br>
+        <br>
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <hr style="margin-top:5px" />
+    </div>
+</div>
+
+
+<!-- Table -->
+<div class="row">
+    <section class="widget">
+        <div class="col-lg-12" id="Detalle">
+            <div>
+                @Html.Raw(ViewBag.lista)
+            </div>
+        </div>
+    </section>
+</div>
+
+
+<!-- para enviar los datos y poder visualizalo en el index-->
+<form class="" id="form">
+
+    <input type="hidden" value="Analisis Pedidos" name="nombre" />
+    <input type="hidden" value="@DateTime.Now.ToString("hh:mm:ss")" name="hora" />
+    <input type="hidden" value="@DateTime.Now.ToString("dd/MM/yyyy")" name="fecha" />
+
+</form>
+
+
+@{
+
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (BI_REYMON.Models.BI_REYMON.Menu item in ViewBag.me)
+
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+
+}
+
+
+@section Scripts{
+
+    <script>
+
+        if (screen.width <= 1000) {
+            $("#Espacios").hide();
+
+        }
+        $(document).ready(function () {
+            var fe = $("#ed").val();
+            document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+        })
+        $("#cambiar").on('change', function () {
+            var i = $("#cambiar").val();
+            $("#r").val(i);
+        });
+        $(document).ready(function () {
+            $('select').select2({
+                required: true
+            });
+
+            $('#filtro').on('click', function () {
+                $('#lista').modal('hide');
+            });
+
+            $('#filtro').on('click', function () {
+                $('#respuesta').toggle('slow');
+            });
+
+            $('#fecha1 , #fecha').datepicker({
+                format: "yyyymmdd",
+                autoclose: true
+            });
+        });
+
+        //Cargar Selects
+        $(document).ready(function () {
+            Cargarzona("");
+            CargarMercaderista("", "");
+            CargarCliente("", "");
+            $("#asesor").on('change', function () {
+                if ($(this).val() == "") {
+                    Cargarzona("");
+                    CargarMercaderista("", "");
+                    CargarCliente("", $(this).val());
+
+                }
+                else {
+                    if ($('#zona').val() == "" && $('#asesor').val() != "") {
+                        Cargarzona($(this).val());
+                        CargarMercaderista("", $(this).val());
+                        CargarCliente("", $(this).val());
+                    } else {
+                        //Carga Merca Y Cliente
+                        CargarMercaderista("", $(this).val());
+                        CargarCliente("", $(this).val());
+                    }
+                }
+            })
+            $("#zona").on('change', function () {
+
+                if ($(this).val() == "") {
+                    CargarMercaderista("", "");
+                    CargarCliente("", $(this).val());
+
+                }
+                else {
+                    //No vacio y vacio
+                    if ($('#zona').val() != "" && $('#asesor').val() == "") {
+                        CargarAsesor("", null, $(this).val());
+                    } else {
+
+                    }
+                }
+            })
+        });
+
+        //Funciones para cargar los selects
+        function Cargarcondicion() {
+            ModalProcesandoShow();
+            $.ajax({
+                url: "pedidos",
+                asyn: false,
+                success: function (data) {
+                    $('#condicion').empty();
+                    $('#condicion').append(data);
+                    ModalProcesandoHiden();
+                },
+                error: function (error) {
+                    Mensaje('error', 'Error al Cargar Registros De Condiciones')
+                    ModalProcesandoHiden();
+                }
+            });
+        }
+        function CargarAsesor(ida, rol, idusu) {
+            ModalProcesandoShow();
+            $.ajax({
+                url: "SelectVen",
+                data: { ida: ida, rol: rol, idusu: idusu },
+                success: function (data) {
+                    $('#asesor').empty();
+                    $('#asesor').append(data);
+                    ModalProcesandoHiden();
+                },
+                error: function (error) {
+                    Mensaje('error', 'Error al Cargar Registros De Asesores')
+                    ModalProcesandoHiden();
+                }
+            })
+        }
+        function Cargarzona(id) {
+            ModalProcesandoShow();
+            $.ajax({
+                url: "Selectzon",
+                data: { id: id },
+                success: function (data) {
+                    $('#zona').empty();
+                    $('#zona').append(data);
+                    ModalProcesandoHiden();
+                },
+                error: function (error) {
+                    Mensaje('error', 'Error al Cargar Registros De Zonas')
+                    ModalProcesandoHiden();
+                }
+            })
+        }
+        function CargarMercaderista(idzona, idvendedor) {
+            ModalProcesandoShow();
+            $.ajax({
+                url: "SelectMerca",
+                data: { idzona: idzona, idvendedor: idvendedor },
+                success: function (data) {
+                    $('#mercaderista').empty();
+                    $('#mercaderista').append(data);
+                    ModalProcesandoHiden();
+                },
+                error: function (error) {
+                    Mensaje('error', 'Error al Cargar Registros De Mercaderistas')
+                    ModalProcesandoHiden();
+                }
+            })
+        }
+        function CargarCliente(idzona, idasesor) {
+            ModalProcesandoShow();
+            $.ajax({
+                url: "SelectCliente",
+                data: { idzona: idzona, idasesor: idasesor },
+                success: function (data) {
+                    $('#cliente').empty();
+                    $('#cliente').append(data);
+                    ModalProcesandoHiden();
+                },
+                error: function (error) {
+                    Mensaje('error', 'Error al Cargar Los Registros De Cliente')
+                    ModalProcesandoHiden();
+                }
+            })
+        }
+        function filtro() {
+            ModalProcesandoShow();
+
+            // Obtener valores de las fechas
+            var fechaIn = $('#fecha').val();
+            var fechaFn = $('#fecha1').val();
+
+            // Validar que las fechas estén proporcionadas
+            if (!fechaIn || !fechaFn) {
+                Mensaje('error', 'Las fechas de inicio y fin son obligatorias.')
+                ModalProcesandoHiden();
+                return;
+            }
+
+            // Validar que la fecha de inicio no sea mayor que la fecha final
+            if (fechaIn > fechaFn) {
+                Mensaje('error', 'La fecha de inicio no puede ser mayor que la fecha final.');
+                ModalProcesandoHiden();
+                return;
+            }
+
+            $.ajax({
+                url: "FiltroPedidos",
+                data: {
+                    asesor: $('#asesor').val(),
+                    mercaderista: $('#mercaderista').val(),
+                    cliente: $('#cliente').val(),
+                    fechaIn: fechaIn,
+                    fechaFn: fechaFn,
+                    estado: $('#estado').val(),
+                    cambiar: $('#cambiar').val(),
+                    condicion: $('#condicion').val(),
+                    zona: $('#zona').val(),
+                    rol: $('#rolid').val(),
+                },
+                success: function (data) {
+                    $('#Detalle').empty();
+                    $('#Detalle').append(data.dataDetalle);
+                    ModalProcesandoHiden();
+                },
+                error: function (error) {
+                    Mensaje('error', 'Error al Cargar Registros De Los Filtros')
+                    ModalProcesandoHiden();
+                }
+            });
+
+        }
+        function LoadModalOP(pedido, id) {
+            ModalProcesandoShow();
+            $.ajax({
+                url: "ListaPedidosModalPVC",
+                data: {
+                    pedido: pedido,
+                    id: id
+                },
+                success: function (data) {
+                    $('#contentModal').empty();
+                    $('#contentModal').html(data);
+                    $("#myModal").modal('show');
+                    ModalProcesandoHiden();
+                },
+                error: function (data) {
+                    Mensaje('error', 'Error Cargar Registros del Modal');
+                    ModalProcesandoHiden();
+                }
+            })
+        }
+        function LoadModalOP2(id,referencia) {
+            ModalProcesandoShow();
+            $.ajax({
+                url: "ListaPedidosModalPVC2",
+                data: {
+                    rowPed: id,
+                    refe: referencia
+                },
+                success: function (data) {
+                    $('#contentModal2').empty();
+                    $('#contentModal2').html(data);
+                    $("#myModal2").modal('show');
+                    ModalProcesandoHiden();
+                },
+                error: function (data) {
+                    Mensaje('error', 'Error Cargar Registros del Modal #2');
+                    ModalProcesandoHiden();
+                }
+            })
+        }
+
+
+        //Exportar
+        $("#Exportar").click(function () {
+            var NombreArchivo = "Reymon" + moment().format('DD-MM-YYYY');
+            var blobURL = tableToExcel('myTable', 'ListaPedidos');
+            $(this).attr('download', NombreArchivo + '.xls')
+            $(this).attr('href', blobURL);
+            ModalProcesandoHiden();
+
+        });
+
+    </script>
+
+    <script>ModalProcesandoHiden();</script>
+}
+

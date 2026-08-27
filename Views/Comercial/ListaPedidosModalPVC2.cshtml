@@ -1,0 +1,190 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+
+    ViewBag.Title = "ListaPedidosModalPVC";
+    Layout = null;
+
+}
+
+
+<div class="modal-header">
+    <button type="button" id="closemodal" class="close" aria-label="Close" onclick="cerrarModal()"><span aria-hidden="true">&times;</span></button>
+    <h3 class="modal-title">Backorder</h3>
+    <a id="Exportar3" onclick="tableToExcel3()" style="float:right;margin-top: 8px;margin-right:8px;" class="btn btn-sm btn-success">Exportar</a>
+</div>
+
+
+
+<div class="modal-body" style="overflow-y:hidden;overflow-x:auto;">
+    <div id="a" style="overflow-y:hidden;overflow-x:auto;">
+
+        <table class="table table-bordered table-responsive display" style="width:100%" id="tableModalPVC3">
+
+            <thead style="width:100%" id="mythead">
+                <tr id="t">
+                    <td id="t2" align="center"><strong>REFERENCIA </strong></td>
+                    <td id="t2" align="center"><strong>TALLA</strong></td>
+                    <td id="t2" align="center"><strong>COLOR</strong></td>
+                    <td id="t2" align="center"><strong>EMPAQUE</strong></td>
+                    <td id="t2" align="center"><strong>CANT_PED</strong></td>
+                    <td id="t2" align="center"><strong>CANT_FAC</strong></td>
+                </tr>
+            </thead>
+
+            <tbody id="mybody">
+
+                @foreach (Sp_DetallePedidoXRefY_Result item in ViewBag.ModalPVC2)
+                {
+
+                    <tr>
+
+                        <td align="center">@item.Referencia</td>
+                        <td align="center">@item.Talla</td>
+                        <td align="center">@item.Color</td>
+                        <td align="center">@item.Empaque</td>
+                        <td align="center">@item.CantPed</td>
+                        <td align="center">@item.CantFac</td>
+
+                    </tr>
+
+                }
+
+            </tbody>
+
+            <tfoot id="myfoot">
+                <tr id="t">
+                    <td id="t2" align="center" colspan="4"><strong>TOTAL</strong></td>
+                    <td id="t2" align="center"><strong>@String.Format("{0:###,0.}", ViewBag.CantPedModal2)</strong></td>
+                    <td id="t2" align="center"><strong>@String.Format("{0:###,0.}", ViewBag.CantFacModal2)</strong></td>
+                </tr>
+            </tfoot>
+
+        </table>
+
+    </div>
+</div>
+
+
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (Menu item in ViewBag.me)
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+}
+
+
+<script>
+
+    var tableToExcel3 = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+
+            var header = $("#tableModalPVC3").find("tr");
+            tab_text += "<tr bgcolor='#87AFC6'>" + header[0].innerHTML + "</tr>";
+
+            var rows = $("#tableModalPVC3 tbody tr");
+            for (j = 0; j < rows.length; j++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+            }
+
+            var rows = $("#tableModalPVC3 tfoot tr");
+            for (j = 0; j < rows.length; j++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+            }
+
+            tab_text = tab_text + "</table>";
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    })()
+    $("#Exportar3").click(function () {
+        ModalProcesandoShow();
+        var NombreArchivo = "Reymon Backorder" + moment().format('DD-MM-YYYY');
+        var blobURL = tableToExcel3('tableModalPVC3', 'ListaPedidos');
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+
+    });
+
+    function cerrarModal() {
+        $('#myModal2').modal('hide');
+    }
+    $(document).ready(function () {
+        // Cerrar ambos modales al hacer clic fuera de ellos
+        $(document).on('click', function (e) {
+            if ($(e.target).hasClass('modal')) {
+                $('#myModal, #myModal2').modal('hide');
+            }
+        });
+    });
+
+
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+    })
+    $(document).ready(function () {
+
+        $('#tableModalPVC2').DataTable({
+            "dom": 'rtpl',
+            "searching": false,
+            "language": {
+                "sLengthMenu": "Mostrar _MENU_ registros",
+                "zeroRecords": "Nada encontrado - lo  sentimos",
+                "info": "Mostrando pagina _PAGE_ de _PAGES_",
+                "infoEmpty": "No hay registros disponibles",
+                "infoFiltered": "(Filtrado de _MAX_ total registros)",
+                sLoadingRecords: '<span style="width:100%;"><img src="http://www.snacklocal.com/images/ajaxload.gif"></span>',
+                "search": "Buscar: ",
+                sLoadingRecords: "Cargando",
+                paginate: {
+                    first: "Primero",
+                    previous: "Anterior",
+                    next: "Siguiente",
+                    last: "Ultimo"
+                },
+            },
+            "lengthMenu": [[10, 50, 100, -1], [10, 50, 100, "Todos"]],
+            "iDisplayLength": -1
+        });
+    })
+
+</script>
+
+
+<script>
+    ModalProcesandoHiden();
+</script>

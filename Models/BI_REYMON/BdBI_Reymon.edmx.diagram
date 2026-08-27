@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="f927ac43134c4da58f78ab8cc07394db" Name="Diagram1">
+        <EntityTypeShape EntityType="BI_REYMONModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.DespachoDia" Width="1.5" PointX="8.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.OnTime" Width="1.5" PointX="10.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Recaudo_Zona" Width="1.5" PointX="2.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Agrupacion" Width="1.5" PointX="0.75" PointY="12.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Coleccion" Width="1.5" PointX="5.75" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Correos" Width="1.5" PointX="11" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.DetalleTVShow" Width="1.5" PointX="8.25" PointY="13.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.EncabezadoTVShow" Width="1.5" PointX="6" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.EnvioMail" Width="1.5" PointX="10.75" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Estado" Width="1.5" PointX="3" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.LogEstadoEnvioCorreos" Width="1.5" PointX="7.75" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Parametro" Width="1.5" PointX="12.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.PlantillasCliente" Width="1.5" PointX="8.75" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Tercero" Width="1.5" PointX="5.25" PointY="14" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Tipo" Width="1.5" PointX="3" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Menu" Width="1.5" PointX="5.25" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Rol" Width="1.5" PointX="3.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.RolMenu" Width="1.5" PointX="7.5" PointY="22.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Usuario" Width="1.5" PointX="6" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.InventarioMensual" Width="1.5" PointX="12.75" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.KpiCompras" Width="1.5" PointX="13.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.ListaPedidos" Width="1.5" PointX="14.75" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.ProyeccionTienda" Width="1.5" PointX="10.75" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.ProyeccionWeb" Width="1.5" PointX="12.75" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.PuntosDeEnvio" Width="1.5" PointX="14.75" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.RecaudoCartera" Width="1.5" PointX="16.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.SKU" Width="1.5" PointX="16.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.TransConsignacion" Width="1.5" PointX="16.75" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.VentasAsesor" Width="1.5" PointX="0.75" PointY="19.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.VentasMesZonas" Width="1.5" PointX="18.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.VentasTienda" Width="1.5" PointX="7.75" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.VentasTotales" Width="1.5" PointX="18.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Documentos" Width="1.5" PointX="9.75" PointY="20.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.VentasWeb" Width="1.5" PointX="18.75" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Compara_Ref" Width="1.5" PointX="18.75" PointY="17.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.GraficaDespacho" Width="1.5" PointX="16.75" PointY="20.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.InfoCliente" Width="1.5" PointX="18.75" PointY="20.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Presupuesto" Width="1.5" PointX="20.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Top_Ventas" Width="1.5" PointX="20.75" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.VentasAno" Width="1.5" PointX="20.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.VentasPuntos" Width="1.5" PointX="20.75" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Act_ListaPedidos" Width="1.5" PointX="11.75" PointY="22.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Act_PuntosDeEnvio" Width="1.5" PointX="20.75" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Act_SeguimientoOp" Width="1.5" PointX="22.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Act_SKU" Width="1.5" PointX="22.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Act_TransConsignacion" Width="1.5" PointX="22.75" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Act_VentasMesZonas" Width="1.5" PointX="22.75" PointY="20.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Gen_Facturas" Width="1.5" PointX="0.75" PointY="25.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Gen_Ped_Fac" Width="1.5" PointX="16.75" PointY="25.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Gen_Pedidos" Width="1.5" PointX="22.75" PointY="25.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Gen_PuntosTienda" Width="1.5" PointX="24.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Inf_CarteraCiente" Width="1.5" PointX="24.75" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Inf_OP_TEP" Width="1.5" PointX="7.75" PointY="26.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Inf_OP_Transito" Width="1.5" PointX="24.75" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Inf_PedidosContado" Width="1.5" PointX="24.75" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.Inf_PuntosEnvioCompacto" Width="1.5" PointX="24.75" PointY="22.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BI_REYMONModel.vw_OP_SKU" Width="1.5" PointX="2.75" PointY="27.25" IsExpanded="true" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Estado__Agrupaci__37703C52" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK_Tipo_Agrupacion" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.fk_Plantilla" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__DetalleTV__Encab__2CF2ADDF" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__DetalleTV__TipoI__2DE6D218" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Encabezad__RolID__39E294A9" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Tercero__Afiliad__1332DBDC" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Tercero__Afiliad__14270015" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Tercero__Afiliad__2180FB33" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Tercero__Afiliad__22751F6C" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Tercero__Afiliad__3864608B" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Tercero__Afiliad__395884C4" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Tercero__TipoID__151B244E" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Tercero__TipoID__160F4887" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Tercero__TipoID__236943A5" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Tercero__TipoID__245D67DE" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Tercero__TipoID__3A4CA8FD" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Tercero__TipoID__3B40CD36" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK_Menu_Tipo" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__RolMenu__MenuID__6BE40491" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__RolMenu__MenuID__6CD828CA" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__RolMenu__RolID__6DCC4D03" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__RolMenu__RolID__6EC0713C" ManuallyRouted="false" />
+        <AssociationConnector Association="BI_REYMONModel.FK__Usuario__RolID__6FB49575" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

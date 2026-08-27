@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="bf31ef2bbc854116935d48633ca7f73c" Name="Diagram1">
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.EmcabezadoDevl" Width="1.5" PointX="0.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.DocERP" Width="1.5" PointX="3" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.erp_items_extenciones" Width="1.5" PointX="8.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.ListaPrecio" Width="1.5" PointX="5.75" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.PedidoVenta" Width="1.5" PointX="10.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.Precio" Width="1.5" PointX="8" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.Etiquetas" Width="1.5" PointX="3.75" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.EtiquetasCliente" Width="1.5" PointX="11" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.Opcion" Width="1.5" PointX="0.75" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.PerfilEtiqueta" Width="1.5" PointX="6" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.DocERPLista" Width="1.5" PointX="12.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.Lista_De_Devoluciones_Etiquetado" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.movPendiente" Width="1.5" PointX="13.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.PV_Alista_movPendiente" Width="1.5" PointX="5.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.PV_DocERPLista" Width="1.5" PointX="7.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DB_A168DA_wmsreymonModel.Referencias" Width="1.5" PointX="9.75" PointY="13.75" IsExpanded="true" />
+        <AssociationConnector Association="DB_A168DA_wmsreymonModel.FK__DocERP__FK_SubTI__07C12930" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_A168DA_wmsreymonModel.FK__DocERP__FK_SubTI__08B54D69" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_A168DA_wmsreymonModel.FK__DocERP__FK_TIpoD__09A971A2" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_A168DA_wmsreymonModel.FK__DocERP__Moneda__0C85DE4D" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_A168DA_wmsreymonModel.FK__Etiquetas__FK_It__76B698BF" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_A168DA_wmsreymonModel.FK__Precio__ListaPre__6A30C649" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_A168DA_wmsreymonModel.FK__PerfilEti__FKEti__43D61337" ManuallyRouted="false" />
+        <AssociationConnector Association="DB_A168DA_wmsreymonModel.FK__PerfilEti__FKTip__44CA3770" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

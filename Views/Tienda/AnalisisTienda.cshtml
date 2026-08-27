@@ -1,0 +1,425 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    ViewBag.Title = "Analisis Tienda";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    ViewBag.usuario = Session["curUser"];
+    string a = "";
+}
+
+<style>
+    body {
+        padding: 0 !important;
+    }
+
+    * {
+        text-transform: capitalize !important;
+    }
+
+    .content-wrapper, .right-side {
+        background-color: white;
+    }
+</style>
+
+<!--Estilos Graficos Pie Chart-->
+<style>
+    @@property --p {
+        syntax: '<number>';
+        inherits: true;
+        initial-value: 0;
+    }
+
+    .pie {
+        --p: 20;
+        --b: 22px;
+        --c: darkred;
+        --w: 150px;
+        width: var(--w);
+        aspect-ratio: 1;
+        position: relative;
+        display: inline-grid;
+        margin: 5px;
+        place-content: center;
+        font-size: 25px;
+        font-weight: bold;
+        font-family: sans-serif;
+    }
+
+        .pie:before,
+        .pie:after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .pie:before {
+            inset: 0;
+            background: radial-gradient(farthest-side,var(--c) 98%,#0000) top/var(--b) var(--b) no-repeat, conic-gradient(var(--c) calc(var(--p)*1%),#0000 0);
+            -webkit-mask: radial-gradient(farthest-side,#0000 calc(99% - var(--b)),#000 calc(100% - var(--b)));
+            mask: radial-gradient(farthest-side,#0000 calc(99% - var(--b)),#000 calc(100% - var(--b)));
+        }
+
+        .pie:after {
+            inset: calc(50% - var(--b)/2);
+            background: var(--c);
+            transform: rotate(calc(var(--p)*3.6deg)) translateY(calc(50% - var(--w)/2));
+        }
+
+    .animate {
+        animation: p 1s .5s both;
+    }
+
+    .no-round:before {
+        background-size: 0 0,auto;
+    }
+
+    .no-round:after {
+        content: none;
+    }
+
+    @@keyframes p {
+        from {
+            --p: 0
+        }
+    }
+</style>
+
+<style>
+
+    #Encabezado {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+</style>
+
+<!--Content-->
+<div class="row">
+
+    <div class="col-xs-4 col-md-6">
+        <h4 id="desdehasta" class="texto" style="font-size: 20px ; float:left; font-weight:600; color:#386285;">
+            @ViewBag.Fecha
+        </h4>
+    </div>
+
+    <div class="col-xs-8 col-sm-6 col-md-6">
+
+        <!--Titulo BI-->
+        <div class="col-md-3" style="padding: 0;float: right;width: 214px;">
+            <div style="float:right;">
+                <button class="btnTitlee2" style="vertical-align:middle">
+                    <span class="TitleePeq">BI&nbsp;</span>
+                    <span class="Titlee2Peq"></span>
+                </button>
+            </div>
+        </div>
+
+        <!--Button Modal-->
+        <h3 type="button" id="mod" class="btn btn-info btn-sm " style="float:right;margin-top: 8px;" data-toggle="modal" data-target="#lista">Busqueda Avanzada</h3>
+
+    </div>
+
+    <div class="col-xs-12 col-sm-12 col-md-12"><hr style="margin-top:5px" /></div>
+</div>
+
+<!--Graficos Circulares-->
+@*<div class="row" style="margin-bottom: 50px;">*@
+@*<div class="center" style="margin: 0 auto; width: fit-content; ">*@
+
+<div id="Encabezado" @*style="overflow-y: hidden; overflow-x: auto"*@>
+    @Html.Raw(ViewBag.Grafica1)
+</div>
+
+@*</div>*@
+@*</div>*@
+
+<div class="col-xs-12 col-sm-12 col-md-12"><hr style="margin-top:5px" /></div>
+
+
+<!--Graficos Lineas-->
+<div class="row" style="margin-bottom: 50px;">
+    <div class="center" style="margin: 0 auto; width: fit-content; ">
+
+        <!--Grafico Lineal HOMBRE-->
+        <div class="col-md-4 col-sm-12 col-xs-12 col-md-offset-3" style="margin-bottom: 15px; height: 250px; width: 400px; padding: 5px; margin: 12px ">
+            <div style="border:2px solid #E7E7E7">
+                <div style="text-align:center; background-color:#EBEBEB">
+                    <strong>
+                        <span class="texto1" style="font-size: 15px !important; color: #203862; font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 600; ">
+                            <i class="fa fa-mars" aria-hidden="true"></i> Hombre
+                        </span>
+                    </strong>
+                </div>
+
+                <div id="GraficLineal1">
+                    @Html.Raw(ViewBag.GraficaLinea1)
+                </div>
+
+            </div>
+        </div>
+
+        <!--Grafico Lineal MUJER-->
+        <div class="col-md-4 col-sm-12 col-xs-12 col-md-offset-3" style="margin-bottom: 15px; height: 250px; width: 400px; padding: 5px; margin: 12px ">
+            <div style="border:2px solid #E7E7E7">
+                <div style="text-align:center; background-color:#EBEBEB">
+                    <strong>
+                        <span class="texto1" style="font-size: 15px !important; color: #FF0066; font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 600;">
+                            <i class="fa fa-venus" aria-hidden="true"></i> Mujer
+                        </span>
+                    </strong>
+                </div>
+
+                <div id="GraficLineal2">
+                    @Html.Raw(ViewBag.GraficaLinea2)
+                </div>
+
+            </div>
+        </div>
+
+        <!--Grafico Lineal NIÑO-->
+        <div class="col-md-4 col-sm-12 col-xs-12 col-md-offset-3" style="margin-bottom: 15px; height: 250px; width: 400px; padding: 5px; margin: 12px ">
+            <div style="border:2px solid #E7E7E7">
+                <div style="text-align:center; background-color:#EBEBEB">
+                    <strong>
+                        <span class="texto1" style="font-size: 15px !important; color: #4472C4; font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 600;">
+                            <i class="fa fa-mars" aria-hidden="true"></i> Niño
+                        </span>
+                    </strong>
+                </div>
+
+                <div id="GraficLineal3">
+                    @Html.Raw(ViewBag.GraficaLinea3)
+                </div>
+
+            </div>
+        </div>
+
+        <!--Grafico Lineal NIÑA-->
+        <div class="col-md-4 col-sm-12 col-xs-12 col-md-offset-3" style="margin-bottom: 15px; height: 250px; width: 400px; padding: 5px; margin: 12px ">
+            <div style="border:2px solid #E7E7E7">
+                <div style="text-align:center; background-color:#EBEBEB">
+                    <strong>
+                        <span class="texto1" style="font-size: 15px !important; color: #FF99CC; font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif; font-weight: 600;">
+                            <i class="fa fa-venus" aria-hidden="true"></i> Niña
+                        </span>
+                    </strong>
+                </div>
+
+                <div id="GraficLineal4">
+                    @Html.Raw(ViewBag.GraficaLinea4)
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!--Ultimas Graficas-->
+<div class="row" style="margin-bottom: 50px;">
+    <div class="center" style="margin: 0 auto; width: fit-content; ">
+        <div id="GraficTotal">
+            @Html.Raw(ViewBag.GraficaVentasTotales)
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="lista" role="dialog">
+    <div class="modal-dialog modal-lg">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Busqueda Avanzada</h4>
+            </div>
+            <div class="modal-body">
+                <div class="container" style="width:100%;">
+                    <div class="panel-group">
+                        <!--Zona-->
+                        <div class="panel panel-info">
+                            <div class="panel-heading">Zona</div>
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>CO:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="puntoVenta" name="puntoVenta" style="width:100%" class="form-control js-example-basic-single">
+                                                    <option value="">Seleccione...</option>
+                                                    @foreach (var item in ViewBag.pv)
+                                                    {
+                                                        if (item == ViewBag.Centro)
+                                                        {
+                                                            a = "Selected";
+                                                        }
+                                                        else
+                                                        {
+                                                            a = "";
+                                                        }
+                                                        <option value="@item" @a>@item</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--Referencia-->
+                        <div class="panel panel-info">
+                            <div class="panel-heading">REFERENCIA</div>
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Linea:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="linea" tabindex="-1" style="width:100%" class="select2 form-control">
+                                                    <option value="" selected>Seleccionar..</option>
+                                                    @foreach (var item in ViewBag.Linea)
+                                                    {
+                                                        <option value="@item.Linea">@item.Linea</option>
+                                                    }
+                                                </select>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--Fechas-->
+                        <div class="row" style="margin:10px;">
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Inicial:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <input type="text" id="mesini" style=" border-radius: 5px;" class="form-control" value="@ViewBag.fechainicio" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Final:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <input type="text" id="mesfin" style=" border-radius: 5px;" class="form-control" value="@ViewBag.fechafinal" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                &nbsp;&nbsp; <input class="c btn btn-primary" id="filtro" style="float:right;" type="button" value="Generar consulta" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Fecha De Modificacion -->
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (Menu item in ViewBag.me)
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+}
+
+<script>
+
+    /*Estilos Select*/
+    $('select').select2({
+        required: true
+    });
+
+    /*Fecha De Modificacion*/
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+    })
+
+    $('#mesini , #mesfin').datepicker({
+        format: "yyyymm",
+        startView: 1,
+        minViewMode: 1,
+        maxViewMode: 2,
+        autoclose: true
+    });
+
+    /*Button Filtro*/
+    $("#filtro").on('click', function () {
+
+        ModalProcesandoShow();
+
+        $.ajax({
+            url: "BuscarAnalisisTienda",
+            data: {
+                puntoVenta: $('#puntoVenta').val(),
+                fechainicial: $('#mesini').val(),
+                fechafinal: $('#mesfin').val(),
+                linea: $('#linea').val(),
+            },
+            type: "POST",
+            success: function (Respuesta) {
+                ModalProcesandoHiden();
+                $("#desdehasta").empty()
+                $("#Encabezado").empty()
+                $("#GraficLineal1").empty()
+                $("#GraficLineal2").empty()
+                $("#GraficLineal3").empty()
+                $("#GraficLineal4").empty()
+                $("#GraficTotal").empty()
+
+                $("#desdehasta").append(Respuesta.Fechas)
+                $("#Encabezado").append(Respuesta.dataDetalle)
+                $("#GraficLineal1").append(Respuesta.GraficLinea1)
+                $("#GraficLineal2").append(Respuesta.GraficLinea2)
+                $("#GraficLineal3").append(Respuesta.GraficLinea3)
+                $("#GraficLineal4").append(Respuesta.GraficLinea4)
+                $("#GraficTotal").append(Respuesta.GraficTotal)
+                $('#lista').modal('hide')
+            },
+            error: function (error) {
+                ModalProcesandoHiden();
+                alert("Error al Cargar Registros");
+            }
+        });
+    })
+
+    ModalProcesandoHiden();
+</script>

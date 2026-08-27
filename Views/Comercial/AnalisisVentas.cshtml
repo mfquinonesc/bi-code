@@ -1,0 +1,490 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@{
+    ViewBag.Title = "Analisis de Ventas";
+    ViewBag.usuario = Session["curUser"];
+    string Fechainicio = DateTime.Now.ToString("yyyy") + "01";
+}
+<!-- Modal Busqueda Avanzada -->
+<div class="modal fade" id="lista" role="dialog">
+    <div class="modal-dialog modal-lg">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <!--Tittle Modal-->
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Busqueda Avanzada</h4>
+            </div>
+            <!--Content Modal-->
+            <div class="modal-body">
+                <div class="container" style="width:100%;">
+                    <div class="panel-group">
+
+                        <!--CLIENTES-->
+                        <div class="panel panel-info">
+                            <div class="panel-heading">CLIENTE</div>
+                            <div class="panel-body">
+                                <!--Grupo1-->
+                                <div class="row">
+                                    <!--Asesor-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Asesor:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="asesor" name="asesor" style="width:100%" class="form-control js-example-basic-single">
+                                                    <option value="">Seleccione...</option>
+                                                    @foreach (var item in ViewBag.asesor)
+                                                    {
+                                                        if (ViewBag.usuario.RolID == 9)
+                                                        {
+
+                                                            string nombre = "";
+                                                            if (item.Id == Convert.ToString(ViewBag.usuario.Identificacion))
+                                                            {
+                                                                nombre = item.Label;
+                                                                <option value=@ViewBag.usuario.Identificacion selected>@nombre </option>
+                                                            }
+
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value="@item.Id">@item.Label</option>
+                                                        }
+
+                                                    }
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--Zona-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Zona:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="zona" name="zona" style="width:100%" class="form-control js-example-basic-single">
+                                                    <option value="" selected>Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--Mercaderistas-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Mercaderista:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="mercaderista" name="mercaderista" style="width:100%" class="form-control js-example-basic-single">
+                                                    <option value="">Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--Grupo2-->
+                                <div class="row">
+                                    <!--Cliente-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Cliente:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="cliente" name="cliente" style="width:100%" class="form-control js-example-basic-single">
+                                                    <option value="0" selected>Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--Sucursal-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Sucursal:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="sucursal" name="sucursal" style="width:100%" class="form-control js-example-basic-single" disabled>
+                                                    <option value="">Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--Punto De Envio-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Punto Envio:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="punto" tabindex="-1" style="width:100%" class="form-control" disabled>
+                                                    <option value="">Seleccione...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--REFERENCIAS-->
+                        <div class="panel panel-info">
+                            <div class="panel-heading">REFERENCIA</div>
+                            <div class="panel-body">
+                                <!--Grupo1-->
+                                <div class="row">
+                                    <!--Referencia-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Referencia:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="referencia" name="referencia" style="width:100%" class="form-control select2" multiple>
+                                                    <option value="">Seleccionar..</option>
+                                                    @foreach (var item in ViewBag.Referencias)
+                                                    {
+                                                        <option value="@item.Id">@item.Id</option>
+                                                    }
+                                                </select>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--Sucursal-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Linea:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="linea" tabindex="-1" style="width:100%" class="select2 form-control">
+                                                    <option value="" selected>Seleccionar..</option>
+
+                                                    @foreach (var item in ViewBag.Linea)
+                                                    {
+                                                        <option value="@item.Id">@item.Id</option>
+                                                    }
+                                                </select>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--Confeccion-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Confeccion:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="confeccion" tabindex="-1" style="width:100%" class="select2 form-control">
+                                                    <option value="" selected>Seleccionar..</option>
+
+                                                    @foreach (var item in ViewBag.Confeccion)
+                                                    {
+                                                        <option value="@item.Id">@item.Id</option>
+                                                    }
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--Grupo2-->
+                                <div class="row">
+                                    <!--Mundo-->
+                                    <div class="col-md-4">
+                                        <div class="row form-group">
+                                            <div class="col-md-4">
+                                                <span class="fw-semi-bold"><strong>Mundo:</strong></span>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select id="mundo" name="color" style="width:100%" class="form-control js-example-basic-single">
+                                                    <option value="" selected>Seleccione...</option>
+
+                                                    @foreach (var item in ViewBag.Mundo)
+                                                    {
+                                                        <option value="@item.Id">@item.Id</option>
+                                                    }
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row" style="margin:10px;">
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Inicial:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <input type="text" id="mesini" style=" border-radius: 5px;" class="form-control" value="@Fechainicio" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Final:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <input type="text" id="mesfin" style=" border-radius: 5px;" class="form-control" value="@DateTime.Now.ToString("yyyyMM")" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!--Button Generar Consulta-->
+            <div class="modal-footer">
+                &nbsp;&nbsp; <input class="c btn btn-primary" id="filtro" style="float:right;" type="button" value="Generar consulta" />
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!--Encabezado-->
+<div class="row">
+    <div class="col-xs-6 col-md-4" style="margin-top:10px"></div>
+    <!--Content-->
+    <div class="col-xs-6 col-sm-6 col-md-8" style="padding-right:0px; padding-left:0px;">
+        <!--Titulo BI-->
+        <div class="col-md-3" style="padding: 0;float: right;width: 214px;">
+            <div style="float:right;">
+                <button class="btnTitlee" style="vertical-align:middle">
+                    <span class="Titlee">BI&nbsp;</span>
+                    <span class="Titlee2"></span>
+                </button>
+            </div>
+        </div>
+        <!--Busqueda Avanzada-->
+        <h3 type="button" id="mod" class="btn btn-info btn-sm " style="float:right;margin-top: 8px;" data-toggle="modal" data-target="#lista">Busqueda Avanzada</h3>
+        <br>
+        <br>
+        <br>
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md-12"><hr style="margin-top:5px" /></div>
+</div>
+
+<!--Graficos-->
+<div id="Graficos" class="row">
+    @Html.Raw(ViewBag.GraficoReferencia)
+</div>
+
+<!--Fecha De Modificacion-->
+<form class="" id="form">
+    <input type="hidden" value="Monitor Op" name="nombre" />
+    <input type="hidden" value="@DateTime.Now.ToString("hh:mm:ss")" name="hora" />
+    <input type="hidden" value="@DateTime.Now.ToString("dd/MM/yyyy")" name="fecha" />
+</form>
+
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (Menu item in ViewBag.me)
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+}
+<!--Finish Fecha De Modificacion-->
+<!--Javascript-->
+<script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+        $('select').select2({
+            required: true
+        });
+        $('#mesini , #mesfin').datepicker({
+            format: "yyyymm",
+            startView: 1,
+            minViewMode: 1,
+            maxViewMode: 2,
+            autoclose: true
+        });
+    })
+    $("#referencia").on('change', function () {
+        var i = $("#referencia").val();
+        $("#r").val(i);
+
+    });
+    //Funciones para cargar los selects
+    function Cargarzona(id) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "Selectzon",
+            data: { id: id },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#zona').empty();
+                $('#zona').append(data);
+            }
+
+        })
+
+    }
+    function CargarMercaderista(idzona, idvendedor) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectMerca",
+            data: { idzona: idzona, idvendedor: idvendedor },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#mercaderista').empty();
+                $('#mercaderista').append(data);
+            }
+        })
+
+    }
+    function CargarCliente(idzona, idasesor) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectCliente",
+            data: { idzona: idzona, idasesor: idasesor },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#cliente').empty();
+                $('#cliente').append(data);
+            }
+        })
+    }
+    function CargarSucursal(cliente, co) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectSucursal",
+            data: { cliente: cliente, co: co },
+            success: function (data) {
+                ModalProcesandoHiden();
+
+                $('#sucursal').empty();
+                $('#sucursal').append(data);
+            }
+        })
+    }
+    function CargarPunto(CO, idcliente, idsucursal, idmercaderista) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectPuntoEnvio",
+            data: {
+                CO: CO,
+                idcliente: idcliente,
+                idsucursal: idsucursal,
+                idmercaderista: idmercaderista
+            },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#punto').empty();
+                $('#punto').append(data);
+            }
+        })
+    }
+    //Cargar Selects y Restricciones
+    $(document).ready(function () {
+        document.getElementById('sucursal').disabled = true;
+        document.getElementById('punto').disabled = true;
+
+        if (@ViewBag.usuario.RolID== 9) {
+            CargarCliente("", $("#asesor").val());
+            Cargarzona($("#asesor").val());
+            CargarMercaderista("", $("#asesor").val());
+
+        } else {
+            $("#asesor").on('change', function () {
+                Cargarzona($(this).val());
+                CargarMercaderista("", $(this).val());
+                CargarCliente("", $(this).val());
+            })
+
+
+        }
+        $("#cliente").on('change', function () {
+            if ($(this).val() == 0) {
+                document.getElementById('sucursal').disabled = true;
+                document.getElementById('punto').disabled = true;
+            } else {
+                document.getElementById('sucursal').disabled = false;
+                document.getElementById('punto').disabled = false;
+                CargarPunto("", $("#cliente").val(), "", "");
+                CargarSucursal($("#cliente").val(), "")
+            }
+        })
+        CargarCliente("", "");
+        CargarMercaderista("","");
+        Cargarzona("");
+
+    })
+    $("#filtro").on('click', function () {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "FiltroAnalisisVentas",
+            data: {
+                asesor: $('#asesor').val(),
+                zona: $('#zona').val(),
+                cliente: $('#cliente').val(),
+                merca: $('#mercaderista').val(),
+                sucu: $('#sucursal').val(),
+                punto: $('#punto').val(),
+                linea: $('#linea').val(),
+                con: $('#confeccion').val(),
+                refe: $("#r").val(),
+                color: $('#color').val(),
+                mundo: $('#mundo').val(),
+                Priorirdad: $('#priorirdad').val(),
+                //fecha
+                mesini: $('#mesini').val(),
+                mesfin: $('#mesfin').val(),
+
+            },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $("#Graficos").empty();
+                $("#Detalle2").empty();
+                $("#Graficos").append(data.NombreR);
+                $('.divDetalle').collapse("hide")
+                $("#lista").modal('hide');
+
+            },
+            error: function (error) {
+                alert("Error al Cargar Registros");
+                ModalProcesandoHiden();
+            }
+
+        });
+
+    });
+    ModalProcesandoHiden();
+</script>
+

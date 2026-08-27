@@ -1,0 +1,79 @@
+﻿@{
+    Layout = null;
+}
+
+<div class="modal-body" style="margin-bottom: 15px;background-color: white;max-height: 600px;overflow-y: scroll;">
+
+    <div class="row">
+
+        <div class="col-md-3 text-center"><div id="men" style="font-weight: 600; color: rgb(255, 0, 0);"></div></div>
+
+        <!--Button Lista Empaque-->
+        <div id="BotonProductos" style="padding-right: 0px;" class="col-md-2">
+            <button type="button" id="ListaEmpaqueMadre" onclick="(ProductosAContarListos())" class="ProductosAContarListos btn btn-success pull-right" style="padding: 6px 18px;"><i class="fa fa-check-square" aria-hidden="true"></i>Generar Lista de Empaque M.</button>
+        </div>
+
+        <!--Button Rotulo-->
+        <div id="PvcRotulo" style="padding-left: 0px;padding-right: 0px" class="col-md-2">
+            <button type="button" id="ListaEmpaqueMadre" onclick="(PVCROTULO())" class="PVCROTULO btn btn-success pull-right" style="padding: 6px 18px;"><i class="fa fa-check-square" aria-hidden="true"></i>Generar Rotulo M.</button>
+        </div>
+
+        <!--Button Rotulo Detallado-->
+        <div id="BotonRotuloD" style="padding-left: 0px;" class="col-md-3">
+            <button type="button" id="ListaEmpaqueMadre" onclick="(RotuloD())" class="RotuloD btn btn-success pull-right" style="padding: 6px 18px;"><i class="fa fa-check-square" aria-hidden="true"></i>Generar Rotulo Detallado</button>
+        </div>
+
+        <!--Button Generar Remision-->
+        <div id="BotonRemisiones" style="padding-left: 0px;" class="col-md-2">
+            <button type="button" id="ListaEmpaqueMadre" onclick="(REMISION())" class="REMISION btn btn-success pull-right" style="padding: 6px 18px;"><i class="fa fa-check-square" aria-hidden="true"></i>Generar Remisión</button>
+        </div>
+
+    </div>
+
+    <table id="table_busqueda_sku" style="border: 1px solid lightgray;" class="table  table-condensed table-hover table-bordered">
+        <thead>
+            <tr>
+                <th style="width: 8%;"></th>
+                <th style="text-align:center;border: 1px solid lightgray;">PVC</th>
+                <th style="text-align:center;width:31%;    border: 1px solid lightgray;">PUNTO DE ENVIO</th>
+                <th style="text-align:center;width:25%;    border: 1px solid lightgray;">DIRECCIÓN</th>
+                <th style="text-align:center;width: 15%;    border: 1px solid lightgray;">CIUDAD</th>
+                <th style="text-align:center;width: 8%;    border: 1px solid lightgray;">DEPARTAMENTO</th>
+                <th class="CAJASM" style="text-align:center;width: 4%; border:1px solid lightgray">CAJA</th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th class="filtro1"></th>
+                <th class="filtro1" style="    border: 1px solid lightgray;"></th>
+                <th class="filtro1" style="    border: 1px solid lightgray;"></th>
+                <th class="filtro1" style="    border: 1px solid lightgray;"></th>
+                <th class="filtro1" style="    border: 1px solid lightgray;"></th>
+                <th class="filtro1" style="    border: 1px solid lightgray;"></th>
+                <th class="CAJASM" style="    border: 1px solid lightgray;"></th>
+            </tr>
+        </tfoot>
+        <tbody style="border: 1px solid lightgray;padding:0!important"></tbody>
+    </table>
+
+</div>
+
+<script>
+
+    function ProductosAContarListos() {
+
+    }
+
+    function PVCROTULO() {
+
+    }
+
+    function RotuloD() {
+
+    }
+
+    function REMISION() {
+
+    }
+
+</script>

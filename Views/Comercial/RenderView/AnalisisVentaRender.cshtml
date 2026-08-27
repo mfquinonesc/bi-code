@@ -1,0 +1,890 @@
+﻿@using BI_REYMON.Utilidades
+
+@{
+    ViewBag.Title = "AnalisisVentaRender";
+    Layout = null;
+    List<int> uno = new List<int> { 1, 2, 3 };
+    List<AnalisisVen> analisisVens = ViewBag.ColoresXReferencia;
+    bool validacion = ViewBag.adviserH2 != null && ViewBag.adviserH2 != "" || ViewBag.zonaH2 != null && ViewBag.zonaH2 != "" || ViewBag.mercaH2 != null && ViewBag.mercaH2 != "" ||
+                      ViewBag.clienteH2 != null && ViewBag.clienteH2 != "" || ViewBag.sucursalH2 != null && ViewBag.sucursalH2 != "" || ViewBag.puntoEnvioH2 != null && ViewBag.puntoEnvioH2 != "" ||
+                      ViewBag.lineaH2 != null && ViewBag.lineaH2 != "" || ViewBag.confeccionH2 != null && ViewBag.confeccionH2 != "" || ViewBag.colorH2 != null && ViewBag.colorH2 != "" ||
+                      ViewBag.mundoH2 != null && ViewBag.mundoH2 != "" || ViewBag.ReferenciaH2 != null && ViewBag.ReferenciaH2 != "";
+}
+<!--Estilos-->
+<style>
+    table, tr, td, th {
+        border: 1px solid black;
+        border-collapse: collapse;
+    }
+
+        tr.uno {
+            cursor: pointer;
+        }
+
+        tr.dos {
+            cursor: pointer;
+        }
+
+    #w {
+        max-width: 3.0vw !important; /**Ancho por celda*/
+        min-width: 3.0vw !important; /**Ancho por celda*/
+        padding: 1px !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+    }
+
+        #w:hover {
+            width: auto !important;
+            white-space: initial !important;
+            overflow: visible !important;
+            cursor: text !important;
+        }
+
+    #buscador {
+        background-color: #E0E0E0;
+    }
+
+    #refresh {
+        text-align: center;
+        vertical-align: middle
+    }
+
+    input[type="search"].light {
+        background: #fff;
+        color: #222;
+    }
+
+    input[type="search"]::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        height: 1em;
+        width: 1em;
+        border-radius: 50em;
+        background: url(https://pro.fontawesome.com/releases/v5.10.0/svgs/solid/times-circle.svg) no-repeat 50% 50%;
+        background-size: contain;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    input[type="search"]:focus::-webkit-search-cancel-button {
+        opacity: .3;
+        pointer-events: all;
+    }
+</style>
+
+<!--Estilo Buttons Grafic-->
+<style>
+
+    /*Button Valor*/
+    .btnValor {
+        background: #EBEBEB;
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        width: 80px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transform: skew(-21deg);
+    }
+
+        .btnValor::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 100%;
+            left: 0;
+            background: #8c8c8c;
+            opacity: 0;
+            z-index: -1;
+            transition: all 0.5s;
+        }
+
+        .btnValor:hover {
+            color: rgb(20, 20, 20);
+        }
+
+            .btnValor:hover::before {
+                left: 0;
+                right: 0;
+                opacity: 1;
+            }
+    /*Finish*/
+
+    /*Button Cantidad*/
+    .btnCantidad {
+        background: #8c8c8c;
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        width: 90px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transform: skew(-21deg);
+    }
+
+        .btnCantidad::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 100%;
+            left: 0;
+            background: #EBEBEB;
+            opacity: 0;
+            z-index: -1;
+            transition: all 0.5s;
+        }
+
+        .btnCantidad:hover {
+            color: rgb(20, 20, 20);
+        }
+
+            .btnCantidad:hover::before {
+                left: 0;
+                right: 0;
+                opacity: 1;
+            }
+    /*Finish*/
+
+</style>
+
+<div style="text-align:center;">
+
+
+
+    <h3>@ViewBag.añoinicial @ViewBag.MesInicial - @ViewBag.añofinal @ViewBag.MesActual</h3>
+
+    @if (validacion)
+    {
+        <div class="col-md-auto" id="buscador">
+            <input spellcheck="false" id="refresh"
+                   maxlength="1" autocomplete="off"
+                   type="search" class="form-control"
+                   multiple value="@ViewBag.adviserH2@ViewBag.zonaH2@ViewBag.mercaH2@ViewBag.clienteH2@ViewBag.sucursalH2@ViewBag.puntoEnvioH2@ViewBag.ReferenciaH2@ViewBag.lineaH2@ViewBag.confeccionH2@ViewBag.colorH2@ViewBag.mundoH2">
+        </div>
+    }
+    <hr />
+
+    &nbsp;
+
+</div>
+
+<div class="row">
+    <!--TOP REFERENCIAS-->
+    <div class="col-md-6 col-sm-12 col-xs-12" style=" margin-bottom:15px; height:auto;">
+        <div style="text-align:center; background-color:#EBEBEB">
+            <strong>
+                <span class="texto1" style="font-size: 15px; color:darkgrey;
+                           font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight: 600;">
+                    TOP 10 REFERENCIAS
+                </span>
+            </strong>
+            <!--Buttons Grafica-->
+            <strong>
+                <button class="btnValor" id="btn1" onclick="mostrar1()" style="display: inline-block; float:right">VALOR</button>
+                <button class="btnCantidad" id="btn2" onclick="mostrar2()" style="display: none; float: right">CANTIDAD</button>
+            </strong>
+        </div>
+        <canvas id="chartdiv1"></canvas>
+        <canvas id="chartdiv1_2" style="display:none"></canvas>
+    </div>
+    <!--TOP ZONAS-->
+    <div class="col-md-6 col-sm-auto col-xs-12" style=" margin-bottom:15px; height:auto;">
+        <div style="text-align:center; background-color:#EBEBEB">
+            <strong>
+                <span class="texto1" style="font-size: 15px!important; color:darkgrey;
+                           font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight: 600;">
+                    TOP ZONA
+                </span>
+            </strong>
+            <!--Buttons Grafica-->
+            <strong>
+                <button class="btnValor" id="btn3_1" onclick="mostrar3()" style="display: inline-block; float:right">VALOR</button>
+                <button class="btnCantidad" id="btn3_2" onclick="mostrar4()" style="display: none; float: right">CANTIDAD</button>
+            </strong>
+
+
+        </div>
+        <canvas id="chartdiv2"></canvas>
+        <canvas id="chartdiv2_2" style="display: none;"></canvas>
+
+    </div>
+</div>
+
+<div class="row">
+    <!--TOP COLOR-->
+    <div class="col-md-6 col-sm-12 col-xs-12" style=" margin-bottom:15px; height:auto;">
+        <div style="text-align:center; background-color:#EBEBEB">
+            <strong>
+                <span class="texto1" style="font-size: 15px!important; color:darkgrey;
+                           font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight: 600;">
+                    TOP COLOR
+                </span>
+            </strong>
+            <!--Buttons Grafica-->
+            <strong>
+                <button class="btnValor" id="btn5" onclick="mostrar5()" style="display: inline-block; float:right">VALOR</button>
+                <button class="btnCantidad" id="btn6" onclick="mostrar6()" style="display: none; float: right">CANTIDAD</button>
+            </strong>
+        </div>
+        <canvas id="chartdiv3"></canvas>
+        <canvas id="chartdiv3_2" style="display: none;"></canvas>
+    </div>
+    <!--TOP LINEA-->
+    <div class="col-md-6 col-sm-12 col-xs-12" style=" margin-bottom:15px; height:auto;">
+        <div style="text-align:center; background-color:#EBEBEB">
+            <strong>
+                <span class="texto1" style="font-size: 15px!important; color:darkgrey;
+                           font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight: 600;">
+                    TOP LINEA
+                </span>
+            </strong>
+            <strong>
+                <button class="btnValor" id="btn7" onclick="mostrar7()" style="display: inline-block; float:right">VALOR</button>
+                <button class="btnCantidad" id="btn8" onclick="mostrar8()" style="display: none; float: right">CANTIDAD</button>
+            </strong>
+        </div>
+        <canvas id="chartdiv4" style="width: 550px; height: 280px;"></canvas>
+        <canvas id="chartdiv4_2" style="display: none; width: 550px; height: 280px;"></canvas>
+    </div>
+</div>
+
+<!--Graficos-->
+<script>
+
+                //Grafico Top Referencias
+                var Nombres  =@Html.Raw(Json.Encode(@ViewBag.NombreReferencia));
+                var Valores =@Html.Raw(Json.Encode(@ViewBag.CantReferencia));
+                const $grafica1 = document.querySelector("#chartdiv1");
+                const Ventas = {
+                    label: "Ventas",
+                    data: Valores,//Datos
+                    backgroundColor: ['rgb(83, 191, 157)', 'rgb(249, 76, 102)', 'rgb(189, 66, 145)', 'rgb(255, 197, 77)', 'rgb(247, 236, 9)', 'rgb(62, 199, 11)', 'rgb(59, 68, 246)', 'rgb(161, 73, 250)', 'rgb(55, 226, 213)', 'rgb(89, 6, 150)', 'rgb(199, 10, 128)', 'rgb(199, 10, 128)'],// Color de fondo
+                    borderColor: ['rgb(83, 191, 157)', 'rgb(249, 76, 102)', 'rgb(189, 66, 145)', 'rgb(255, 197, 77)', 'rgb(247, 236, 9)', 'rgb(62, 199, 11)', 'rgb(59, 68, 246)', 'rgb(161, 73, 250)', 'rgb(55, 226, 213)', 'rgb(89, 6, 150)', 'rgb(199, 10, 128)', 'rgb(199, 10, 128)'],// Color del borde
+                    borderWidth: 1,// Ancho del borde
+
+                }
+                new Chart($grafica1, {
+                        type: 'bar',// Tipo de gráfica
+                        data: {
+                            labels:Nombres ,
+                            datasets: [
+                               Ventas,
+                                // Aquí más datos...
+                            ]
+                        },
+                        options: {
+                            tooltips: {
+                            callbacks: {
+                                label: function (t, d) {
+                                    var xLabel = d.datasets[t.datasetIndex].label;
+                                    var yLabel = t.yLabel >= 1000 ? '' + t.yLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : '' + t.yLabel;
+                                    return xLabel + ': ' + yLabel;
+                                }
+                            }
+                        },
+                            scales: {
+                            yAxes: [{
+                                ticks: {
+                                    beginAtZero: true,
+                                    fontSize: 10,
+                                    callback: function (value, index, labels) {
+                                        if (parseInt(value) >= 1000) {
+                                            return '' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                        }
+                                    }
+                                }
+                            }],
+                            xAxes: [{
+                                ticks: {
+                                    beginAtZero: true,
+                                    fontSize: 10,
+                                }
+                            }],
+                        },
+                    }
+                });
+                //Fin de Grafico
+
+                //Grafico Top Referencias #2
+                var Nombres2  =@Html.Raw(Json.Encode(@ViewBag.NombreReferencia2));
+                var Valores2 =@Html.Raw(Json.Encode(@ViewBag.CantReferencia2));
+                const $grafica1_2 = document.querySelector("#chartdiv1_2");
+                const Ventas2 = {
+                    label: "Ventas",
+                    data: Valores2,//Datos
+                    backgroundColor: ['rgb(83, 191, 157)', 'rgb(249, 76, 102)', 'rgb(189, 66, 145)', 'rgb(255, 197, 77)', 'rgb(247, 236, 9)', 'rgb(62, 199, 11)', 'rgb(59, 68, 246)', 'rgb(161, 73, 250)', 'rgb(55, 226, 213)', 'rgb(89, 6, 150)', 'rgb(199, 10, 128)', 'rgb(199, 10, 128)'],// Color de fondo
+                    borderColor: ['rgb(83, 191, 157)', 'rgb(249, 76, 102)', 'rgb(189, 66, 145)', 'rgb(255, 197, 77)', 'rgb(247, 236, 9)', 'rgb(62, 199, 11)', 'rgb(59, 68, 246)', 'rgb(161, 73, 250)', 'rgb(55, 226, 213)', 'rgb(89, 6, 150)', 'rgb(199, 10, 128)', 'rgb(199, 10, 128)'],// Color del borde
+                    borderWidth: 1,// Ancho del borde
+
+                }
+                new Chart($grafica1_2, {
+                        type: 'bar',// Tipo de gráfica
+                        data: {
+                            labels: Nombres2 ,
+                            datasets: [
+                                Ventas2,
+                                // Aquí más datos...
+                            ]
+                        },
+                        options: {
+                            tooltips: {
+                            callbacks: {
+                                label: function (t, d) {
+
+                                    var xLabel = d.datasets[t.datasetIndex].label;
+                                    var yLabel = t.yLabel >= 1000 ? '' + t.yLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : '' + t.yLabel;
+                                    return xLabel + ': ' + yLabel;
+                                }
+                            }
+                        },
+                            scales: {
+                            yAxes: [{
+                                ticks: {
+                                    beginAtZero: true,
+                                    fontSize: 10,
+                                    callback: function (value, index, labels) {
+                                        if (parseInt(value) >= 1000) {
+                                            return '' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                        }
+                                    }
+                                }
+                            }],
+                            xAxes: [{
+                                ticks: {
+                                    beginAtZero: true,
+                                    fontSize: 10,
+                                }
+                            }],
+                        },
+                    }
+                });
+                //Fin de Grafico
+
+                //Grafico Top de Zona
+                var Zona =@Html.Raw(Json.Encode(@ViewBag.NombreDZona));
+                var ValorZona =@Html.Raw(Json.Encode(@ViewBag.ValorDZona));
+                 const $grafica2 = document.querySelector("#chartdiv2");
+                 const VentasZona = {
+                     label: "Departamentos",
+                     data: ValorZona,//Datos
+                     backgroundColor: ['rgb(80, 70, 88)', 'rgb(240, 222, 203)', 'rgb(255, 181, 181)', 'rgb(206, 46, 108)', 'rgb(253, 93, 93)', 'rgb(255, 247, 188)', 'rgb(255, 222, 0)', 'rgb(54, 126, 24)', 'rgb(245, 115, 40)', 'rgb(204, 54, 54)'],// Color de fondo
+                     borderColor: ['rgb(80, 70, 88)', 'rgb(240, 222, 203)', 'rgb(255, 181, 181)', 'rgb(206, 46, 108)', 'rgb(253, 93, 93)', 'rgb(255, 247, 188)', 'rgb(255, 222, 0)', 'rgb(54, 126, 24)', 'rgb(245, 115, 40)', 'rgb(204, 54, 54)'],// Color del borde
+                     borderWidth: 1,// Ancho del borde
+                 }
+                 new Chart($grafica2, {
+                     type: 'horizontalBar',// Tipo de gráfica
+                     data: {
+                         labels: Zona,
+                         datasets: [
+                             VentasZona,
+                             // Aquí más datos...
+                         ]
+                     },
+                     options: {
+                         tooltips: {
+                             callbacks: {
+                                 label: function (t, d) {
+                                     var yLabel = d.datasets[t.datasetIndex].label;
+                                     var xLabel = t.xLabel >= 1000 ? '' + t.xLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : '' + t.xLabel;
+                                     return yLabel + ': ' + xLabel;
+
+                                 }
+                             }
+                         },
+                         scales: {
+                             yAxes: [{
+                                 ticks: {
+                                     beginAtZero: true,
+                                     fontSize: 9
+                                 }
+                             }],
+                             xAxes: [{
+                                 ticks: {
+                                     beginAtZero: true,
+                                     fontSize: 10,
+                                     callback: function (value, index, labels) {
+                                         if (parseInt(value) >= 1000) {
+                                             return '' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                         }
+                                     }
+                                 }
+                             }],
+                         },
+                     }
+                 });
+                 //Fin de Grafico
+
+                 //Grafico Top de Zona #2
+                var Zona2 =@Html.Raw(Json.Encode(@ViewBag.NombreDZona2));
+                var ValorZona2 =@Html.Raw(Json.Encode(@ViewBag.ValorDZona2));
+                 const $grafica2_2 = document.querySelector("#chartdiv2_2");
+                 const VentasZona2 = {
+                     label: "Departamentos",
+                     data: ValorZona2,//Datos
+                     backgroundColor: ['rgb(80, 70, 88)', 'rgb(240, 222, 203)', 'rgb(255, 181, 181)', 'rgb(206, 46, 108)', 'rgb(253, 93, 93)', 'rgb(255, 247, 188)', 'rgb(255, 222, 0)', 'rgb(54, 126, 24)', 'rgb(245, 115, 40)', 'rgb(204, 54, 54)'],// Color de fondo
+                     borderColor: ['rgb(80, 70, 88)', 'rgb(240, 222, 203)', 'rgb(255, 181, 181)', 'rgb(206, 46, 108)', 'rgb(253, 93, 93)', 'rgb(255, 247, 188)', 'rgb(255, 222, 0)', 'rgb(54, 126, 24)', 'rgb(245, 115, 40)', 'rgb(204, 54, 54)'],// Color del borde
+                     borderWidth: 1,// Ancho del borde
+                 }
+                 new Chart($grafica2_2, {
+                     type: 'horizontalBar',// Tipo de gráfica
+                     data: {
+                         labels: Zona2,
+                         datasets: [
+                             VentasZona2,
+                             // Aquí más datos...
+                         ]
+                     },
+                     options: {
+                         tooltips: {
+                             callbacks: {
+                                 label: function (t, d) {
+                                     var yLabel = d.datasets[t.datasetIndex].label;
+                                     var xLabel = t.xLabel >= 1000 ? '' + t.xLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : '' + t.xLabel;
+                                     return yLabel + ': ' + xLabel;
+
+                                 }
+                             }
+                         },
+                         scales: {
+                             yAxes: [{
+                                 ticks: {
+                                     beginAtZero: true,
+                                     fontSize: 9
+                                 }
+                             }],
+                             xAxes: [{
+                                 ticks: {
+                                     beginAtZero: true,
+                                     fontSize: 10,
+                                     callback: function (value, index, labels) {
+                                         if (parseInt(value) >= 1000) {
+                                             return '' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                         }
+                                     }
+                                 }
+                             }],
+                         },
+                     }
+                 });
+                 //Fin de Grafico
+
+                /*Grafico Top de Color*/
+                 var Color =@Html.Raw(Json.Encode(@ViewBag.NombreColor));
+                 var ValorColor=@Html.Raw(Json.Encode(@ViewBag.ValorColor));
+                 const $grafica3 = document.querySelector("#chartdiv3");
+                 const VentasColor = {
+                     label: "Color",
+                     data: ValorColor,//Datos
+                     backgroundColor: ['rgb(238, 129, 179)', 'rgb(147, 255, 216)', 'rgb(215, 151, 113)', 'rgb(247, 208, 138)', 'rgb(255, 162, 153)', 'rgb(221, 255, 188)', 'rgb(114, 255, 255)', 'rgb(177, 225, 255)', 'rgb(103, 111, 163)', 'rgb(119, 221, 119)'],// Color de fondo
+                     borderColor: ['rgb(97, 12, 99)', 'rgb(84, 140, 255)', 'rgb(117, 52, 34)', 'rgb(157, 92, 13)', 'rgb(86, 35, 73)', 'rgb(82, 115, 77)', 'rgb(0, 150, 255)', 'rgb(166, 108, 255)', 'rgb(238, 242, 255)'],// Color del borde
+                     borderWidth: 1,// Ancho del borde
+                 }
+                 new Chart($grafica3, {
+                     type: 'bar',// Tipo de gráfica
+                     data: {
+                         labels: Color,
+                         datasets: [
+                             VentasColor,
+
+                             // Aquí más datos...
+                         ]
+                     },
+                     options: {
+                         tooltips: {
+                             callbacks: {
+                                 label: function (t, d) {
+
+                                     var xLabel = d.datasets[t.datasetIndex].label;
+                                     var yLabel = t.yLabel >= 1000 ? '' + t.yLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : '' + t.yLabel;
+                                     return xLabel + ': ' + yLabel;
+                                 }
+                             }
+                         },
+                         scales: {
+                             yAxes: [{
+                                 ticks: {
+                                     beginAtZero: true,
+                                     fontSize: 9,
+                                     callback: function (value, index, labels) {
+                                         if (parseInt(value) >= 1000) {
+                                             return '' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                         }
+                                     }
+                                 }
+                             }],
+                             xAxes: [{
+                                 ticks: {
+                                     beginAtZero: true,
+                                     fontSize: 9,
+                                 }
+                             }],
+                         },
+                     }
+                 });
+                 //Fin de Grafico
+
+                //Grafico Top de Color #2
+                 var Color2 =@Html.Raw(Json.Encode(@ViewBag.NombreColor2));
+                 var ValorColor2=@Html.Raw(Json.Encode(@ViewBag.ValorColor2));
+                 const $grafica3_2 = document.querySelector("#chartdiv3_2");
+                 const VentasColor2 = {
+                     label: "Color",
+                     data: ValorColor2,//Datos
+                     backgroundColor: ['rgb(238, 129, 179)', 'rgb(147, 255, 216)', 'rgb(215, 151, 113)', 'rgb(247, 208, 138)', 'rgb(255, 162, 153)', 'rgb(221, 255, 188)', 'rgb(114, 255, 255)', 'rgb(177, 225, 255)', 'rgb(103, 111, 163)', 'rgb(119, 221, 119)'],// Color de fondo
+                     borderColor: ['rgb(97, 12, 99)', 'rgb(84, 140, 255)', 'rgb(117, 52, 34)', 'rgb(157, 92, 13)', 'rgb(86, 35, 73)', 'rgb(82, 115, 77)', 'rgb(0, 150, 255)', 'rgb(166, 108, 255)', 'rgb(238, 242, 255)'],// Color del borde
+                     borderWidth: 1,// Ancho del borde
+                 }
+                 new Chart($grafica3_2, {
+                     type: 'bar',// Tipo de gráfica
+                     data: {
+                         labels: Color2,
+                         datasets: [
+                             VentasColor2,
+
+                             // Aquí más datos...
+                         ]
+                     },
+                     options: {
+                        tooltips: {
+                            callbacks: {
+                                 label: function (t, d) {
+
+                                     var xLabel = d.datasets[t.datasetIndex].label;
+                                     var yLabel = t.yLabel >= 1000 ? '' + t.yLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : '' + t.yLabel;
+                                     return xLabel + ': ' + yLabel;
+                                 }
+                             }
+                         },
+                         scales: {
+                             yAxes: [{
+                                 ticks: {
+                                     beginAtZero: true,
+                                     fontSize: 9,
+                                     callback: function (value, index, labels) {
+                                         if (parseInt(value) >= 1000) {
+                                             return '' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                         }
+                                     }
+                                 }
+                             }],
+                             xAxes: [{
+                                 ticks: {
+                                     beginAtZero: true,
+                                     fontSize: 9,
+                                 }
+                             }],
+                         },
+                     }
+                 });
+                 //Fin de Grafico
+
+                //Grafico Top de Linea
+                var Linea = @Html.Raw(Json.Encode(@ViewBag.NombreLinea));
+                var ValorLinea = @Html.Raw(Json.Encode(@ViewBag.ValorLinea));
+                 const $grafica4 = document.querySelector("#chartdiv4");
+                 const VentasLinea = {
+                     label: "Linea",
+                     data: ValorLinea,//Datos
+
+                     backgroundColor: ['rgb(238, 129, 179)', 'rgb(147, 255, 216)', 'rgb(215, 151, 113)', 'rgb(247, 208, 138)', 'rgb(255, 162, 153)', 'rgb(221, 255, 188)', 'rgb(114, 255, 255)', 'rgb(177, 225, 255)', 'rgb(103, 111, 163)'],// Color de fondo
+                     borderColor: ['rgb(97, 12, 99)', 'rgb(84, 140, 255)', 'rgb(117, 52, 34)', 'rgb(157, 92, 13)', 'rgb(86, 35, 73)', 'rgb(82, 115, 77)', 'rgb(0, 150, 255)', 'rgb(166, 108, 255)', 'rgb(238, 242, 255)'],// Color del borde
+                     borderWidth: 1,// Ancho del bordes
+    }
+                 new Chart($grafica4, {
+                     type: 'horizontalBar',// Tipo de gráfica
+                    data: {
+                        labels: Linea,
+                        datasets: [
+                             VentasLinea,
+                            // Aquí más datos...
+                        ]
+                    },
+                    options: {
+                        tooltips: {
+                    callbacks: {
+                    label: function (t, d) {
+
+                        var yLabel = d.datasets[t.datasetIndex].label;
+                        var xLabel = t.xLabel >= 1000 ? '' + t.xLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : '' + t.xLabel;
+                        return yLabel + ': ' + xLabel;
+
+                    }
+                }
+            },
+                        scales: {
+                            yAxes: [{
+                                ticks: {
+                                    beginAtZero: true,
+                                    fontSize: 10
+                                }
+                            }],
+                            xAxes: [{
+                                ticks: {
+                                    beginAtZero: true,
+                                    fontSize: 11,
+                                    callback: function (value, index, labels) {
+                                        if (parseInt(value) >= 1000) {
+                                            return '' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                        }
+                                    }
+                                }
+                            }],
+                        },
+                    }
+                 });
+                 //Fin de Grafico
+
+                //Grafico Top de Linea #2
+                 var Linea2 =@Html.Raw(Json.Encode(@ViewBag.NombreLinea2));
+                 var ValorLinea2=@Html.Raw(Json.Encode(@ViewBag.ValorLinea2));
+                 const $grafica4_2 = document.querySelector("#chartdiv4_2");
+                 const VentasLinea2 = {
+                     label: "Linea",
+                     data: ValorLinea2,//Datos
+                     backgroundColor: ['rgb(238, 129, 179)', 'rgb(147, 255, 216)', 'rgb(215, 151, 113)', 'rgb(247, 208, 138)', 'rgb(255, 162, 153)', 'rgb(221, 255, 188)', 'rgb(114, 255, 255)', 'rgb(177, 225, 255)', 'rgb(103, 111, 163)'],// Color de fondo
+                     borderColor: ['rgb(97, 12, 99)', 'rgb(84, 140, 255)', 'rgb(117, 52, 34)', 'rgb(157, 92, 13)', 'rgb(86, 35, 73)', 'rgb(82, 115, 77)', 'rgb(0, 150, 255)', 'rgb(166, 108, 255)', 'rgb(238, 242, 255)'],// Color del borde
+                     borderWidth: 1,// Ancho del borde
+                 }
+                 new Chart($grafica4_2, {
+                     type: 'horizontalBar',// Tipo de gráfica
+                     data: {
+                         labels: Linea2,
+                         datasets: [
+                             VentasLinea2,
+                             // Aquí más datos...
+                         ]
+                     },
+                     options: {
+                         tooltips: {
+                             callbacks: {
+                                 label: function (t, d) {
+
+                                     var yLabel = d.datasets[t.datasetIndex].label;
+                                     var xLabel = t.xLabel >= 1000 ? '' + t.xLabel.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : '' + t.xLabel;
+                                     return yLabel + ': ' + xLabel;
+
+                                 }
+                             }
+                         },
+                         scales: {
+                             yAxes: [{
+                                 ticks: {
+                                     beginAtZero: true,
+                                     fontSize: 10
+                                 }
+                             }],
+                             xAxes: [{
+                                 ticks: {
+                                     beginAtZero: true,
+                                     fontSize: 11,
+                                     callback: function (value, index, labels) {
+                                         if (parseInt(value) >= 1000) {
+                                             return '' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                         }
+                                     }
+                                 }
+                             }],
+                         },
+                     }
+                 });
+                 //Fin de Grafico
+
+            var tableToExcel = (function () {
+                var uri = 'data:application/vnd.ms-excel;base64,'
+                    , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+                    , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+                    , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+                return function (table, name) {
+                    var tab_text = "<table border='2px'>";
+                    var header = $("#tablas1 thead").find("tr");
+                    tab_text += "<tr bgcolor='#87AFC6'>" + header[0].innerHTML + "</tr>";
+                     tab_text += "<tr bgcolor='#87AFC6'>" + header[1].innerHTML + "</tr>";
+                    var rows = $("#tablas1 tbody tr");
+
+
+                    for (j = 0; j < rows.length; j++) {
+
+                        tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+                    }
+
+                    var rowsf = $("#tablas1 tfoot tr");
+
+
+                    for (s = 0; s < rowsf.length; s++) {
+
+                        tab_text = tab_text + "<tr bgcolor=''>" + rowsf[s].innerHTML + "</tr>";
+                    }
+
+                    tab_text = tab_text + "</table>";
+                    var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+                    var blob = new Blob([format(template, ctx)]);
+                    var blobURL = window.URL.createObjectURL(blob);
+                    return blobURL;
+                }
+    })()
+            $("#Exportar").click(function () {
+                var NombreArchivo = "Reymon" + moment().format('DD-MM-YYYY');
+                var blobURL = tableToExcel('tablaAsesores', 'test_table');
+                $(this).attr('download', NombreArchivo + '.xls')
+                $(this).attr('href', blobURL);
+                ModalProcesandoHiden();
+
+            });
+
+            //Click Close Serch
+            document.getElementById("refresh").addEventListener("search", function (event) {
+                location.reload();
+            });
+
+            //Evitar Borrar En El Serch
+            $(document).ready(function () {
+                $('#refresh').on('keydown', function (e) {
+                    try {
+                        if ((e.keyCode == 8 || e.keyCode == 46))
+                            return false;
+                        else
+                            return true;
+                    }
+                    catch (Exception) {
+                        return false;
+                    }
+                });
+            });
+
+
+</script>
+
+<!--Eventos Grafica-->
+<script>
+
+    function mostrar1() {
+        var chartdiv1 = document.getElementById('chartdiv1');
+        var chartdiv1_2 = document.getElementById('chartdiv1_2');
+        var btn1 = document.getElementById('btn1');
+        var btn2 = document.getElementById('btn2');
+
+        if (btn1.style.display === "inline-block") {
+
+            chartdiv1.style.display = "none";
+            chartdiv1_2.style.display = "block";
+            btn1.style.display = "none";
+            btn2.style.display = "inline-block";
+
+        }
+    }
+
+    function mostrar2() {
+        var chartdiv1 = document.getElementById('chartdiv1');
+        var chartdiv1_2 = document.getElementById('chartdiv1_2');
+        var btn1 = document.getElementById('btn1');
+        var btn2 = document.getElementById('btn2');
+
+        if (btn2.style.display === "inline-block") {
+
+            chartdiv1.style.display = "block";
+            chartdiv1_2.style.display = "none";
+            btn1.style.display = "inline-block";
+            btn2.style.display = "none";
+
+        }
+    }
+
+    function mostrar3() {
+        var chartdiv2 = document.getElementById('chartdiv2');
+        var chartdiv2_2 = document.getElementById('chartdiv2_2');
+        var btn3_1 = document.getElementById('btn3_1');
+        var btn3_2 = document.getElementById('btn3_2');
+
+        if (btn3_1.style.display === "inline-block") {
+
+            chartdiv2.style.display = "none";
+            chartdiv2_2.style.display = "block";
+            btn3_1.style.display = "none";
+            btn3_2.style.display = "inline-block";
+
+        }
+    }
+
+    function mostrar4() {
+        var chartdiv2 = document.getElementById('chartdiv2');
+        var chartdiv2_2 = document.getElementById('chartdiv2_2');
+        var btn3_1 = document.getElementById('btn3_1');
+        var btn3_2 = document.getElementById('btn3_2');
+
+        if (btn3_2.style.display === "inline-block") {
+
+            chartdiv2.style.display = "block";
+            chartdiv2_2.style.display = "none";
+            btn3_1.style.display = "inline-block";
+            btn3_2.style.display = "none";
+
+        }
+    }
+
+    function mostrar5() {
+        var chartdiv3 = document.getElementById('chartdiv3');
+        var chartdiv3_2 = document.getElementById('chartdiv3_2');
+        var btn5 = document.getElementById('btn5');
+        var btn6 = document.getElementById('btn6');
+
+        if (btn5.style.display === "inline-block") {
+
+            chartdiv3.style.display = "none";
+            chartdiv3_2.style.display = "block";
+            btn5.style.display = "none";
+            btn6.style.display = "inline-block";
+
+        }
+    }
+
+    function mostrar6() {
+        var chartdiv3 = document.getElementById('chartdiv3');
+        var chartdiv3_2 = document.getElementById('chartdiv3_2');
+        var btn5 = document.getElementById('btn5');
+        var btn6 = document.getElementById('btn6');
+
+        if (btn6.style.display === "inline-block") {
+
+            chartdiv3.style.display = "block";
+            chartdiv3_2.style.display = "none";
+            btn5.style.display = "inline-block";
+            btn6.style.display = "none";
+        }
+    }
+
+    function mostrar7() {
+        var chartdiv4 = document.getElementById('chartdiv4');
+        var chartdiv4_2 = document.getElementById('chartdiv4_2');
+        var btn7 = document.getElementById('btn7');
+        var btn8 = document.getElementById('btn8');
+
+        if (btn7.style.display === "inline-block") {
+
+            chartdiv4.style.display = "none";
+            chartdiv4_2.style.display = "block";
+            btn7.style.display = "none";
+            btn8.style.display = "inline-block";
+
+        }
+    }
+
+    function mostrar8() {
+        var chartdiv4 = document.getElementById('chartdiv4');
+        var chartdiv4_2 = document.getElementById('chartdiv4_2');
+        var btn7 = document.getElementById('btn7');
+        var btn8 = document.getElementById('btn8');
+
+        if (btn8.style.display === "inline-block") {
+
+            chartdiv4.style.display = "block";
+            chartdiv4_2.style.display = "none";
+            btn8.style.display = "none";
+            btn7.style.display = "inline-block";
+
+        }
+    }
+
+</script>
+

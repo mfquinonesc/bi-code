@@ -1,0 +1,410 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@{
+    string VALORES = "";
+    string UNIDADES = "";
+}
+
+<style>
+
+    #chartdiv {
+        width: 100%;
+        height: 500px;
+    }
+
+    .amcharts-export-menu-top-right {
+        top: 10px;
+        right: 0;
+    }
+
+    .amcharts-chart-div a {
+        display: none !important;
+    }
+</style>
+
+<!--Grafico-->
+<div class="resizable">
+    <div id="chartdiv"></div>
+</div>
+
+<!--Table-->
+<table id="myTable" class='table table-bordered table-condensed table-responsive' style="width:100%;font-size:14px;text-align:center;">
+    <thead>
+        <tr>
+            <th colspan="9" style=" text-align: center;">COMPARATIVO ANUAL VENTAS POR REFERENCIA ( @ViewBag.añoinicial - @ViewBag.añofinal )</th>
+        </tr>
+        <tr style="background-color:#B5E4F7;">
+            <th rowspan="2" style="text-align: center; background: none;">REFERENCIA</th>
+            <th rowspan="2" style="text-align: center; background: none;">LINEA</th>
+            <th colspan="2" style="text-align: center; background: #85C5E3;">AÑO @ViewBag.añoinicial2 </th>
+            <th colspan="2" style="text-align: center; background: #FDDC33;">AÑO @ViewBag.añofinal2 </th>
+            <th colspan="3" style="text-align: center; background: none;">%</th>
+        </tr>
+        <tr style="background-color:#B5E4F7;">
+            <th rowspan="1" style="text-align: center; background: #85C5E3;">VALORES</th>
+            <th rowspan="1" style="text-align: center; background: #85C5E3;">UNIDADES</th>
+            <th rowspan="1" style="text-align: center; background: #FDDC33;">VALORES</th>
+            <th rowspan="1" style="text-align: center; background: #FDDC33;">UNIDADES</th>
+            <th rowspan="1" style="text-align: center; background: none;">VALORES</th>
+            <th rowspan="1" style="text-align: center; background: none;">UNIDADES</th>
+            <th rowspan="1" style="text-align: center; background: none;">TOTAL</th>
+        </tr>
+        <tr style="background-color:lightskyblue;">
+            <td style="text-align: center; background: #87CEFA;"></td>
+            <td style="text-align: center; background: #87CEFA;"></td>
+            <td style="text-align: center; background: #85C5E3;"></td>
+            <td style="text-align: center; background: #85C5E3;"></td>
+            <td style="text-align: center; background: #FDDC33;"></td>
+            <td style="text-align: center; background: #FDDC33;"></td>
+            <td style="text-align: center; background: #87CEFA;"></td>
+            <td style="text-align: center; background: #87CEFA;"></td>
+            <td style="text-align: center; background: #87CEFA;"></td>
+        </tr>
+    </thead>
+    <tfoot>
+        <tr id="hol">
+            @for (int i = 0; i < 9; i++)
+            {
+                <th></th>
+            }
+        </tr>
+    </tfoot>
+    <tbody>
+        @foreach (Compara_Ref item in ViewBag.lista)
+        {
+            VALORES = item.VR1 == 0 ? "0%" : @String.Format("{0:###,0.}%", (item.VR2 * 100) / item.VR1);
+            UNIDADES = item.CANT1 == 0 ? "0%" : String.Format("{0:###,0.}%", (item.CANT2 * 100) / item.CANT1);
+            <tr>
+                <td rowspan="1" style="text-align: center; background: none;">@item.REFERENCIA</td>
+                <td rowspan="1" style="text-align: center; background: none;">@item.LINEA</td>
+                <td rowspan="1" style="text-align: center; background: #85C5E3;">@String.Format("${0:###,0.}", item.VR1)</td>
+                <td rowspan="1" style="text-align: center; background: #85C5E3;">@String.Format("{0:###,0.}", item.CANT1)</td>
+                <td rowspan="1" style="text-align: center; background: #FDDC33;">@String.Format("${0:###,0.}", item.VR2)</td>
+                <td rowspan="1" style="text-align: center; background: #FDDC33;">@String.Format("{0:###,0.}", item.CANT2)</td>
+                <td rowspan="1" style="text-align: center; background: none;">@VALORES</td>
+                <td rowspan="1" style="text-align: center; background: none;">@UNIDADES</td>
+                <td rowspan="1" style="text-align: center; background: none;">@String.Format("{0:###,0.}", item.VR1 + item.VR2)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!--Datatable-->
+<script>
+    function KeyUp_FormatoModena(n) {
+        n = String(n).replace(/\D/g, "");
+        return n === '' ? n : Number(n).toLocaleString();
+    }
+    $(document).ready(function () {
+        $('#myTable tfoot tr th').each(function () {
+            var title = $(this).text();
+            var width = 'width: 100%;';
+            var id = '';
+            $(this).html('<input type="text" style="' + width + '" ' + id + ' placeholder="Buscar ' + title + '" />');
+        });
+        var Tablita = $('#myTable').DataTable({
+            "footerCallback": function (row, data, start, end) {
+                var api = this.api(), data;
+
+                // Remove the formatting to get integer data for summation
+                var intVal = function (i) {
+                    return typeof i === 'string' ?
+                        i.replace(/[\$,.%<div class="b"></div>]/g, '') * 1 :
+                        typeof i === 'number' ?
+                            i : 0;
+                };
+                /*Total over all pages*/
+                total2 = api
+                    .column(2)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                total3 = api
+                    .column(3)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                total4 = api
+                    .column(4)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                total5 = api
+                    .column(5)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                total6 = api
+                    .column(6)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                total7 = api
+                    .column(7)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                total8 = api
+                    .column(8)
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                /*Total over this page*/
+                pageTotal2 = api
+                    .column(2, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                pageTotal3 = api
+                    .column(3, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                pageTotal4 = api
+                    .column(4, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                pageTotal5 = api
+                    .column(5, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                pageTotal6 = api
+                    .column(6, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                pageTotal7 = api
+                    .column(7, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                pageTotal8 = api
+                    .column(8, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return intVal(a) + intVal(b);
+                    }, 0);
+
+                //Validación
+
+                var Roww6 = ((parseFloat(pageTotal6 / $("#myTable").DataTable().rows({ filter: 'applied' }).nodes().length)).toFixed() > 0)
+                    ? parseFloat(pageTotal6 / $("#myTable").DataTable().rows({ filter: 'applied' }).nodes().length).toFixed()
+                    : (0);
+
+                var Roww7 = ((parseFloat(pageTotal7 / $("#myTable").DataTable().rows({ filter: 'applied' }).nodes().length)).toFixed() > 0)
+                    ? parseFloat(pageTotal7 / $("#myTable").DataTable().rows({ filter: 'applied' }).nodes().length).toFixed()
+                    : (0);
+
+                // Update Thead
+                this.api().context[0].aoHeader[3][0].cell.innerHTML = ('<strong>' + 'TOTAL:' + '</strong>');
+                this.api().context[0].aoHeader[3][2].cell.innerHTML = ('<strong>' + '$' + KeyUp_FormatoModena(pageTotal2) + '</strong>');
+                this.api().context[0].aoHeader[3][3].cell.innerHTML = ('<strong>' + '' + KeyUp_FormatoModena(pageTotal3) + '</strong>');
+                this.api().context[0].aoHeader[3][4].cell.innerHTML = ('<strong>' + '$' + KeyUp_FormatoModena(pageTotal4) + '</strong>');
+                this.api().context[0].aoHeader[3][5].cell.innerHTML = ('<strong>' + '' + KeyUp_FormatoModena(pageTotal5) + '</strong>');
+                this.api().context[0].aoHeader[3][6].cell.innerHTML = ('<strong>' + '' + Roww6 + '%' + '</strong>');
+                this.api().context[0].aoHeader[3][7].cell.innerHTML = ('<strong>' + '' + Roww7 + '%' + '</strong>');
+                this.api().context[0].aoHeader[3][8].cell.innerHTML = ('<strong>' + '$' + KeyUp_FormatoModena(pageTotal8) + '</strong>');
+                //this.api().context[0].aoHeader[1][14].cell.innerHTML = ('<strong>' + '' + parseFloat(pageTotal14 / $("#myTable").DataTable().rows({ filter: 'applied' }).nodes().length).toFixed() + '%' + '</strong>');
+            },
+            "processing": true,
+            "dom": 'rtpl',
+            "order": [[2, "desc"]],
+            'orderCellsTop': true,
+            'fixedHeader': true,
+            "searching": true,
+            "bFilter": true,
+            "language": {
+                "decimal": ",",
+                "thousands": ".",
+                "sProcessing": "Procesando...",
+                "sLengthMenu": "Mostrar _MENU_ registros",
+                "sZeroRecords": "No se encontraron resultados",
+                "sEmptyTable": "Ningún dato disponible en esta tabla",
+                "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                "sInfoPostFix": "",
+                "sSearch": "Buscar:",
+                "sUrl": "",
+                "sInfoThousands": ",",
+                "sLoadingRecords": "Cargando...",
+                "oPaginate": {
+                    "sFirst": "Primero",
+                    "sLast": "Último",
+                    "sNext": "Siguiente",
+                    "sPrevious": "Anterior"
+                },
+                "oAria": {
+                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                }
+            },
+            "lengthMenu": [[10, 50, 100, -1], [10, 50, 100, "Todos"]],
+            "iDisplayLength": -1,
+        });
+        Tablita.columns().every(function () {
+            var that = this;
+            $('input', this.footer()).on('keyup change', function () {
+                if (that.search() !== this.value) {
+                    that
+                        .search(this.value)
+                        .draw();
+                }
+            });
+        });
+    })
+</script>
+
+<!--Exportar-->
+<script>
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+
+            var header = $("#myTable thead").find("tr");
+            tab_text += "<tr bgcolor='#87AFC6'>" + header[0].innerHTML + "</tr>";
+            tab_text += "<tr bgcolor='#87AFC6'>" + header[1].innerHTML + "</tr>";
+            tab_text += "<tr bgcolor='#87AFC6'>" + header[2].innerHTML + "</tr>";
+            tab_text += "<tr bgcolor='#87AFC6'>" + header[3].innerHTML + "</tr>";
+            var rows = $("#myTable tbody tr");
+
+
+            for (j = 0; j < rows.length; j++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+            }
+
+            tab_text = tab_text + "</table>";
+
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    });
+    $("#Exportar").click(function () {
+        var NombreArchivo = "Reymon" + moment().format('DD-MM-YYYY');
+        var blobURL = tableToExcel('myTable', 'MonitorOp');
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+    });
+</script>
+
+<!--Grafica De Barras-->
+<script>
+
+    var chartData = [
+        @foreach (Compara_Ref r in ViewBag.grafica)
+        {
+            <Text>{</Text>
+            <Text>"referencias": '</Text>@(r.REFERENCIA)<Text>',</Text>
+            <Text>"FechaInicial": '</Text>@(r.VR1)<Text>',</Text>
+            <Text>"FechaFinal": '</Text>@(r.VR2)<Text>',</Text>
+            <Text>},</Text>
+        }
+    ];
+    var chart = AmCharts.makeChart("chartdiv", {
+        "type": "serial",
+        "theme": "light",
+        "legend": {
+            "position": "bottom",
+            "valueText": "[[value]]",
+            "valueWidth": 120,
+            "valueAlign": "left",
+            "equalWidths": false,
+            "periodValueText": "total: [[value.sum]]"
+        },
+        "titles": [{
+            "text": "Top 10 - @ViewBag.añoinicial - @ViewBag.añofinal ",
+            "size": 15
+        }],
+        "dataProvider": chartData,
+        "categoryField": "referencias",
+        "valueAxes": [{
+            //"stackType": "regular",
+            //"gridAlpha": 0.07,
+            //"title": "Valores"
+            "axisAlpha": 0,
+            "position": "left",
+            "title": ""
+        }],
+        "graphs": [
+        {
+            "type": "column",
+            "title": "@ViewBag.añofinal",
+            "valueField": "FechaFinal",
+            "lineAlpha": 0,
+            "fillAlphas": 0.6,
+            "fillColors": "#FEE566",
+            "balloonText": "<img src='../../Content/img/monedas.png' style='vertical-align:bottom; margin-right: 10px; width:28px; height:21px;'><span style='font-size:14px; color:#000000;'><b>[[value]]</b></span>",
+        },
+        {
+            "type": "column",
+            "title": "@ViewBag.añoinicial",
+            "valueField": "FechaInicial",
+            "bullet": "round",
+            "lineAlpha": 0,
+            "fillAlphas": 0.6,
+            "fillColors": "#85C5E3", 
+            "balloonText": "<img src='../../Content/img/dolar.png' style='vertical-align:bottom; margin-right: 10px; width:28px; height:21px;'><span style='font-size:14px; color:#000000;'><b>[[value]]</b></span>",
+        }
+    ],
+        "chartCursor": {
+            "cursorAlpha": 0,
+            "zoomOutButton": {
+                "enabled": false
+            }
+        },
+
+        "marginRight": 70,
+        "startDuration": 1,
+        "categoryAxis": {
+            "gridPosition": "start",
+            "labelRotation": 45
+        },
+        //"export": {
+        //    "enabled": false
+        //},
+        "rotate": false,
+        "marginTop": 10,
+        //"chartScrollbar": {
+        //    "color": "FFFFFF"
+        //},
+        "responsive": {
+            "enabled": true
+        }
+    });
+
+</script>

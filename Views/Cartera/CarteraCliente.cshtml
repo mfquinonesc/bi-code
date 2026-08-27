@@ -1,0 +1,362 @@
+﻿@{
+    ViewBag.Title = "Cartera Cliente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .modal-body {
+        position: relative;
+        padding: 15px;
+        height: 100%;
+    }
+
+    .modal-dialog {
+        width: 70%;
+        margin: 30px auto;
+        margin-left: auto;
+    }
+</style>
+
+<div class="row">
+    <div class="col-xs-6 col-md-4" style="margin-top:10px">
+        <h4 class="texto" style="font-size: 20px ; float:left; font-weight:600; color:#386285;"></h4>
+
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-8" style="padding-right:0px; padding-left:0px;">
+        <div class="col-md-3" style="padding: 0;float: right;width: 200px;">
+            <div style="float:right;">
+                <button class="btnTitlee2" style="vertical-align:middle">
+                    <span class="TitleePeq">BI&nbsp;</span>
+                    <span class="Titlee2Peq"></span>
+                </button>
+            </div>
+        </div>
+        <a id="Exportar" style="float:right; margin-top:8px;" class="btn btn-sm btn-success">Exportar</a>
+        <h3 id="Espacios" style="float:right;">&nbsp;&nbsp;</h3>
+        <h3 type="button" id="mod" class="btn btn-info btn-sm " style="float:right;margin-top: 8px;" data-toggle="modal" data-target="#lista">Busqueda Avanzada</h3>
+        <br>
+        <br>
+        <br>
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <hr style="margin-top:5px" />
+    </div>
+</div>
+
+<div>
+    <!-- Modal -->
+    <div class="modal fade" id="lista" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <div style="text-align:center">
+                        <h4 style="float:left" class="modal-title">Busqueda Avanzada</h4>
+                        <h4 style="color:red" id="Error"></h4>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div>
+                                <div class="row form-group">
+                                    <div class="col-md-4">
+                                        <span class="fw-semi-bold"><strong>Comercial:</strong></span>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <select id="comercial" tabindex="-1" style="width:100%" class="select2 form-control">
+                                            <option value="">Todos</option>
+                                            @foreach (var item in ViewBag.Vendedor)
+                                            {
+                                                string variable = "";
+                                                if (ViewBag.id == item.Id)
+                                                {
+                                                    variable = "Selected";
+                                                    <option @variable value="@item.Id">@item.Label</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@item.Id">@item.Label</option>
+                                                }
+                                            }
+                                        </select>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="row form-group">
+                                <div class="col-md-4">
+                                    <span class="fw-semi-bold"><strong>Cliente:</strong></span>
+                                </div>
+                                <div class="col-md-8">
+                                    <select id="cliente" tabindex="-1" style="width:100%" class="select2 form-control">
+                                        <option value="">Todos</option>
+                                        @foreach (var item in ViewBag.clientes)
+                                        {
+                                            <option value="@item.idint">@item.Label</option>
+                                        }
+                                    </select>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="row form-group">
+                                <div class="col-md-4">
+                                    <span class="fw-semi-bold"><strong>Zona:</strong></span>
+                                </div>
+                                <div class="col-md-8">
+                                    <select id="zona" tabindex="-1" style="width:100%" class="select2 form-control">
+                                        <option value="">Todos</option>
+                                        @foreach (var item in ViewBag.Zona)
+                                        {
+                                            <option value="@item.IdZona">@item.NomZona</option>
+                                        }
+                                    </select>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+
+                    <div class="modal-footer">
+
+
+                        &nbsp;&nbsp; <input class="c btn btn-primary" id="filtro" style="float:right;" type="button" value="Generar consulta" onclick=" filtrar()" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<form class="" id="form">
+
+    <input type="hidden" value="Cartera Cliente" name="nombre" />
+    <input type="hidden" value="@DateTime.Now.ToString("hh:mm:ss")" name="hora" />
+    <input type="hidden" value="@DateTime.Now.ToString("dd/MM/yyyy")" name="fecha" />
+
+</form>
+<!--FECHA DE MODIFICACION-->
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else
+    {
+
+        <input type="hidden" id="r" value="" />
+        if (ViewBag.me.FechaModificacion != null)
+        {
+            <input type="hidden" id="ed" value="@ViewBag.me.FechaModificacion" />
+
+        }
+        else
+        {
+            <input type="hidden" id="ed" value="@DateTime.Now" />
+        }
+    }
+}
+<!--FINISH FECHA-->
+
+<div class="row">
+    <div class="col-md-12">
+        <section class="widget">
+            <div id="tabla">
+                @Html.Raw(ViewBag.RenderListado)
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+
+     //Fecha De Modificacion
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+    });
+
+    //Select Busqueda Avanzada
+    function CargarAsesor(idusu) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectVen",
+            data: { idusu: idusu },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#comercial').empty();
+                $('#comercial').append(data);
+            }
+        })
+    }
+    function Cargarzona(id) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "Selectzon",
+            data: { id: id },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#zona').empty();
+                $('#zona').append(data);
+            }, error: function (error) {
+                alert("Error al Cargar Registros");
+            }
+
+        })
+
+    }
+    function CargarCliente(Id) {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "SelectCliente",
+            data: {
+                Id: Id,
+            },
+            success: function (data) {
+                ModalProcesandoHiden();
+                $('#cliente').empty();
+                $('#cliente').append(data);
+            }
+        })
+    }
+
+    $(document).ready(function () {
+        Cargarzona("");
+        CargarCliente("");
+        var idven =  @Html.Raw(Json.Encode(@ViewBag.id_ven));
+        if (idven != 0) {
+            $('#comercial').val(idven);
+        }
+
+        $('#comercial').change(function () {
+
+            if ($(this).val() == 0) {
+                CargarAsesor("");
+                CargarCliente("");
+                Cargarzona("");
+            }
+
+            if ($('#zona').val() == 0) {
+                Cargarzona($(this).val());
+                CargarCliente($(this).val());
+            } else {
+                CargarCliente($('#comercial').val());
+            }
+        });
+
+        $('#zona').change(function () {
+            if ($(this).val() == 0) {
+                CargarCliente("");
+                CargarAsesor("");
+                Cargarzona("");
+            }
+
+            if ($('#comercial').val() == 0) {
+                CargarAsesor($(this).val());
+                CargarCliente($(this).val());
+            } else {
+
+            }
+        });
+
+
+        ModalProcesandoHiden();
+    });
+
+    //Generar Consulta
+    function filtrar() {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "filtroCarteraCliente",
+            type: "POST",
+            data: {
+                comercial: $('#comercial').val(),
+                cliente: $('#cliente').val(),
+                zona: $('#zona').val(),
+            },
+            success: function (Respuesta) {
+                ModalProcesandoHiden();
+                $('#tabla').empty();
+                $('#tabla').append(Respuesta.dataDetalle);
+            },
+            error: function (error) {
+                ModalProcesandoHiden();
+                alert("Error al Cargar Registros");
+            }
+            })
+            $('#lista').modal('hide');
+
+    }
+
+    //Select Estilo
+    $('select').select2({
+        required: true
+    });
+
+    //Exportar Excel
+    $("#Exportar").click(function () {
+        var NombreArchivo = "Reymon" + moment().format('DD-MM-YYYY');
+        var blobURL = tableToExcel();
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+    });
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+            tab_text += "<br><table border='2px'>";
+            tab = document.getElementById('tablaCartera');
+            for (j = 0; j < tab.rows.length; j++) {
+
+                if (!tab.rows[j].outerHTML.includes("columna")) {
+
+                    if (j == 0) {
+                        tab_text += "<tr bgcolor='#a9a9a9'>";
+                    }
+                    else {
+                        tab_text += "<tr>";
+                    }
+                    for (var f = 0; f < tab.rows[j].cells.length; f++) {
+
+                        if (!tab.rows[j].cells[f].outerHTML.includes("display")) {
+                            tab_text += tab.rows[j].cells[f].outerHTML
+                        }
+                        if (tab.rows[j].cells[f].outerHTML.includes("primeraColumna") && f == 0 && contador == true) {
+                            tab_text += tab.rows[j].cells[f].outerHTML
+                            contador = false;
+
+                        }
+                    }
+                    tab_text += "</tr>"
+                }
+                else {
+                    contador = true;
+                }
+            }
+
+            tab_text = tab_text + "</table>";
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    })()
+
+    ModalProcesandoHiden();
+</script>
+
+

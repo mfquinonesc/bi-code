@@ -1,0 +1,481 @@
+﻿@using BI_REYMON.Models.BI_REYMON
+
+@{
+    ViewBag.Title = "Planeacion de despacho";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int auto = 0;
+    string color = "";
+    decimal valor = 0;
+    decimal? porcentaje = 0;
+
+}
+
+<!--Estilos-->
+<style>
+
+    * {
+        font-size: 14px;
+        font-family: Calibri;
+    }
+
+    #w {
+        max-width: 3.0vw !important; /**Ancho por celda*/
+        min-width: 3.0vw !important; /**Ancho por celda*/
+        padding: 1px !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+    }
+
+        #w:hover {
+            width: auto !important;
+            white-space: initial !important;
+            overflow: visible !important;
+            cursor: text !important;
+        }
+
+    tfoot {
+        display: table-header-group !important;
+    }
+
+    #tablePedido tr th {
+        padding: 3px 3px;
+        border-bottom: 1px solid;
+        border-top: 0px solid;
+    }
+
+    #tablePedido tr td {
+        padding: 3px 3px;
+        border-bottom: 1px solid;
+        border-top: 0px solid;
+    }
+
+    thead tr th {
+        background: #696969;
+        color: #ffffff;
+    }
+</style>
+
+<!--Encabezado-->
+<div class="row" style="margin-top:50px">
+    <div class="col-xs-6 col-md-4" style="margin-top:20px"></div>
+
+    <div class="col-xs-6 col-sm-6 col-md-8" style="padding-right:0px; padding-left:0px;padding-right:0px;">
+
+        <div class="col-md-3" style="padding: 0;float: right;width:240px;">
+            <div style="background-color:black;font-size: 20px;float: right;">
+                <h4 class="texto" style="text-align:center;padding-left:10px;padding-right:10px;"><label style="color:yellow;font-size:18px">BI</label>&nbsp; <label style="color:white; font-weight:600;font-size:18px">Planeacion de despacho</label></h4>
+            </div>
+        </div>
+
+        <button onclick="Buscar()" type="button" class="btn btn-info" style="float:right;margin-top:8px;">Buscar</button>
+
+        <div style="padding:1px; float:right;">
+            <input type="text" id="fecha" class="form-control valid" style="float:right; margin-top:8px; margin-right:5px;width:76px;" value="@DateTime.Now.ToString("MM/yyyy")" required="">
+            <label class="form-label" style="float:right; margin-top:15px; margin-right:15px;">Fecha</label>
+        </div>
+
+    </div>
+
+    <div class="col-xs-12 col-sm-12 col-md-12"><hr style="margin-top:5px" /></div>
+
+</div>
+
+<!--Graficas-->
+<div class="row">
+    <div class="col-md-12">
+        <div id="graficaMensual">
+            @Html.Raw(ViewBag.renderGraficaMensual)
+        </div>
+    </div>
+</div>
+
+<br />
+
+<a id="Exportar" style="float:right;" class="btn btn-sm btn-success">Exportar</a>
+<h3> Detalle</h3>
+
+<!--Tabla-->
+<div style="overflow-y:hidden;overflow-x:auto;">
+
+    <div id="tablePedido">
+
+        <table id="tbl1" class="table " style="width:100%;">
+            <thead>
+
+                <tr>
+                    <th style="width: 10px; text-align:center; vertical-align:middle; ">N°</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle; ">Fecha</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle; ">Pedido</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle;">Cliente</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle; ">EMP</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle; ">CAL</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle; ">Punto de envio</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle; ">Fecha Entrega</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle; ">SKU</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle; ">CantPed</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle; ">% Alistado</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle; ">Estado</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle; ">Valor pedido</th>
+                    <th style="width: 10%; text-align: center; vertical-align: middle;">Facturación</th>
+                </tr>
+
+                <tr style=" background-color: #D6EAF8 ; ">
+                    <td colspan="9" style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+                    <td colspan="1" style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+                    <td style="text-align: center; vertical-align: middle; border: 1px dotted black; "></td>
+                </tr>
+
+            </thead>
+            <tfoot>
+                <tr>
+                    @for (int i = 1; i <= 14; i++)
+                    {
+                        <td style="border-bottom: 1px solid; text-align: center; vertical-align: middle;"></td>
+                    }
+                </tr>
+            </tfoot>
+            <tbody>
+                @foreach (GraficaDespacho y in ViewBag.listaPedidos)
+                {
+
+                    <tr>
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle; ">@auto</td>
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@string.Format("{0:dd/MM/yy}", y.Fecha)</td>
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@y.Pedido</td>
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;" id="w">@y.Cliente</td>
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@y.EMP</td>
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@y.Calificacion</td>
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;" id="w">@y.Punto</td>
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@string.Format("{0:dd/MM/yy}", y.FechaEntrega)</td>
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@y.SKU</td>
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@(y.CantPed != 0 ? String.Format("{0:###,0.}", y.CantPed) : "0")</td>
+                        @{
+
+                            if (y.CantFac != 0)
+                            {
+                                valor = Math.Truncate((decimal)(y.CantRem / (y.CantPed + y.CantRem)) * 100);
+
+                                if (valor <= (decimal)90)
+                                {
+                                    color = "#F2DEDE";
+                                }
+                                else if (valor >= (decimal)90)
+                                {
+                                    color = "#DFF0D8";
+                                }
+                            }
+                            else
+                            {
+                                valor = Math.Truncate((decimal)(y.CantRem / (y.CantPed)) * 100);
+
+                                if (valor <= (decimal)90)
+                                {
+                                    color = "#F2DEDE";
+                                }
+                                else if (valor >= (decimal)90)
+                                {
+                                    color = "#DFF0D8";
+                                }
+                            }
+                        }
+
+                        @{decimal asd = ((Math.Truncate((decimal)(y.CantRem / (y.CantPed + y.CantRem) * 100)))); }
+
+                        @if (y.CantFac != 0)
+                        {
+                            <td title="CantPed Alistada: @string.Format("{0:###,0.}",y.CantRem)" style="background-color: @color; width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle; ">@((y.CantRem / (y.CantPed + y.CantRem) * 100) != 0 ? String.Format("{0:0.##} %", Math.Truncate((decimal)(y.CantRem / (y.CantPed + y.CantRem) * 100))) : "0 %")</td>
+                            porcentaje = (y.CantRem / (y.CantPed + y.CantRem) * 100);
+                        }
+                        else
+                        {
+                            <td title="CantPed Alistada: @string.Format("{0:###,0.}",y.CantRem)" style="background-color: @color; width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@((y.CantRem / y.CantPed) * 100 != 0 ? String.Format("{0:0.##} %", Math.Truncate((decimal)(y.CantRem / (y.CantPed)) * 100)) : "0 %")</td>
+                            porcentaje = (y.CantRem / y.CantPed) * 100;
+                        }
+
+                        @if (y.Estado == "Aprobado" && porcentaje > 0)
+                        {
+                            <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">Remisionado</td>
+                        }
+                        else
+                        {
+                            <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;">@y.Estado</td>
+                        }
+
+                        <td style="width: 30px; border-bottom: 1px solid; text-align: center; vertical-align: middle;" id="w">@String.Format("${0:###,0.}", y.VrSubtotal)</td>
+                        <td style="width: 30px; border-bottom: 1px solid; text-align:center; vertical-align: middle;" id="w">@y.Dia</td>
+
+                    </tr>
+
+                    auto++;
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<!--Fecha De Modificacion-->
+<form class="" id="form">
+    <input type="hidden" value="Planeacion Despacho" name="nombre" />
+    <input type="hidden" value="@DateTime.Now.ToString("hh:mm:ss")" name="hora" />
+    <input type="hidden" value="@DateTime.Now.ToString("dd/MM/yyyy")" name="fecha" />
+</form>
+
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (Menu item in ViewBag.me)
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+}
+
+<!--Finish Fecha De Modificacion-->
+
+<script>
+
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+        $('#fecha').datepicker({
+            format: "mm/yyyy",
+            startView: 1,
+            minViewMode: 1,
+            maxViewMode: 2,
+            autoclose: true
+        });
+    });
+
+</script>
+
+<!--Buscar (Filtro)-->
+<script>
+
+    function Buscar() {
+        ModalProcesandoShow();
+        $.ajax({
+            url: "FiltroGraficas",
+            data: {
+                fecha: $('#fecha').val(),
+            },
+            success: function (data) {
+                $('#graficaMensual,#tbl1').empty();
+                $('#graficaMensual').append(data.dataGraficaMensual);
+                ModalProcesandoHiden();
+            },
+            error: function (error) {
+                Mensaje('error', 'Error Al Cargar Registros')
+                ModalProcesandoHiden();
+            }
+        })
+    }
+
+</script>
+
+<!--Exportar-->
+<script>
+
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(decodeURIComponent(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+
+            var header = $("#tbl1 thead").find("tr");
+            tab_text += "<tr style='background-color: #696969; color: #fff;'>" + header[0].innerHTML + "</tr>";
+            tab_text += "<tr style='background-color: #D6EAF8;'>" + header[1].innerHTML + "</tr>";
+
+            var rows = $("#tbl1 tbody tr");
+
+            for (j = 0; j < rows.length; j++) {
+                tab_text = tab_text + "<tr>" + rows[j].innerHTML + "</tr>";
+            }
+            tab_text = tab_text + "</table>";
+
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    })()
+
+    $("#Exportar").click(function () {
+        var NombreArchivo = "Reymon" + moment().format('DD-MM-YYYY');
+        var blobURL = tableToExcel('#tbl1', 'Pagina Inicial');
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+    });
+
+</script>
+
+<!--DataTable-->
+<script>
+
+    $('#tbl1 tfoot tr td').each(function () {
+        var title = $(this).text();
+        var title = $(this).text();
+        var width = 'width: 100%;';
+        var id = '';
+        $(this).html('<input type="text" style="' + width + '" ' + id + ' placeholder="Buscar ' + title + '" />');
+    });
+    var datatable = $('#tbl1').DataTable({
+        "footerCallback": function (row, data, start, end) {
+            var api = this.api(), data;
+
+            // Remove the formatting to get integer data for summation
+            var intVal = function (i) {
+                return typeof i === 'string' ?
+                    i.replace(/[\$,.%<div class="b"></div>]/g, '') * 1 :
+                    typeof i === 'number' ?
+                        i : 0;
+            };
+            /*Total over all pages*/
+            total9 = api
+                .column(9)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            total10 = api
+                .column(10)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            total12 = api
+                .column(12)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            total13 = api
+                .column(13)
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            /*Total over this page*/
+            pageTotal9 = api
+                .column(9, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            pageTotal10 = api
+                .column(10, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+            pageTotal12 = api
+                .column(12, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+            pageTotal13 = api
+                .column(13, { page: 'current' })
+                .data()
+                .reduce(function (a, b) {
+                    return intVal(a) + intVal(b);
+                }, 0);
+
+            // Update Thead
+            var Roww10 = ((parseFloat(pageTotal10 / $("#tbl1").DataTable().rows({ filter: 'applied' }).nodes().length)).toFixed() > 0)
+                ? parseFloat(pageTotal10 / $("#tbl1").DataTable().rows({ filter: 'applied' }).nodes().length).toFixed()
+                : (0);
+
+            this.api().context[0].aoHeader[1][0].cell.innerHTML = ('<strong>' + 'TOTAL:' + '</strong>');
+            this.api().context[0].aoHeader[1][9].cell.innerHTML = ('<strong>' + '' + KeyUp_FormatoModena(pageTotal9) + '' + '</strong>');
+            this.api().context[0].aoHeader[1][10].cell.innerHTML = ('<strong>' + '' + Roww10 + '%' + '</strong>');
+            this.api().context[0].aoHeader[1][12].cell.innerHTML = ('<strong>' + '$' + KeyUp_FormatoModena(pageTotal12) + '</strong>');
+            this.api().context[0].aoHeader[1][13].cell.innerHTML = ('<strong>' + '' + KeyUp_FormatoModena(pageTotal13) + '</strong>');
+
+        },
+        "dom": 'lrtp',
+        "order": [[0, "asc"]],
+        'orderCellsTop': true,
+        'fixedHeader': true,
+        "searching": true,
+        "bFilter": true,
+        "language": {
+            "decimal": ",",
+            "thousands": ".",
+            "sProcessing": "Procesando...",
+            "sLengthMenu": "Mostrar _MENU_ registros",
+            "sZeroRecords": "No se encontraron resultados",
+            "sEmptyTable": "Ningún dato disponible en esta tabla",
+            "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+            "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+            "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+            "sInfoPostFix": "",
+            "sSearch": "Buscar:",
+            "sUrl": "",
+            "sInfoThousands": ",",
+            "sLoadingRecords": "Cargando...",
+            "oPaginate": {
+                "sFirst": "Primero",
+                "sLast": "Último",
+                "sNext": "Siguiente",
+                "sPrevious": "Anterior"
+            },
+            "oAria": {
+                "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+            }
+        },
+        "lengthMenu": [[10, 50, 100, -1], [10, 50, 100, "Todos"]],
+        "iDisplayLength": -1
+    });
+    datatable.columns().every(function () {
+        var that = this;
+        $('input', this.footer()).on('keyup change', function () {
+            if (that.search() !== this.value) {
+                that
+                    .search(this.value)
+                    .draw();
+            }
+        });
+    });
+
+</script>
+
+<script>
+    ModalProcesandoHiden();
+</script>
+

@@ -1,0 +1,151 @@
+﻿
+@model List<BI_REYMON.Utilidades.Objeto>
+@{
+    ViewBag.Title = "ModalClientes";
+    Layout = null;
+}
+
+<style>
+    .ColorFondoEncabezado {
+        background-color: dimgrey;
+    }
+
+    .ColorFondoEncabezadoClaro {
+        background-color: gray;
+    }
+</style>
+
+<style>
+    #Tabla tr th {
+        padding: 3px 3px;
+        border-color: gainsboro;
+    }
+
+    #Tabla tr td {
+        padding: 3px 3px;
+        border-color: gainsboro;
+    }
+
+    #Tabla {
+        border-color: gainsboro;
+    }
+
+    body {
+        font-family: Arial;
+    }
+</style>
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <a id="Exportar4" style="float:right;margin-top: 8px;" class="btn btn-sm btn-success">Exportar</a>
+    <h3 class="modal-title" id="myModalLabel">Total Clientes</h3>
+</div>
+
+<div class="modal-body">
+    <div class="table" style="overflow:auto;height:570px">
+        <table class="table table-responsive table-bordered" id="TablaCliente">
+            <thead>
+                <tr class="ColorFondoEncabezado">
+                    <th style="color:white;text-align:center;">#</th>
+                    <th style="color:white;text-align:center;">NOMBRE</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @{
+                    int i = 0;
+                }
+                @foreach (BI_REYMON.Utilidades.Objeto reg in Model)
+                {
+                    i++;
+
+                    <tr>
+                        <td style="text-align:center">@i</td>
+                        <td style="text-align:center">@reg.Label</td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+<script>
+
+    var datatable = $('#TablaCliente').DataTable({
+        "dom": 'rtpl',
+        "language": {
+            "sProcessing": "Procesando...",
+            "sLengthMenu": "Mostrar _MENU_ registros",
+            "sZeroRecords": "No se encontraron resultados",
+            "sEmptyTable": "Ningún dato disponible en esta tabla",
+            "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+            "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+            "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+            "sInfoPostFix": "",
+            "sSearch": "Buscar:",
+            "sUrl": "",
+            "sInfoThousands": ",",
+            "sLoadingRecords": "Cargando...",
+            "oPaginate": {
+                "sFirst": "Primero",
+                "sLast": "Último",
+                "sNext": "Siguiente",
+                "sPrevious": "Anterior"
+            },
+            "oAria": {
+                "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+            }
+        },
+        "lengthMenu": [[20, 50, 100, -1], [20, 50, 100, "Todos"]],
+        "iDisplayLength": 10
+
+    });
+    var tableToExcel4 = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+            var header = $("#TablaCliente thead").find("tr");
+            tab_text += "<tr bgcolor='#87AFC6'>" + header[0].innerHTML + "</tr>";
+            /* tab_text += "<tr bgcolor='#87AFC6'>" + header[1].innerHTML + "</tr>";*/
+            var rows = $("#TablaCliente tbody tr");
+
+
+            for (j = 0; j < rows.length; j++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rows[j].innerHTML + "</tr>";
+            }
+
+            var rowsf = $("#TablaPuntos tfoot tr");
+
+
+            for (s = 0; s < rowsf.length; s++) {
+
+                tab_text = tab_text + "<tr bgcolor=''>" + rowsf[s].innerHTML + "</tr>";
+            }
+
+            tab_text = tab_text + "</table>";
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    })()
+    $("#Exportar4").click(function () {
+        var NombreArchivo = "Total Clientes";
+        var blobURL = tableToExcel4('TablaCliente', 'test_table');
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+        ModalProcesandoHiden();
+
+    });
+
+</script>
+<script>
+    ModalProcesandoHiden();
+</script>
+

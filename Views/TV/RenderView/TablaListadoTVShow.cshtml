@@ -1,0 +1,33 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    Layout = null;
+}
+
+<table id="tabla" class="table table-lg table-responsive">
+    <thead>
+        <tr style="background-color:#99CCFF;">
+            <th>Accion</th>
+            <th>ID</th>
+            <th>Rol</th>
+            <th>Usuario Creacion</th>
+            <th>Fecha Creacion</th>
+            <th>TV</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (EncabezadoTVShow reg in ViewBag.Listado)
+        {
+            <tr>
+                <td><a href="@Url.Action("RegistroTVShow","TV",new { @rowId = reg.RowID })">Ver</a></td>
+                <td>@reg.RowID</td>
+                <td>@reg.Rol.Nombre</td>
+                <td>@reg.UsuarioCreacion</td>
+                <td>@reg.FechaCreacion</td>
+                <td><a class="btn btn-primary" href="../TV/TV?rowid=@reg.RowID">Ver</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+

@@ -1,0 +1,106 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    ViewBag.Title = "Lista Agrupacion";
+}
+
+<a href="@Url.Action("Agrupacion","Maestro")">Nuevo +</a>
+<script>
+
+    ModalProcesandoHiden();
+
+
+</script>
+<h3>Lista Agrupacion</h3>
+<div class="row">
+    <div class="col-md-12">
+        <section class="widget">
+            <div id="Encabezado">
+                <table class="table">
+                    <thead>
+                        <tr style="background-color:#99CCFF">
+                            <th></th>
+                            <th width='30%'>Nombre</th>
+                            <th width='20%'>Descripcion</th>
+                            <th width='20%'>Usuario Creacion</th>
+                            <th width='20%'>Fecha Creacion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (Agrupacion item in ViewBag.lista)
+                        {
+                            <tr>
+                                <td>
+                                    <a href="@Url.Action("Agrupacion","Maestro",new { @rowId = item.RowID })">Ver</a>
+                                </td>
+                                <td>@item.Nombre</td>
+                                <td>@item.Descripcion</td>
+                                <td>@item.UsuarioCreacion</td>
+                                <td>@item.FechaCreacion</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (Menu item in ViewBag.me)
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+}
+<script>
+
+    $('Table').dataTable({
+        "language": {
+            "paginate": {
+                "previous": "Anterior",
+                "next": "Siguiente",
+            },
+            "info": "Mostrando página _PAGE_ de _PAGES_",
+            "infoEmpty": "No existen registros para presentar",
+            "emptyTable": "Sin información disponible en la tabla",
+            "lengthMenu": "Ver _MENU_ registros",
+            "search": "Buscar:",
+            "sInfoFiltered": "(filtrado de _MAX_ registros totales)",
+        }
+    });
+
+</script>
+<script>
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "última Actualización:&nbsp;" + fe;
+    })
+    $(document).ready(function () {
+        $('select').select2({
+            required: true
+        });
+    })
+
+</script>

@@ -1,0 +1,247 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    ViewBag.Title = "Detalle Ventas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{
+
+    ViewBag.rol = Session["rolUser"];
+
+}
+<style>
+    * {
+        font-family: Calibri;
+    }
+</style>
+
+<div class="row">
+    <div class="col-xs-6 col-md-4" style="margin-top:10px">
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-8" style="padding-right:0px; padding-left:0px;">
+        <div class="col-md-3" style="padding: 0;float: right;width: 214px;">
+            <div style="float:right;">
+                <button class="btnTitlee2" style="vertical-align:middle">
+                    <span class="TitleePeq">BI&nbsp;</span>
+                    <span class="Titlee2Peq"></span>
+                </button>
+            </div>
+        </div>
+        <a id="Exportar" onclick="tableToExcel()" style="float:right;margin-top: 8px;margin-right:8px;" class="btn btn-sm btn-success">Exportar</a>
+        <h3 id="Espacios" style="float:right;">&nbsp;&nbsp;</h3>
+        <h3 type="button" id="mod" class="btn btn-info btn-sm " style="float:right;margin-top: 8px;" data-toggle="modal" data-target="#lista">Busqueda Avanzada</h3>
+        <br>
+        <br>
+        <br>
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <hr style="margin-top:5px" />
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="lista" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Busqueda Avanzada</h4>
+            </div>
+            <div class="modal-body">
+                <form action="/PaginaWeb/Detalle_ventas" method="post">
+                    <div class="panel panel-info">
+                        <div class="panel-heading"></div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="row form-group">
+                                        <div class="col-md-4">
+                                            <span class="fw-semi-bold"><strong>CO:</strong></span>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <select id="CO" name="COD" style="width:100%" class="form-control js-example-basic-single select2">
+                                                <option value="">Seleccione...</option>
+                                                @foreach (var item in ViewBag.CO)
+                                                {
+                                                    <option value="@item.CO">@item.CO</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="row form-group">
+                                        <div class="col-md-4">
+                                            <span class="fw-semi-bold"><strong>Documento:</strong></span>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <select id="tipo" name="tipo" style="width:100%" class="form-control js-example-basic-single select2">
+                                                <option value="">Seleccione...</option>
+                                                @foreach (var item2 in ViewBag.documento)
+                                                {
+                                                    <option value="@item2.DOCUMENTO">@item2.DOCUMENTO</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="row form-group">
+                                        <div class="col-md-4">
+                                            <span class="fw-semi-bold"><strong>Desde:</strong></span>
+                                        </div>
+                                        <div class="col-md-8">
+                                            @if (ViewBag.fecha != null)
+                                            {
+                                                <input type="text" name="fecha" id="fecha" class="select2 form-control" style=" border-radius: 5px;" value="@ViewBag.fecha" />
+                                            }
+                                            else
+                                            {
+                                                <input type="text" name="fecha" id="fecha" class="select2 form-control" style=" border-radius: 5px;" value="@DateTime.Now.ToString("yyyyMMdd")" />
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="row form-group">
+                                        <div class="col-md-4">
+                                            <span class="fw-semi-bold"><strong>Hasta:</strong></span>
+                                        </div>
+                                        <div class="col-md-8">
+                                            @if (ViewBag.fecha2 != null)
+                                            {
+                                                <input type="text" name="fecha2" id="fecha2" class="select2 form-control" style=" border-radius: 5px;" value="@ViewBag.fecha2" />
+                                            }
+                                            else
+                                            {
+                                                <input type="text" name="fecha2" id="fecha2" class="select2 form-control" style=" border-radius: 5px;" value="@DateTime.Now.ToString("yyyyMMdd")" />
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="modal-footer">
+                        &nbsp;&nbsp; <input class="c btn btn-primary" id="filtro" style="float:right;" type="submit" value="Generar consulta" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form class="" id="form">
+
+    <input type="hidden" value="Analisis Pedidos" name="nombre" />
+    <input type="hidden" value="@DateTime.Now.ToString("hh:mm:ss")" name="hora" />
+    <input type="hidden" value="@DateTime.Now.ToString("dd/MM/yyyy")" name="fecha" />
+
+</form>
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (Menu item in ViewBag.me)
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+}
+<div class="row">
+
+    <section class="widget">
+        <div class="col-lg-12" id="Detalle">
+            @Html.Partial("RenderView/Listaweb")
+        </div>
+    </section>
+</div>
+@section Scripts{
+
+    <script>
+
+        if (screen.width <= 1000) {
+            $("#Espacios").hide();
+
+        }
+
+        $("#cambiar").on('change', function () {
+            var i = $("#cambiar").val();
+            $("#r").val(i);
+        });
+
+        $(document).ready(function () {
+            var fe = $("#ed").val();
+            document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+        })
+        $(document).ready(function () {
+            $('select').select2({
+                required: true
+            });
+        })
+
+        $(document).ready(function () {
+            $('#fecha2 , #fecha').datepicker({
+                format: "yyyymmdd",
+                autoclose: true
+            });
+
+        });
+
+        $(document).ready(function () {
+            $('#filtro').on('click', function () {
+
+                $('#lista').modal('hide');
+            });
+        });
+
+        function Send(id) {
+            debugger
+            $.ajax({
+                url: "Reemp",
+                data: {
+                    id: id
+
+                },
+                success: function (data) {
+                    $("#m").modal('show');
+                    $('#contenido').html(data);
+
+                },
+
+            })
+        }
+        $('#close').click(function () {
+            $('#m').modal('hide');
+        });
+
+    </script>
+    <script>
+
+        ModalProcesandoHiden();
+
+    </script>
+}

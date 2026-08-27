@@ -1,0 +1,310 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@using System;
+@{
+    ViewBag.Title = "Info_RecaudoZona";
+    Layout = null;
+    List<RecaudoCartera> recaudoCarteras = ViewBag.Cartera;
+    decimal TotalCartera = (decimal)(recaudoCarteras.Sum(x => x.Cumplido) + recaudoCarteras.Sum(x => x.Proyeccion) + recaudoCarteras.Sum(x => x.Vencido));
+    decimal TotalRecaudo = (decimal)(recaudoCarteras.Sum(x => x.PagoCumplido) + recaudoCarteras.Sum(x => x.PagoProyeccion) + recaudoCarteras.Sum(x => x.PagoVencido));
+    //DateTime LastDay = new DateTime(DateTime.Today.Year, DateTime.Today.Month + 1, 1).AddDays(-1);
+    int PorcenOne = 0;
+    int PorcenTwo = 0;
+    int PorcenThree = 0;
+    int PorcenFour = 0;
+
+    if (TotalCartera != 0)
+    {
+        PorcenOne = int.Parse(Math.Round((decimal)(recaudoCarteras.Sum(x => x.PagoCumplido) / TotalRecaudo) * 100).ToString());
+        PorcenTwo = int.Parse(Math.Round((decimal)(recaudoCarteras.Sum(x => x.PagoProyeccion) / TotalRecaudo) * 100).ToString());
+        PorcenThree = int.Parse(Math.Round((decimal)(recaudoCarteras.Sum(x => x.PagoVencido) / TotalRecaudo) * 100).ToString());
+        PorcenFour = int.Parse(Math.Round((decimal)(TotalRecaudo/ TotalCartera) * 100).ToString());
+    }
+}
+<script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+
+<style>
+    * {
+        font-family: Calibri;
+    }
+
+    .vl {
+        margin-top: 13px;
+        border-left: 2px solid #D0D3D4;
+        height: 50px;
+        width: 1px;
+    }
+
+    .v2 {
+        margin-top: 13px;
+        height: 50px;
+        width: 1px;
+    }
+
+    .scrolling-wrapper .card {
+        display: inline-block;
+    }
+
+    .card {
+        height: 75px;
+        text-align: center;
+    }
+
+    .centro {
+        text-align: center;
+    }
+
+    #CarteraTotal tr th {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #CarteraTotal tr td {
+        padding: 3px 3px;
+        border-color: gray;
+    }
+
+    #CarteraTotal {
+        border-color: gray;
+    }
+
+        #CarteraTotal tr th {
+            padding: 3px 3px;
+            border-color: gray;
+        }
+
+        #CarteraTotal tr td {
+            padding: 3px 3px;
+            border-color: gray;
+        }
+
+    #CarteraTotal {
+        border-color: gray;
+    }
+</style>
+
+<style>
+    #chartdiv {
+        width: 100%;
+        height: 303px;
+    }
+
+        #chartdiv tspan {
+            font-size: 12px;
+        }
+</style>
+
+<div style="width:100%;height:800px">
+
+    <div class="col-md-6 w3-responsive" style="padding:0;height:auto">
+
+        <div class="" style=" border: 2px solid #E7E7E7; height: auto;margin:10px">
+            <div style="text-align:center; background-color:#EBEBEB">
+                <strong>
+                    <span class="texto1" style="font-size: 15px!important; color:darkgrey;
+                   font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight: 600;">
+                        PROYECCION DE RECAUDO
+                    </span>
+                </strong>
+            </div>
+            <div align="center">
+                <br>
+                <table align="center" id="CarteraTotal" style="background-color:white;border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:12px;width: 90%;" class="table table-bordered table-lg mt-lg mb-0 ">
+                    <tr style="color:#222d32;">
+                        <td style="text-align: center; background-color: #11dfc0"><b>CONCEPTO</b></td>
+                        <td style="text-align: center; background-color: #11dfc0"><b>PROYECCION</b> </td>
+                        <td style="text-align: center; background-color: #96f78c"><b>RECAUDO</b></td>
+                        <td style="text-align: center; background-color: #96f78c"><b>CUMPL %</b></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:center"><b>CON PRONTO PAGO</b></td>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.Cumplido))</td>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.PagoCumplido))</td>
+                        <td style="text-align:center">  <b>@string.Format("{0:###,0.}%", (recaudoCarteras.Sum(x => x.Cumplido) != 0) ? ((recaudoCarteras.Sum(x => x.PagoCumplido) / recaudoCarteras.Sum(x => x.Cumplido)) * 100) : (0)) </b></td>
+                    </tr> 
+                    <tr>
+                        <td style="text-align:center"><b>PRÓXIMO A VENCER</b></td>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.Proyeccion))</td>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.PagoProyeccion))</td>
+                        <td style="text-align:center">  <b>@string.Format("{0:###,0.}%", (recaudoCarteras.Sum(x => x.Proyeccion) != 0) ? ((recaudoCarteras.Sum(x => x.PagoProyeccion) / recaudoCarteras.Sum(x => x.Proyeccion)) * 100) : (0)) </b></td>
+                    </tr> 
+                    <tr>
+                        <td style="text-align:center"><b>CARTERA EN MORA</b></td>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.Vencido))</td>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.PagoVencido))</td>
+                        <td style="text-align:center">  <b>@string.Format("{0:###,0.}%", (recaudoCarteras.Sum(x => x.Vencido) != 0) ? ((recaudoCarteras.Sum(x => x.PagoVencido) / recaudoCarteras.Sum(x => x.Vencido)) * 100) : (0)) </b></td>
+                    </tr> 
+                    <tr>
+                        <td style="text-align:center; background-color: #13cdb1"> <b>TOTAL </b></td>
+                        <td style="text-align:center; background-color: #13cdb1"> <b>@string.Format("${0:###,0.}", TotalCartera) </b></td>
+                        <td style="text-align:center; background-color: #96f78c"> <b>@string.Format("${0:###,0.}", TotalRecaudo) </b></td>
+                        <td style="text-align:center; background-color: #96f78c"> <b>@string.Format("{0:###,0.}%", (TotalCartera != 0) ? ((TotalRecaudo / TotalCartera) * 100) : (0)) </b></td>
+                    </tr>
+                </table>
+                <b>NOTA: ESTA PROYECCIÓN NO INCLUYE LOS PAGOS DE CONTADO</b>
+            </div>
+            <div style="text-align: center" >
+                <br><br><br>
+                <table align="center" id="CarteraTotal" style="background-color:white;border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:12px;width: 70%;" class="table table-bordered table-lg mt-lg mb-0 ">
+                    <tr style="color:#222d32;">
+                        <td style="text-align: center; background-color: #11dfc0"><b>CONTADOS</b></td>
+                        <td style="text-align:center">  <b>@string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.PagoContado))</b></td>
+                    </tr>
+                    <tr style="color:#222d32;">
+                        <td style="text-align: center; background-color: #11dfc0"><b>TOTAL RECAUDO</b></td>
+                        <td style="text-align:center">  <b>@string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.PagoContado)+TotalRecaudo)</b></td>
+                    </tr>
+                </table>
+                <br><br>
+            </div>
+        </div> 
+    </div>
+
+    <div class="col-md-6 w3-responsive" style="padding: 0; border: 2px solid #E7E7E7; height: auto; margin-top: 10px;">
+        <div style="text-align:center; background-color:#EBEBEB">
+            <strong>
+                <span class="texto1" style="font-size: 15px!important; color:darkgrey;
+                           font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight: 600;">
+                    RECAUDO
+                </span>
+            </strong>
+        </div>
+
+        @if (PorcenFour < 80 && PorcenFour >= 0)
+        {
+            <div style="text-align: center; float: left; margin: 0px; background-color: #fe734b">
+                <h1>@string.Format("{0:###,0.}%", (TotalCartera != 0) ? ((TotalRecaudo / TotalCartera) * 100) : (0)) </h1>
+                <img src="~/Content/img/carteratriste.jpg" alt="Alternate Text" style="width: 150px; height: 150px " />
+            </div>
+        }
+        else if (PorcenFour < 90 && PorcenFour >= 80)
+        {
+            <div style="text-align: center; float: left; margin: 0px; background-color: #fbf33f">
+                <h1>@string.Format("{0:###,0.}%", (TotalCartera != 0) ? ((TotalRecaudo / TotalCartera) * 100) : (0)) </h1>
+                <img src="~/Content/img/carterapensativo.jpg" alt="Alternate Text" style="width: 150px; height: 150px " />
+            </div>
+        }
+
+        else if (PorcenFour >= 90)
+        {
+            <div style="text-align: center; float: left; margin: 0px; background-color: #96f78c">
+                <h1>@string.Format("{0:###,0.}%", (TotalCartera != 0) ? ((TotalRecaudo / TotalCartera) * 100) : (0)) </h1>
+                <img src="~/Content/img/carterafeliz.jpg" alt="Alternate Text" style="width: 150px; height: 150px " />
+            </div>
+        }
+
+
+        <canvas id="Grafico_Porcentual" style="max-height:320px;max-width:320px;margin:0px auto"></canvas>
+
+    </div>
+
+<!--
+    <div class="col-md-12 w3-responsive" style="padding: 0; border: 2px solid #E7E7E7; height: auto; margin-top: 10px;">
+
+
+        <div class="" style=" border: 2px solid #E7E7E7; height: auto;margin:10px">
+            <div style="text-align:center; background-color:#EBEBEB">
+                <strong>
+                    <span class="texto1" style="font-size: 15px!important; color:darkgrey;
+                   font-family: 'Source Sans Pro','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight: 600;">
+                        ESTADO DE CARTERA
+                    </span>
+                </strong>
+            </div>
+            <div style="text-align: center" >
+                <br>
+                <table align="center" id="CarteraTotal" style="background-color:white;border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:12px;width: 90%;" class="table table-bordered table-lg mt-lg mb-0 ">
+                    <tr style="color:#222d32;">
+                        <td style="text-align: center; background-color: #11dfc0 "><b>TOTAL CARTERA</b> </td>
+                        <td style="text-align: center; background-color: #11dfc0 "><b>CORRIENTE</b> </td>
+                        <td style="text-align: center; background-color: #EE6983 "> <b>VENCIDO</b></td>
+                        <td style="text-align: center; background-color: #F1A661 ">  <b>Cartera en Mora 1 - 10 Días</b></td>
+                        <td style="text-align: center; background-color: #F1A661 ">  <b>Cartera en Mora 11 - 30 Días</b></td>
+                        <td style="text-align: center; background-color: #F1A661 ">  <b>Cartera en Mora 31 - 60 Días</b></td>
+                        <td style="text-align: center; background-color: #F1A661 ">  <b>Cartera en Mora mas de 61 Días</b></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.Vencido))</td>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.Vencido))</td>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.Vencido))</td>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.Vencido))</td>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.PagoVencido))</td>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.PagoVencidoPP))</td>
+                        <td style="text-align:center">  @string.Format("${0:###,0.}", recaudoCarteras.Sum(x => x.PagoVencidoPP))</td>
+                    </tr>
+
+                    <tr>
+                        <td style="text-align:center"><b>PARTIC %</b> </td>
+                        <td style="text-align:center"> <b>@string.Format("{0:###,0.}%", (TotalCartera != 0) ? ((TotalRecaudo / TotalCartera) * 100) : (0)) </b></td>
+                        <td style="text-align:center"> <b>@string.Format("{0:###,0.}%", (TotalCartera != 0) ? ((TotalRecaudo / TotalCartera) * 100) : (0)) </b></td>
+                        <td style="text-align:center"> <b>@string.Format("{0:###,0.}%", (TotalCartera != 0) ? ((TotalRecaudo / TotalCartera) * 100) : (0)) </b></td>
+                        <td style="text-align:center"> <b>@string.Format("{0:###,0.}%", (TotalCartera != 0) ? ((TotalRecaudo / TotalCartera) * 100) : (0)) </b></td>
+                        <td style="text-align:center"> <b>@string.Format("{0:###,0.}%", (TotalCartera != 0) ? ((TotalRecaudo / TotalCartera) * 100) : (0)) </b></td>
+                        <td style="text-align:center"> <b>@string.Format("{0:###,0.}%", (TotalCartera != 0) ? ((TotalRecaudo / TotalCartera) * 100) : (0)) </b></td>
+                    </tr>
+                </table>
+            </div>
+            <div style="text-align: center" >
+                <br><br>
+                <table align="center" id="CarteraTotal" style="background-color:white;border-color:gainsboro;font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:12px;width: 70%;" class="table table-bordered table-lg mt-lg mb-0 ">
+                    <tr style="color:#222d32;">
+                        <td style="text-align: center; background-color: #11dfc0"><b>CARTERA JURIDICA</b></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:center">  <b>$ - </b></td>
+                    </tr>
+                </table>
+                <br><br>
+            </div>
+
+
+        </div>
+    </div>
+
+
+</div> 
+-->
+<script>
+
+
+
+    const $grafica = document.querySelector("#Grafico_Porcentual");
+    const data = {
+        labels: [
+            'CON PRONTO PAGO @PorcenOne%',
+            'PRÓXIMO A VENCER @PorcenTwo%',
+            'CARTERA EN MORA @PorcenThree%'
+        ],
+        datasets: [{
+
+            data: [@PorcenOne, @PorcenTwo, @PorcenThree],
+            backgroundColor: [
+                '#11dfc0',
+                '#f1f802',
+                '#96f78c'
+            ],
+            hoverOffset: 6
+        }]
+    };
+    const options = {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        tooltips: {
+            callbacks: {
+                label: function (tooltipItem, data) {
+                    return data['labels'][tooltipItem['index']] + ': ' + data['datasets'][0]['data'][tooltipItem['index']] + '%';
+                }
+            }
+        }
+    };
+
+    var myPieChart = new Chart($grafica, {
+
+        type: 'pie',
+        data: data,
+        options: options
+    });
+
+</script>

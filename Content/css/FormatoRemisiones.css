@@ -1,0 +1,239 @@
+﻿@media print {
+    /*#div1, #div2 {
+        width: 50%;
+        border: 0 !important;
+        float: left;
+    }
+    table {
+    border-spacing: 0;
+    border-collapse: collapse;
+    }
+
+    #Imprimir {
+        display: none;
+    }
+
+    .report-content-cell {
+        display: block;
+    }
+    .ColorNegroTabla {
+        background-color: #454342;
+        text-align: center;
+        border-top: 0 !important;
+        border: 1px solid grey;
+    }
+
+    .textoColorNTabla {
+        margin: 0;
+        color: white;
+    }
+
+    .TH1 {
+        padding: 0;
+        background-color: lightgray;
+        text-align: center;
+        height: 10px;
+        border: 1px solid grey;
+    }
+
+    .TH2 {
+        text-align: center;
+        border: 1px solid grey;
+    }
+
+
+    .TH3 {
+        padding: 0;
+        background-color: lightgray;
+        text-align: center;
+        height: 10px;
+        border: 1px solid grey;
+    }
+
+
+    .TH4 {
+        text-align: left;
+        padding-top: 1px;
+        border: 1px solid grey;
+    }
+
+    .TH4V2 {
+        text-align: center;
+        padding-top: 1px;
+        border: 1px solid grey;
+    }
+
+    .ThH5 {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .TdH1 {
+        padding: 0;
+        background-color: lightgray;
+        text-align: center;
+        height: 10px;
+        border-right: 1px solid lightgray;
+        border: 1px solid grey;
+    }
+
+    .Th2H6 {
+        font-weight: 300;
+        margin-bottom: 0;
+    }
+
+    .Th2H6No2 {
+        font-weight: 300;
+        margin: 0;
+    }
+
+    .Th2H6No3 {
+        font-weight: 700;
+        margin-bottom: 0;
+    }
+
+    .Th4H6No1 {
+        font-weight: 500;
+        margin: 0;
+        padding-left: 5PX;
+    }
+
+    .Th4H6No2 {
+        font-weight: 500;
+        margin: 0;
+    }
+
+    .TdH1H5 {
+        margin: 0;
+        font-weight: 600
+    }*/
+
+    #div1, #div2 {
+        width: 50%;
+        border: 0 !important;
+        float: left;
+    }
+
+    body, h4, h5, h6 {
+        font-family: Calibri !important;
+    }
+
+    /* estilos tabla */
+    .ColorNegroTabla {
+        background-color: #454342;
+        text-align: center;
+        border: 1px solid grey;
+    }
+
+    .textoColorNTabla {
+        margin: 0;
+        color: white;
+    }
+
+    .TH1 {
+        border-top: 0px !important;
+        padding: 0;
+        background-color: lightgray;
+        text-align: center;
+        height: 10px;
+        border: 1px solid grey;
+    }
+
+    .TH2 {
+        text-align: center;
+        border: 1px solid grey;
+    }
+
+
+    .TH3 {
+        padding: 0;
+        background-color: lightgray;
+        text-align: center;
+        height: 10px;
+        border: 1px solid grey;
+    }
+
+
+    .TH4 {
+        text-align: left;
+        padding-top: 1px;
+        border: 1px solid grey;
+    }
+
+    .TH4V2 {
+        text-align: center;
+        padding-top: 1px;
+        border: 1px solid grey;
+    }
+
+    .ThH5 {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .TdH1 {
+        padding: 0;
+        background-color: lightgray;
+        text-align: center;
+        height: 10px;
+        border-right: 1px solid lightgray;
+        border: 1px solid grey;
+    }
+
+    .Th2H6 {
+        font-weight: 300;
+        margin-bottom: 0;
+    }
+
+    .Th2H6No2 {
+        font-weight: 300;
+        margin: 0;
+    }
+
+    .Th2H6No3 {
+        font-weight: 700;
+        margin-bottom: 0;
+    }
+
+    .Th4H6No1 {
+        font-weight: 500;
+        margin: 0;
+        padding-left: 5PX;
+    }
+
+    .Th4H6No2 {
+        font-weight: 500;
+        margin: 0;
+    }
+
+    .TdH1H5 {
+        margin: 0;
+        font-weight: 600
+    }
+    /*Fin estulos tabla*/
+    .report-container {
+        counter-reset: pageTotal;
+    }
+
+        .report-container tfoot {
+            counter-increment: pageTotal;
+        }
+
+    #pageNumbers {
+        counter-reset: currentPage;
+    }
+
+        #pageNumbers div:before {
+            counter-increment: currentPage;
+            content: "Page " counter(currentPage) " of ";
+        }
+
+        #pageNumbers div:after {
+            content: counter(pageTotal);
+        }
+
+    table {
+        border-spacing: 0;
+        border-collapse: collapse;
+    }
+}

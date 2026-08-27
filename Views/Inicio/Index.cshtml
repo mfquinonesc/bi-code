@@ -1,0 +1,538 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<style class="cp-pen-styles">
+    .scrolling-wrapper {
+        overflow-x: scroll;
+        overflow-y: hidden;
+        white-space: nowrap;
+    }
+
+        .scrolling-wrapper .card {
+            display: inline-block;
+        }
+
+    .scrolling-wrapper-flexbox {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+        .scrolling-wrapper-flexbox .card {
+            flex: 0 0 auto;
+            margin-right: 3px;
+        }
+
+    .card {
+        height: 75px;
+    }
+
+    .scrolling-wrapper, .scrolling-wrapper-flexbox {
+        height: 75px;
+        width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+        .scrolling-wrapper::-webkit-scrollbar, .scrolling-wrapper-flexbox::-webkit-scrollbar {
+            display: none;
+        }
+</style>
+
+<style>
+
+    .slick-prev:before, .slick-next:before {
+        color: black !important;
+    }
+
+    .container-fluid {
+        padding: 0;
+    }
+
+    .vl {
+        margin-top: 13px;
+        border-left: 1px solid #D0D3D4;
+        height: 50px;
+        width: 1px;
+    }
+
+    body {
+        background: #ccc;
+    }
+
+    #cloud {
+        height: 120px;
+        background-color: lightgrey;
+        top: 50px;
+        left: 50px;
+        border-radius: 100px;
+    }
+    /*
+        .hr {
+            border: none;
+            border-left: 1px solid #D0D3D4;
+            height: 50px;
+        }
+    */
+    .content-wrapper, right-side {
+        background-color: white !important;
+    }
+
+    .texto {
+        padding-left: 7px;
+        padding-right: 8px;
+        text-align: center;
+        height: 80px;
+        background-color: #ECF0F1;
+        border-top: 1px solid #D0D3D4;
+    }
+
+    .valores {
+        color: #507090;
+    }
+</style>
+
+<style>
+    hr.style13 {
+        height: 10px;
+        border: 0;
+        box-shadow: 0 10px 10px -10px #8c8b8b inset;
+    }
+
+    .row {
+        margin-right: 0px;
+        margin-left: -10px;
+    }
+
+    .counter {
+        font-family: 'Nunito Sans', sans-serif;
+        background: #fff;
+        text-align: center;
+        width: 130px;
+        min-height: 145px;
+        padding: 0px 0px;
+        margin: 0 auto;
+        border-radius: 40px;
+        box-shadow: 0 8px 5px rgba(0, 0, 0, 0.2);
+        position: relative;
+    }
+
+        .counter:before {
+            content: '';
+            background-color: #9DD662;
+            height: 80px;
+            width: 100%;
+            border-radius: 30px 30px 0 0;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .counter .counter-icon {
+            color: #fff;
+            background: #7CA936;
+            font-size: 35px;
+            line-height: 90px;
+            width: 90px;
+            height: 100px;
+            margin: 0 auto 10px;
+            border-radius: 10px 10px 0 0;
+            transform: translateY(-20px);
+            position: relative;
+            clip-path: polygon(0% 0%, 100% 0, 100% 70%, 50% 100%, 0 70%);
+        }
+
+            .counter .counter-icon:before {
+                content: "";
+                background: #8AC248;
+                width: 120px;
+                height: 90px;
+                border-radius: 10px 10px 0 0;
+                transform: translateX(-50%);
+                position: absolute;
+                top: 0;
+                left: 50%;
+                z-index: -1;
+                clip-path: polygon(0% 0%, 100% 0, 100% 70%, 50% 100%, 0 70%);
+            }
+
+        .counter:hover .counter-icon i {
+            transform: rotate(360deg);
+            transition: all 0.3s ease;
+        }
+
+        .counter h3 {
+            color: #333;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: -15px 0 5px 0;
+        }
+
+        .counter h4 {
+            color: gray;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin: 0px 0 0px 0;
+        }
+
+        .counter .counter-value {
+            color: #7CA936;
+            font-size: 20px;
+            font-weight: 600;
+            display: block;
+        }
+
+        /*Rojo*/
+        .counter.red:before {
+            background-color: #FD6D4B;
+        }
+
+        .counter.red .counter-icon:before {
+            background-color: #EA5736;
+        }
+
+        /*Azul*/
+        .counter.blue:before {
+            background-color: #5A9BEF;
+        }
+
+        .counter.blue .counter-icon:before {
+            background-color: #367DCB;
+        }
+
+        /*Gris*/
+        .counter.gray:before {
+            background-color: #777;
+        }
+
+        .counter.gray .counter-icon:before {
+            background-color: #666;
+        }
+
+        /*Light Naranja*/
+        .counter.orange:before {
+            background-color: #F6A374;
+        }
+
+        .counter.orange .counter-icon:before {
+            background-color: #eb5f0f;
+        }
+
+        /*Lila*/
+        .counter.lila:before {
+            background-color: #D774F7;
+        }
+
+        .counter.lila .counter-icon:before {
+            background-color: #b60eec;
+        }
+
+    /*    @@media screen and (max-width:990px) {
+        .counter {
+            margin-bottom: 40px;
+        }
+    }*/
+
+
+</style>
+
+<!--Encabezado-->
+<div id="divsuperior" style="padding: 0" class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12" style="padding-right:0;">
+        <!--Titulo BI-->
+        <div class="col-md-3" style="padding: 0;float: right;width: 214px;">
+            <button class="btnTitleeDash" style="vertical-align:middle">
+                <span class="TitleeDash">BI&nbsp;</span>
+                <span class="TitleeDash2"></span>
+            </button>
+        </div>
+        <div id="ConteEscritorio" style="float: right;width:107px" class="col-md-2"></div>
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md-12">
+        <hr style="margin-top:5px" />
+    </div>
+</div>
+
+
+@{
+    //Service Level N°3
+    decimal VPEDFAC = 90;
+    VPEDFAC = (ViewBag.ped != 0) ? ((ViewBag.fac / ViewBag.ped) * 100) : (0);
+
+}
+
+<div @*style="display: flex; justify-content: center; align-items: center;"*@>
+
+
+    <div class="row" style=" display: flex; justify-content: center;">
+        @*Picking N°1*@
+        @*<div name="cards" class="col-xs-6 col-sm-4" style="width: 195px; height: 150px; padding: 0; margin-top: 40px ">
+                <div class="counter">
+                    <div class="counter-icon">
+                        <i class="fa fa-hand-lizard-o"></i>
+                    </div>
+                    <div class="counter-content">
+                        <h3>Picking</h3>
+                        <span class="counter-value">0</span>
+                        <h4>@DateTime.Now.ToString("dd/MM")</h4>
+                    </div>
+                </div>
+            </div>*@
+
+        @*Service Level N°2*@
+        <div name="cards" class="col-xs-6 col-sm-4" style="width: 195px; height: 150px; padding: 0; margin-top: 40px ">
+            <div class="counter red">
+                <div class="counter-icon" style="background-color: #D14026;">
+                    <i class="fa fa-line-chart"></i>
+                </div>
+                <div class="counter-content">
+                    <h3>Service Level</h3>
+
+                    @if (VPEDFAC < 90)
+                    {
+                        <div style="display: flex; justify-content: center; align-items: center;">
+                            <span class="counter-value" style="color: #FF712A;">@String.Format("{0:###,0.}%", VPEDFAC)</span>
+                            <span style="color: #FF712A; font-size: 20px; font-weight: 600;">%</span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div style="display: flex; justify-content: center; align-items: center;">
+                            <span class="counter-value" style="color: #1ABC9C;">@String.Format("{0:###,0.}%", VPEDFAC)</span>
+                            <span style="color: #1ABC9C; font-size: 20px; font-weight: 600;">%</span>
+                        </div>
+                    }
+
+                    <h4>@ViewBag.dia</h4>
+                </div>
+            </div>
+        </div>
+
+        @*On Time Delivery Level N°3*@
+        <div name="cards" class="col-xs-6 col-sm-4" style="width: 195px; height: 150px; padding: 0; margin-top: 40px ">
+            <div class="counter blue">
+                <div class="counter-icon" style="background-color: #2A70B5; ">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="counter-content">
+                    <h3>On Time Delivery</h3>
+                    @if (ViewBag.ontime < 90)
+                    {
+                        <div style="display: flex; justify-content: center; align-items: center;">
+                            <span class="counter-value" style="color: #FF712A;">@String.Format("{0:###,0.}%", (ViewBag.ontime == null) ? (0) : (ViewBag.ontime))</span>
+                            <span style="color: #FF712A; font-size: 20px; font-weight: 600;">%</span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div style="display: flex; justify-content: center; align-items: center;">
+                            <span class="counter-value" style="color: #1ABC9C;">@String.Format("{0:###,0.}%", (ViewBag.ontime == null) ? (0) : (ViewBag.ontime))</span>
+                            <span style="color: #1ABC9C; font-size: 20px; font-weight: 600;">%</span>
+                        </div>
+                    }
+                    <h4>@ViewBag.dia</h4>
+                </div>
+            </div>
+        </div>
+
+        @*Shipping Units Level N°4*@
+        @*<div name="cards" class="col-xs-6 col-sm-4" style="width: 195px; height: 150px; padding: 0; margin-top: 40px ">
+                <div class="counter gray">
+                    <div class="counter-icon" style="background-color: #444; ">
+                        <i class="fa fa-rocket"></i>
+                    </div>
+                    <div class="counter-content">
+                        <h3>Shipping Units</h3>
+                        <span class="counter-value">0</span>
+                        <h4>@DateTime.Now.ToString("dd/MM")</h4>
+                    </div>
+                </div>
+            </div>*@
+
+        @*Receiving Units Level N°5*@
+        @*<div name="cards" class="col-xs-6 col-sm-4" style="width: 195px; height: 150px; padding: 0; margin-top: 40px ">
+                <div class="counter orange">
+                    <div class="counter-icon" style="background-color: #ba5821; ">
+                        <i class="fa fa-upload"></i>
+                    </div>
+                    <div class="counter-content">
+                        <h3>Receiving Units</h3>
+                        <span class="counter-value">0</span>
+                        <h4>@DateTime.Now.ToString("dd/MM")</h4>
+                    </div>
+                </div>
+            </div>*@
+
+        @*Picking /Hour Level N°6*@
+        @*<div name="cards" class="col-xs-6 col-sm-4" style="width: 195px; height: 150px; padding: 0; margin-top: 40px ">
+                <div class="counter lila">
+                    <div class="counter-icon" style="background-color: #a00ccf; ">
+                        <i class="fa fa-clock-o"></i>
+                    </div>
+                    <div class="counter-content">
+                        <h3>Picking /Hour</h3>
+                        <span class="counter-value">0</span>
+                        <h4>@DateTime.Now.ToString("dd/MM")</h4>
+                    </div>
+                </div>
+            </div>*@
+    </div>
+</div>
+
+
+<div class="col-md-12 col-xs-12">
+
+    <hr class="style13">
+
+</div>
+<br />
+<br />
+<br />
+<br />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+
+@{
+    if (ViewBag.me == null)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+
+    }
+    else if (ViewBag.me.Count == 0)
+    {
+        <input type="hidden" id="r" value="" />
+        <input type="hidden" id="ed" value="@DateTime.Now" />
+    }
+    else
+    {
+        foreach (Menu item in ViewBag.me)
+        {
+            <input type="hidden" id="r" value="" />
+            if (item.FechaModificacion != null)
+            {
+                <input type="hidden" id="ed" value="@item.FechaModificacion" />
+
+            }
+            else
+            {
+                <input type="hidden" id="ed" value="@DateTime.Now" />
+            }
+        }
+    }
+}
+
+
+
+<script>
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "Ultima Actualizacion:&nbsp;" + fe;
+    })
+
+    //Cargar visitas
+    $(document).ready(function () {
+
+        function CargarNueva() {
+
+            $.ajax({
+                url: "vis",
+                asyn: false,
+                success: function (data) {
+                    $('#chartdi').empty();
+                    $('#chartdi').append(data.data);
+                    ModalProcesandoHiden();
+                }
+            });
+        }
+
+
+    });
+    function slickify() {
+        $('.slider').slick({
+            responsive: [
+                {
+                    breakpoint: 3000,
+                    settings: "unslick"
+
+                },
+                {
+                    breakpoint: 824,
+                    settings: {
+                        slidesToShow: 4,
+                        slidesToScroll: 1,
+                        dots: false,
+                        infinite: false,
+                        arrows: false,
+                    }
+                },
+                {
+                    breakpoint: 414,
+                    settings: {
+                        slidesToShow: 2,
+                        slidesToScroll: 1,
+                        dots: false,
+                        infinite: false,
+                        arrows: false,
+                    }
+                }
+
+            ]
+        });
+    }
+    slickify();
+    $(window).resize(function () {
+        var $windowWidth = $(window).width();
+        if ($windowWidth > 800) {
+            $('.slider').slick('unslick');
+        } else if ($windowWidth <= 800) {
+            slickify();
+
+        }
+    });
+    $(document).ready(function () {
+
+        function Cargar() {
+
+            $.ajax({
+                url: "vis",
+                asyn: false,
+                success: function (data) {
+                    $('#chartdi').empty();
+                    $('#chartdi').append(data.data);
+                    ModalProcesandoHiden();
+                }
+            });
+        }
+
+        setInterval(Cargar, 600000);
+    });
+</script>
+
+<!--Estilos Numeros Aumento-->
+<script>
+    $(document).ready(function () {
+        $('.counter-value').each(function () {
+            $(this).prop('Counter', 0).animate({
+                Counter: $(this).text()
+            }, {
+                duration: 1000,
+                easing: 'swing',
+                step: function (now) {
+                    $(this).text(Math.ceil(now));
+                }
+            });
+        });
+    });
+</script>
+
+<script>
+    ModalProcesandoHiden();
+</script>

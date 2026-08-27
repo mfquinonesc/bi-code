@@ -1,0 +1,721 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@{
+
+    ViewBag.rol = Session["rolUser"];
+    ViewBag.Usuario = Session["curUser"];
+
+}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+
+
+    <link rel="icon" type="image/x-icon" href="~/Content/img/favicon.ico" />
+    <title style="text-transform: capitalize;">BI - @ViewBag.Title</title>
+
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <link href="~/Content/Noty/themes/nest.css" rel="stylesheet" />
+    <link href="~/Content/Noty/noty.css" rel="stylesheet" />
+    <script src="~/Content/JQUERYY/jquery-1.7.2.min.js"></script>
+    <script src="~/Content/JQUERYY/jquery.xautoresize.min.js"></script>
+    <script src="~/Content/JQUERYY/jquery-2.2.3.min.js"></script>
+    <script src="~/Content/plugins/jQuery/jquery-2.2.3.min.js"></script>
+    <script src="~/Content/JQUERYY/jquery-ui.min.js"></script>
+    <script src="~/Content/morris/morris.min.js"></script>
+    <script src="~/Content/AmCharts/amcharts.js"></script>
+    <script src="~/Content/AmCharts/Chart.min.js"></script>
+
+    <link href="~/Content/AmCharts/export.css" rel="stylesheet" />
+    <script src="~/Content/AmCharts/serial.js"></script>
+    <script src="~/Content/AmCharts/themes/light.js"></script>
+    <script src="~/Content/AmCharts/plugins/export/export.min.js"></script>
+    <script src="~/Content/AmCharts/plugins/responsive/responsive.min.js"></script>
+    <script src="~/Content/AmCharts/gauge.js"></script>
+    <script src="~/Content/AmCharts/amcharts.js"></script>
+
+    <script src="~/Content/Noty/noty.js"></script>
+    <script src="~/Content/Noty/noty.min.js"></script>
+
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+    <!-- optional -->
+    <script src="https://code.highcharts.com/modules/offline-exporting.js"></script>
+
+
+    <script src="~/Content/AmCharts/pie.js"></script>
+    <script src="~/Content/AmCharts/Chart.min.js"></script>
+    <link href="~/Content/AmCharts/export.css" rel="stylesheet" />
+    <script src="~/Content/AmCharts/export.min.js"></script>
+    <script src="~/Content/AmCharts/serial.js"></script>
+    <link rel="stylesheet" href="~/Content/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    @*<link href="~/Content/fontawesome/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet" />*@
+    @*<link href="~/Content/fontawesome/css/font-awesome.min.css" rel="stylesheet" />*@
+
+    <link rel="stylesheet" href="~/Content/dist/css/AdminLTE.min.css">
+    <link rel="stylesheet" href="~/Content/dist/css/skins/_all-skins.css">
+    <link rel="stylesheet" href="~/Content/plugins/morris/morris.css">
+    <link rel="stylesheet" href="~/Content/plugins/morris/sb-admin.css">
+    <link rel="stylesheet" href="~/Content/datetimepicker/bootstrap-datetimepicker.css">
+    <link href="~/Content/bootstrap-datepicker-1.6.4-dist/css/bootstrap-datepicker.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-datepicker-1.6.4-dist/css/bootstrap-datepicker3.css" rel="stylesheet" />
+    <script src="~/Content/Select2 4.0.5/js/select2.js"></script>
+    <link href="~/Content/Select2 4.0.5/css/select2.css" rel="stylesheet" />
+    <script src="~/Content/Raphaell/raphael-min.js"></script>
+    <script src="~/Content/bootstrap/js/bootstrap.min.js"></script>
+    <script src="~/Content/Moment/moment.min.js"></script>
+    <script src="~/Content/Moment/moment.min.js"></script>
+    <script type=" text / javascript " src=" //cdn.jsdelivr.net/bootstrap.daterangepicker/2/daterangepicker.js "> </script>
+    <script src="~/Content/datetimepicker/bootstrap-datetimepicker.js"></script>
+    <script src="~/Content/bootstrap-datepicker-1.6.4-dist/js/bootstrap-datepicker.js"></script>
+    <script src="~/Content/plugins/slimScroll/jquery.slimscroll.min.js"></script>
+    <script src="~/Content/dist/js/app.min.js"></script>
+    <script src="~/Content/datatable/jquery.dataTables.min.js"></script>
+    <link href="~/Content/datatable/DataTables-1.10.18/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Content/DataTable/DataTables-1.10.18/js/jquery.dataTables.min.js"></script>
+    <script src="~/Content/DataTable/DataTables-1.10.18/js/dataTables.bootstrap.min.js"></script>
+    <link href="~/Content/DataTable/Select-1.2.6/css/select.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/DataTable/Select-1.2.6/css/select.dataTables.min.css" rel="stylesheet" />
+    <script src="~/Content/DataTable/Select-1.2.6/js/dataTables.select.min.js"></script>
+    <script src="~/Content/DataTable/Select-1.2.6/js/select.bootstrap.min.js"></script>
+    <script src="~/Content/dist/jquery.validate.min.js"></script>
+
+    <!-- Para el mapa -->
+    <script src="~/Content/jQuery-Mapael/js/jquery.mapael.js"></script>
+    <script src="~/Content/jQuery-Mapael/js/maps/usa_states.js"></script>
+    <script src="~/Content/jQuery-Mapael/js/maps/world_countries.js"></script>
+    <script src="~/Content/jQuery-Mapael/js/maps/colombiaAlta.js"></script>
+    <script src="~/Content/jQuery-Mapael/js/maps/colombiaRegiones.js"></script>
+
+    @*@Alertas@*@
+    <link href="~/Content/sweetalert2/sweetalert2.min.css" rel="stylesheet">
+    <script src="~/Content/sweetalert2/sweetalert2.min.js"></script>
+
+    @*@Correo@*@
+    <script src="~/Content/plugins/switchery/nifty-demo.js"></script>
+    <script src="~/Content/plugins/switchery/mail.js"></script>
+    <link href="~/Content/plugins/switchery/switchery.min.css" rel="stylesheet" />
+    <script src="~/Content/plugins/switchery/switchery.min.js"></script>
+    <link href="~/Content/plugins/summernote/summernote.css" rel="stylesheet">
+    <script type="text/javascript" src="~/Content/plugins/summernote/summernote.js"></script>
+    <script src="~/Content/slick-1.8.1/slick/slick.min.js"></script>
+    <link href="~/Content/slick-1.8.1/slick/slick.css" rel="stylesheet" />
+    <link href="~/Content/slick-1.8.1/slick/slick-theme.css" rel="stylesheet" />
+    @*@PDF@*@
+    <script src="~/Content/jsPDF-1.3.2/dist/jspdf.min.js"></script>
+    <script src="~/Content/jsPDF-AutoTable-master/dist/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script>
+    @*@PDF@*@
+    <script src="~/Content/datatable/dataTables.buttons.min.js"></script>
+    <script src="~/Content/datatable/buttons.flash.min.js"></script>
+    <script src="~/Content/datatable/jszip.min.js"></script>
+    <script src="~/Content/datatable/vfs_fonts.js"></script>
+    <script src="~/Content/datatable/buttons.html5.min.js"></script>
+    <script src="~/Content/datatable/buttons.print.min.js"></script>
+
+    <script>
+        function ModalProcesandoShow() {
+            $('#load_screen').show();
+
+        }
+        function ModalProcesandoHiden() {
+            $('#load_screen').hide();
+
+        }
+    </script>
+
+    <style>
+        .content-wrapper {
+            background-color: white !important;
+        }
+
+        #morris1 span {
+            font-size: 10px;
+        }
+
+        div#load_screen {
+            background: rgba(0, 0, 0, 0.24);
+            opacity: 1;
+            position: fixed;
+            z-index: 9999999;
+            top: 0px;
+            width: 100%;
+            height: 1600px;
+        }
+
+            div#load_screen > div#loading {
+                color: #FFF;
+                width: 120px;
+                height: 24px;
+                margin: 300px auto;
+            }
+
+        div#loading {
+            width: 80px;
+            height: 80px;
+        }
+
+        .fixed .content-wrapper, .fixed .right-side {
+            padding-top: 10px;
+        }
+
+
+        /*widget*/
+        .ui-widget {
+            font-family: Verdana,Arial,sans-serif;
+            font-size: .9em;
+        }
+
+        /*datepicket*/
+        .ui-datepicker {
+            /*/no width/ */
+            padding: .2em .2em 0;
+        }
+
+            .ui-datepicker table {
+                width: 100%;
+                font-size: 0.8em;
+                border-collapse: collapse;
+                margin: 0 0 .4em;
+            }
+    </style>
+
+    <style>
+        .ui-autocomplete-loading {
+            background: url('../../Content/img/auto_loader.gif') no-repeat right center;
+        }
+
+        .sidebar-menu > li > ul > li > a {
+            border-left: 3px solid transparent;
+        }
+
+
+        .skin-black .wrapper, .skin-black .main-sidebar, .skin-black .left-side {
+            background-color: #08050E;
+        }
+
+        .skin-black .wrapper {
+            background-color: #ffff;
+        }
+
+        /*Color Por Defect*/
+        .skin-black .sidebar a {
+            color: #5C5D5E;
+            border-radius: 60px 20px 5px;
+        }
+            /*
+        .skin-black .sidebar-menu > li:hover > a, .skin-black .sidebar-menu > li.active > a {
+            color: #ffffff;
+            background: #1e282c;
+            border-left-color: #ffffff;
+        }*/
+
+            /* Hover Points...*/
+            .skin-black .sidebar a:hover {
+                color: #ffffff;
+                background: #1e282c;
+                border-left-color: #272A30;
+                border-radius: 80px 20px;
+                margin: 2px;
+                font-weight: 700;
+                filter: saturate(80%);
+                transition: all .2s ease-in-out;
+            }
+
+        /*Medidas De Points...*/
+        .sidebar-menu > li > ul > li > a {
+            display: block;
+            text-decoration: none;
+            color: #999;
+            padding: 10px 5px 10px 15px;
+        }
+
+        .treeview .fa {
+            transition: all 1s;
+        }
+
+        .treeview:hover .fa {
+            transform: rotate(360deg);
+            color: white;
+        }
+    </style>
+
+    <!--Titulo Dashboard-->
+    <style>
+        .btnTitleeDash {
+            display: inline-block;
+            border-radius: 7px;
+            border: none;
+            background: #08050E;
+            color: white;
+            font-family: inherit;
+            text-align: center;
+            font-size: 19px;
+            box-shadow: 0px 14px 56px -11px #4f4f4f;
+            width: auto;
+            padding: 5px;
+            transition: all 0.4s;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+            .btnTitleeDash .TitleeDash {
+                cursor: pointer;
+                display: absolute;
+                position: absolute;
+                transition: 0.4s;
+                width: 85%;
+                color: #FFFC37;
+            }
+
+            .btnTitleeDash .TitleeDash2 {
+                cursor: pointer;
+                display: inline-block;
+                position: relative;
+                transition: 0.4s;
+                width: 170px;
+                margin-left: 14px;
+            }
+
+                .btnTitleeDash .TitleeDash2:after {
+                    content: ' Business Intelligence';
+                    position: absolute;
+                    opacity: 0;
+                    top: -20px;
+                    right: -20px;
+                    transition: 0.7s;
+                    font-size: 19px;
+                }
+
+
+            .btnTitleeDash:hover .TitleeDash {
+                padding-right: 160px;
+            }
+
+                .btnTitleeDash:hover .TitleeDash:after {
+                    opacity: 4;
+                    right: 0;
+                }
+
+            .btnTitleeDash:hover .TitleeDash2 {
+                padding-right: 130px;
+            }
+
+                .btnTitleeDash:hover .TitleeDash2:after {
+                    opacity: 4;
+                    right: 0;
+                }
+    </style>
+
+    <!--Titulos Grandes-->
+    <style>
+        .btnTitlee {
+            display: inline-block;
+            border-radius: 7px;
+            border: none;
+            background: #08050E;
+            color: white;
+            font-family: inherit;
+            text-align: center;
+            font-size: 19px;
+            box-shadow: 0px 14px 56px -11px #4f4f4f;
+            width: auto;
+            padding: 5px;
+            transition: all 0.4s;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+            .btnTitlee .Titlee {
+                cursor: pointer;
+                display: absolute;
+                position: absolute;
+                transition: 0.4s;
+                width:  70%;
+                color: #FFFC37;
+            }
+
+            .btnTitlee .Titlee2 {
+                cursor: pointer;
+                display: inline-block;
+                position: relative;
+                transition: 0.4s;
+                width: 155px;
+                margin-left: 15px;
+            }
+
+                .btnTitlee .Titlee2:after {
+                    content: ' @ViewBag.Title';
+                    position: absolute;
+                    opacity: 0;
+                    top: -20px;
+                    right: -20px;
+                    transition: 0.7s;
+                    font-size: 19px;
+                }
+
+
+            .btnTitlee:hover .Titlee {
+                padding-right: 160px;
+            }
+
+                .btnTitlee:hover .Titlee:after {
+                    opacity: 4;
+                    right: 0;
+                }
+
+            .btnTitlee:hover .Titlee2 {
+                padding-right: 130px;
+            }
+
+                .btnTitlee:hover .Titlee2:after{
+                    opacity: 4;
+                    right: 0;
+                }
+    </style>
+
+    <!--Titulos Pequeño-->
+    <style>
+        .btnTitlee2 {
+            display: inline-block;
+            border-radius: 7px;
+            border: none;
+            background: #08050E;
+            color: white;
+            font-family: inherit;
+            text-align: center;
+            font-size: 19px;
+            box-shadow: 0px 14px 56px -11px #4f4f4f;
+            width: auto;
+            padding: 5px;
+            transition: all 0.4s;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+            .btnTitlee2 .TitleePeq {
+                cursor: pointer;
+                display: absolute;
+                position: absolute;
+                transition: 0.4s;
+                width: 70%;
+                color: #FFFC37;
+            }
+
+            .btnTitlee2 .Titlee2Peq {
+                cursor: pointer;
+                display: inline-block;
+                position: relative;
+                transition: 0.4s;
+                width: 145px;
+            }
+
+                .btnTitlee2 .Titlee2Peq:after {
+                    content: ' @ViewBag.Title';
+                    position: absolute;
+                    opacity: 0;
+                    top: -20px;
+                    right: -20px;
+                    transition: 0.7s;
+                    font-size: 19px;
+                }
+
+
+            .btnTitlee2:hover .TitleePeq {
+                padding-right: 160px;
+            }
+
+                .btnTitlee2:hover .TitleePeq:after {
+                    opacity: 4;
+                    right: 0;
+                }
+
+            .btnTitlee2:hover .Titlee2Peq {
+                padding-right: 130px;
+            }
+
+                .btnTitlee2:hover .Titlee2Peq:after {
+                    opacity: 4;
+                    right: 0;
+                }
+    </style>
+
+</head>
+
+<body class="skin-black sidebar-mini fixed" style="overflow:auto;">
+
+    <div id="load_screen">
+        <div id="loading">
+            <center>
+                <img src="~/Content/img/loading.gif" id="GifInicio" aria-hidden="true" style="font-size: 200px; color: #1a2226;" />
+            </center>
+        </div>
+    </div>
+
+    <div class="wrapper">
+
+        <header class="main-header">
+
+            @foreach (Rol D in base.ViewBag.Rol)
+            {
+                if (D.Nombre != "Clientes")
+                {
+                    <a href="../Inicio/Index" class="logo" style="background: #08050E">
+                        <img id="ImgReymon" alt="Logo De Reymon" src="~/Content/img/LOGO-REYMON_BI_PEQUE.png" style="font-size:29px;" />
+                        <span class="brand-text font-weight-bold" style="font-size:22px;">REYMON</span>
+                    </a>
+                }
+            }
+
+            <nav class="navbar navbar-static-top" style="background: #08050E; ">
+                <a style="color: #b8c7ce" href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button" id=""></a>
+                <div class="navbar-custom-menu pull-left">
+                    <ul class="nav navbar-nav" style="background: #08050E">
+                        <li class="dropdown messages-menu" id="clase" style="margin: 15px; color: #b8c7ce;">
+
+                        </li>
+                    </ul>
+                </div>
+
+                @{
+                    string usuario = "";
+                }
+                <div class="navbar-custom-menu" id="ma">
+                    <ul class="nav navbar-right navbar-nav" style="background: #08050E ">
+                        <li class="dropdown messages-menu">
+                            @{string rowu = ((((Usuario)Session["curUser"])).NombreUsuario); }
+                            <input id="idrow" type="hidden" value="@rowu" />
+                            @if (((Usuario)Session["curUser"]) != null)
+                            {
+
+                                <a href="#" data-toggle="dropdown" style="color: #b8c7ce; margin-right: 10px; ">
+                                    <i style="color: #E71E48" class="fa fa-user"></i>&nbsp;<span id="UsuarioLogin">@( (((Usuario)Session["curUser"])).Nombre )&nbsp;@( (((Usuario)Session["curUser"])).Apellido ) </span>
+                                </a>
+
+                                <ul class="dropdown-menu" style="background: #08050E ">
+                                    <li>
+                                        <a style="font-weight: 600;" href="@Url.Action("CambioContraseña","Cuenta")">
+                                            <i style="color: #E71E48 " class="fa fa-fw fa-lock"></i> Cambiar Contraseña
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a style="font-weight: 600;" href="@Url.Action("EditarPerfil", "Cuenta",new { @rowId = ViewBag.Usuario.RowID})">
+                                            <i style="color: #E71E48" class="fa fa-fw fa-pencil"></i> Editar Perfil
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a style="font-weight: 600;" href="@Url.Action("LimpiarSession", "Cuenta")">
+                                            <i style="color: #E71E48" class="fa fa-fw fa-user"></i> Cerrar Sesion
+                                        </a>
+                                    </li>
+                                </ul>
+
+
+                                string inicio = ((((Usuario)Session["curUser"])).Img_DocIdentidad);
+
+                                int? doc = ((((Usuario)Session["curUser"])).Identificacion);
+                                string iduser = (((((Usuario)Session["curUser"])).Identificacion).ToString());
+                                string re = "";
+                                if (inicio == null)
+                                {
+                                    re = "";
+                                    inicio = "";
+                                }
+                                else
+                                {
+                                    re = inicio.Substring(0, 4);
+
+                                }
+
+                                int? idrol = ((((Usuario)Session["curUser"])).RolID);
+
+                                usuario = ((((Usuario)Session["curUser"])).Nombre) + "   " + ((((Usuario)Session["curUser"])).Apellido);
+                                string usuario2 = ((((Usuario)Session["curUser"])).Nombre) + " " + ((((Usuario)Session["curUser"])).Apellido);
+
+
+                                <input id="rolid" type="hidden" value="@idrol" />
+
+                                <input id="idu" type="hidden" value="@iduser" />
+
+
+                                <input id="clicom" type="hidden" value="@doc" />
+
+                                <input id="cliease" type="hidden" value="@re" />
+                                <form id="forma">
+
+                                    <input id="activeUser" name="activeUser" type="hidden" value="@usuario" />
+                                    <input id="nombreUsuario" name="activeUser" type="hidden" value="@usuario2.Trim()" />
+                                    <input type="hidden" value="@DateTime.Now.ToString("dd/MM/yyyy")" name="fecha" />
+                                    <input type="hidden" value="1" name="cont" />
+                                </form>
+                            }
+
+
+                        </li>
+                    </ul>
+
+                </div>
+            </nav>
+
+        </header>
+
+        <!--LATERAL-->
+        <aside class="main-sidebar">
+            <section class="sidebar" style="background-color: #08050E; box-shadow: 0 10px 10px -10px #8c8b8b inset;">
+                <ul class="sidebar-menu">
+                    @{
+                        string NOmbreRolID = "";
+                    }
+                    @foreach (Rol D in base.ViewBag.Rol)
+                    {
+                        NOmbreRolID = D.Nombre;
+                        if (D.Nombre != "Clientes")
+                        {
+                            <li class="treeview">
+                                <a href="../Inicio/Index">
+                                    <i style="color: #E71E48" class="fa fa-desktop"></i> <span style="font-weight: 600;">Dashboard</span>
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="treeview">
+                                <a href="../Inicio/InicioCliente">
+                                    <i style="color: #E71E48" class="fa fa-desktop"></i> <span style="font-weight: 600;">Dashboard</span>
+                                </a>
+                            </li>
+                        }
+                    }
+
+                    <hr style="margin:2px" />
+
+                    @if (Session["Modulo"] != null)
+                    {
+                        foreach (Tipo modulo in ((List<Tipo>)Session["Modulo"]).OrderBy(o => o.Orden).ToList())
+                        {
+                            if (modulo.Activo != false)
+                            {
+                                <li class="treeview">
+                                    <a class="collapsed" href="#sidebar-@modulo.Orden" data-toggle="collapse" data-parent="#sidebar" style="font-weight: 600;margin:2px">
+                                        <i style="color: #E71E48" class="@modulo.Valor"></i>
+                                        <span class="ms-2">@modulo.Nombre <i style="color: #E71E48" class="toggle fa fa-angle-down"></i></span>
+                                    </a>
+
+                                    <ul id="sidebar-@modulo.Orden" class="collapse">
+                                        @foreach (Menu menu in ((List<Menu>)Session["Menu"]).Where(f => f.Tipo.Orden == modulo.Orden).OrderBy(f => f.Orden))
+                                        {
+
+                                            <li style="font-weight: 600;" class="men" id="@menu.Nombre">
+                                                <a href="@Url.Action(@menu.Metodo, @menu.Controlador)">@menu.Nombre</a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </li>
+                            }
+                        }
+                    }
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <div class="container-fluid" id="Responsive1" style="margin:10px">
+                <div class="col-md-12" id="" style="font-family:Calibri,Arial;">
+
+                    @RenderBody()
+
+                </div>
+            </div>
+        </div>
+
+        <aside class="control-sidebar control-sidebar-dark">
+            <ul class="nav nav-tabs nav-justified control-sidebar-tabs">
+                <li><a href="#control-sidebar-home-tab" data-toggle="tab"><i class="fa fa-home"></i></a></li>
+                <li><a href="#control-sidebar-settings-tab" data-toggle="tab"><i class="fa fa-gears"></i></a></li>
+            </ul>
+        </aside>
+
+        <div class="control-sidebar-bg"></div>
+    </div>
+
+    <form class="" id="form"></form>
+
+    @RenderSection("scripts", required: false)
+
+</body>
+
+</html>
+
+<div>
+
+    <script>
+        $(window).on('beforeunload', function () {
+            ModalProcesandoShow();
+        })
+        $(document).ready(function () {
+            if (screen.width >= 1100) {
+                $("#clase").show();
+
+            } else {
+
+                $("#clase").hide();
+
+            }
+        })
+        $(document).ready(function () {
+            setTimeout(function () {
+                $("body").toggleClass("sidebar-collapse");
+            }, 1000);
+
+        });
+        function Mensaje(tipo, texto) {
+            swal({
+                title: texto,
+                text: '',
+                type: tipo,
+                confirmButtonText: 'Continuar'
+            }).then(function () {
+                if (tipo == "success") {
+                    window.location.href = "@Url.Action("Index","Inicio")";
+                } else {
+
+                }
+                })
+        }
+    </script>
+
+</div>
+
+<script>
+
+    if (screen.width <= 1000) {
+        $("#Responsive1").css("margin", "0");
+        $("#Responsive1").css("padding", "0");
+        $("#Responsive2").css("padding", "10");
+    }
+
+    //Para Dar Click Atras
+
+    //$(window).on('beforeunload', function () {
+    //    ModalProcesandoHiden();
+    //});
+
+    //window.addEventListener('popstate', function (event) {
+    //    ModalProcesandoHiden();
+    //});
+
+</script>

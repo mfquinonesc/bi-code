@@ -1,0 +1,56 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <a href="@Url.Action("RegistroTVShow","TV")">Nuevo +</a>
+</div>
+
+<br />
+
+<div class="row">
+    <div class="col-md-12">
+        <section class="widget">
+            <div id="Encabezado">
+                @Html.Raw(ViewBag.Tabla)
+            </div>
+        </section>
+    </div>
+
+</div>
+
+<form class="" id="form">
+
+    <input type="hidden" value="Seguimiento ListaMateriales" name="nombre" />
+    <input type="hidden" value="@DateTime.Now.ToString("hh:mm:ss")" name="hora" />
+    <input type="hidden" value="@DateTime.Now.ToString("dd/MM/yyyy")" name="fecha" />
+
+</form>
+
+<script>
+
+    //Ultima Actualizacion
+    $(document).ready(function () {
+        var fe = $("#ed").val();
+        document.getElementById("clase").innerHTML = "última Actualización:&nbsp;" + "@DateTime.Now";
+    })
+
+    //Data Table
+    $('Table').dataTable({
+        "language": {
+            "paginate": {
+                "previous": "Anterior",
+                "next": "Siguiente",
+            },
+            "info": "Mostrando página _PAGE_ de _PAGES_",
+            "infoEmpty": "No existen registros para presentar",
+            "emptyTable": "Sin información disponible en la tabla",
+            "lengthMenu": "Ver _MENU_ registros",
+            "search": "Buscar:",
+            "sInfoFiltered": "(filtrado de _MAX_ registros totales)",
+        }
+    });
+
+    ModalProcesandoHiden();
+
+</script>

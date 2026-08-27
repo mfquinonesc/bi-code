@@ -1,0 +1,193 @@
+﻿@using BI_REYMON.Models.BI_REYMON;
+@{
+    ViewBag.Title = "DatosZonas";
+    Layout = null;
+    string img = "";
+    ViewBag.usuario = Session["curUser"];
+
+    //Double? totalVencido = 0;
+    //Double? totalCartera = 0;
+
+    decimal TotalPreMesActual = 0;
+    decimal TotalPreMesAnterior = 0;
+    decimal DeficitPresupuestal = 0;
+    //Fecha Actual
+    int FechaAnterior = Int32.Parse(DateTime.Now.AddMonths(-1).ToString("yyyyMM"));
+    int FechaActual = Int32.Parse(DateTime.Now.ToString("yyyyMM"));
+
+
+    foreach (var item in ViewBag.ListZona)
+    {
+        if (item.Periodo == FechaActual)
+        {
+            TotalPreMesActual += (decimal)item.Factura + (decimal)item.Devolucion * -1;
+        }
+
+        if (item.Periodo == FechaAnterior)
+        {
+            TotalPreMesAnterior += (decimal)item.Factura + (decimal)item.Devolucion * -1;
+
+        }
+
+    }
+    DeficitPresupuestal = TotalPreMesActual - TotalPreMesAnterior;
+    List<RecaudoCartera> recaudoCarteras = ViewBag.Cartera;
+    decimal? Recaudo = (recaudoCarteras.Sum(x => x.PagoProyeccion) + recaudoCarteras.Sum(x => x.PagoProyeccionPP) != 0) ? ((recaudoCarteras.Sum(x => x.Proyeccion) / (recaudoCarteras.Sum(x => x.PagoProyeccion) + recaudoCarteras.Sum(x => x.PagoProyeccionPP))) * 100) : (0);
+    var Recaudo2 = (recaudoCarteras.Sum(x => x.PagoVencido) + recaudoCarteras.Sum(x => x.PagoVencidoPP) != 0) ? ((recaudoCarteras.Sum(x => x.Vencido) / (recaudoCarteras.Sum(x => x.PagoVencido) + recaudoCarteras.Sum(x => x.PagoVencidoPP))) * 100) : (0);
+
+    decimal? RecaudoFinal = (Recaudo + Recaudo2)/2;
+
+}
+
+<style>
+    body {
+        font-family: Calibri;
+    }
+
+    #encabezado {
+        background-color: dimgrey !important;
+        color: white;
+    }
+</style>
+
+<div style="float:right;border:0!important; padding-left:5px;" class="table-responsive col-sm-9 col-xs-12" id="info">
+    <input id="id" type="hidden" value="@ViewBag.id" />
+    <input id="co" type="hidden" value="@ViewBag.Zona" />
+
+    <table class="table" style="font-family:Calibri;border: 1px solid lightgray;">
+
+        <!--Nombre Cliente-->
+        <tr>
+            <th colspan="4" id="encabezado" style="width:100%;padding:5px;"><span style="font-weight:500">@ViewBag.asesorName - @ViewBag.asesor</span></th>
+        </tr>
+
+        <tr>
+            <!--Imagen Cliente-->
+            <td style="width: 103.766px;padding:0;height: 111px;">
+
+                @if (ViewBag.zona == "")
+                {
+                    ViewBag.zona = "Z00";
+                    img = ViewBag.zona + ".jpg";
+
+                    <img src="~/Content/img/Zonas/@img" style="filter:grayscale(100%);height:110px;border-right: 1px solid rgb(211, 211, 211);" />
+                }
+                else
+                {
+                    img = ViewBag.id + ".jpg";
+                    <img src="~/Content/img/Fotos/@img" style="filter:grayscale(100%);height:110px;border-right: 1px solid rgb(211, 211, 211);" />
+                }
+            </td>
+
+            <!--Total Columna 1-->
+            <td width="325px">
+                @if (ViewBag.zona == "Z00")
+                {
+                    <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                        <i class="fa fa-user" style="padding-right:10px;padding-left:10px;"></i>
+                        <span style="font-size: 13px;">Total Clientes: </span><strong style=" font-size: 12px">@String.Format(" {0:###,0.}", ViewBag.totalclientes)</strong>
+                    </div>
+
+                    <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                        <i class="fa fa-map-marker" style="padding-right:10px;padding-left:10px;"></i>
+                        <span style="font-size: 13px;">Total Puntos envio: </span><strong style=" font-size: 12px">@String.Format(" {0:###,0.}", ViewBag.CanSucursales)</strong>
+                    </div>
+                }
+                else
+                {
+                    <div onclick="Javascript:LoadModalCliente()" style="padding-bottom:5px;">
+                        <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                            <button style="border: 0; padding: 0; background-color: white;">
+                                <i class="fa fa-user" style="padding-right:10px;padding-left:10px;"></i>
+                                <span style="font-size: 13px; color: #72afd2;">Total Clientes: </span>
+                                <strong style=" font-size: 12px">@String.Format(" {0:###,0.}", ViewBag.totalclientes)</strong>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div onclick="Javascript:LoadModalPunto()" style="padding-bottom:5px;">
+                        <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                            <button style="border: 0; padding: 0; background-color: white;">
+                                <i class="fa fa-map-marker" style="padding-right:10px;padding-left:10px;"></i>
+                                <span style="font-size: 13px; color:#72afd2;"> Total Puntos envio: </span>
+                                <strong style=" font-size: 12px">@String.Format(" {0:###,0.}", ViewBag.CanSucursales)</strong>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                        <i class="fa fa-user" style="padding-right:10px;padding-left:10px;"></i>
+                        <span style="font-size: 13px;">Total Mercaderistas: </span><strong style=" font-size: 12px">@String.Format(" {0:###,0.}", 0)</strong>
+                    </div>
+                }
+            </td>
+
+            <!--Total Columna 2-->
+            <td width="325px">
+                <!--Cartera Vencida-->
+                <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                    <form name="Formulario" id="RedireccionCarteraV" action="@Url.Action("CarteraCliente1","Cartera")" method="post" target="_blank" onSubmit="remo">
+                        <input type="hidden" id="txtNombreCV" value="@ViewBag.id" name="txtNombre" />
+                        <input type="hidden" id="txtNombreCV2" value="@ViewBag.Zona" name="txtNombre2" />
+                        <button style="border: 0; padding: 0; background-color: white;">
+                            <i class="fa fa-money" style="padding-right:10px;padding-left:10px; color:red;"></i>
+                            <span style="color:#72afd2">Cartera Vencida: </span><strong style="color: #FF4F40; font-size: 12px;">@String.Format("$ {0:###,0.}", ViewBag.ValorVencidoCar)</strong>
+                        </button>
+                    </form>
+                </div>
+                <!--Cartera Corriente-->
+                <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                    <form name="Formulario" id="RedireccionCarteraC" action="@Url.Action("CarteraCliente1","Cartera")" method="post" target="_blank" Submit="remo">
+                        <input type="hidden" id="txtNombreC" value="@ViewBag.id" name="txtNombre" />
+                        <input type="hidden" id="txtNombreC2" value="@ViewBag.Zona" name="txtNombre2" />
+                        <button style=" border: 0;padding: 0;background-color: white;">
+                            <i class="fa fa-money" style="padding-right:10px;padding-left:10px;"></i>
+                            <span style="color:#72afd2">Cartera corriente:</span><strong style="font-size: 12px">@String.Format("$ {0:###,0.}", ViewBag.SaldoCartera)</strong>
+                        </button>
+                    </form>
+                </div>
+            </td>
+
+            <!--Total Columna 3-->
+            <td width="328px">
+                <!--Cumplimiento Recaudo-->
+                <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                    <i class="fa fa-check-square-o" style="padding-right:10px;padding-left:10px;"></i>
+                    @if (RecaudoFinal > 0)
+                    {
+                        <span>Cumplimiento recaudo mes: </span><strong style="color: #ABD904;">@String.Format("{0:###,0.}%", RecaudoFinal)</strong>
+                    }
+                    else
+                    {
+                        <span>Cumplimiento recaudo mes: </span><strong style="color: #FF4F40;">@String.Format("{0:###,0.}%", RecaudoFinal)</strong>
+                    }
+                </div>
+                <!--Deficit Presupuestal-->
+                <div style=" border: 0;padding: 0;padding-top: 5px;padding-bottom: 5px;">
+                    <i class="fa fa-level-down" style="padding-right:10px;padding-left:10px;"></i>
+                    @if (DeficitPresupuestal > 0)
+                    {
+                        <span>Deficit Presupuestal: </span><strong style="color: #ABD904; font-size: 12px;">@String.Format("$ {0:###,0.}", DeficitPresupuestal)</strong>
+                    }
+                    else
+                    {
+                        <span>Deficit Presupuestal: </span><strong style="color: #FF4F40; font-size: 12px;">@String.Format("$ {0:###,0.}", DeficitPresupuestal)</strong>
+                    }
+                </div>
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+<script>
+    $(document).ready(function () {
+        if (screen.width >= 1000) {
+            $("#cliy").hide();
+        } else {
+            $("#li").hide();
+            $("#cliy").show();
+        }
+    });
+</script>

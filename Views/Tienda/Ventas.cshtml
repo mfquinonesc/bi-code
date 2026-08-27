@@ -1,0 +1,213 @@
+﻿
+<div style="overflow-y:hidden;overflow-x:auto;">
+    <table id="TablaCatalogo" class="table table-bordered table-condensed table-responsive" style="width:100%;color:#222d32;font-size:12px;">
+        <thead>
+            <tr>
+                <th>CO</th>
+                <th>IDENTIFICACION</th>
+                <th>CLIENTE</th>
+                <th>DOCUMENTO</th>
+                <th>FECHA</th>
+                <th>CANT</th>
+                <th>TOTALC</th>
+            </tr>
+            <tr style="background-color:lightskyblue;">
+                <th>TOTAL:</th>
+                <th colspan="4"></th>
+                <th></th>
+                <th>@String.Format("${0:###,0.}", ViewBag.TotalC)</th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <td></td>
+
+                <td></td>
+
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tfoot>
+        <tbody>
+
+            @foreach (var item in ViewBag.Lista)
+            {
+                <tr>
+                    <td>@item.CO</td>
+
+                    <td>@item.IDENTIFICACION</td>
+
+                    <td>@item.CLIENTE</td>
+                    <td>@item.DOCUMENTO</td>
+                    <td>@item.FECHA</td>
+                    <td>@item.CANT</td>
+                    <td>@String.Format("${0:###,0.}", item.TOTALC)</td>
+                </tr>
+            }
+
+
+
+
+        </tbody>
+    </table>
+</div>
+<style>
+    tfoot {
+        display: table-header-group !important;
+    }
+
+    #TablaCatalogo tr th {
+        padding: 3px 3px;
+        border-color: gainsboro;
+    }
+
+    #TablaCatalogo tr td {
+        padding: 3px 3px;
+        border-color: gainsboro;
+    }
+
+    #TablaCatalogo {
+        border-color: gainsboro;
+    }
+
+    #chartdiv {
+        width: 100%;
+        height: 300px;
+    }
+
+    #chartdiv1 {
+        width: 100%;
+        height: 300px;
+    }
+</style>
+
+<!-- Resources -->
+<script src="https://www.amcharts.com/lib/3/amcharts.js"></script>
+<script src="https://www.amcharts.com/lib/3/serial.js"></script>
+<script src="https://www.amcharts.com/lib/3/themes/light.js"></script>
+
+<!-- Chart code -->
+<script>
+
+
+    var tableToExcel = (function () {
+        var uri = 'data:application/vnd.ms-excel;base64,'
+            , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+            , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+            , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+        return function (table, name) {
+            var tab_text = "<table border='2px'>";
+            var header = $("#TablaCatalogo thead").find("tr");
+            tab_text += "<tr bgcolor='#87AFC6'>" + header[0].innerHTML + "</tr>";
+            var header = $("#TablaCatalogo thead").find("tr");
+            tab_text += "<tr bgcolor='#87AFC6'>" + header[1].innerHTML + "</tr>";
+
+            var rows = $("#TablaCatalogo  tbody tr");
+            var e = rows.length;
+            for (i = 0; i < e; i++) {
+                tab_text = tab_text + "<tr bgcolor=''>" + rows[i].innerHTML + "</tr>";
+            }
+            tab_text = tab_text + "</table>";
+            var ctx = { worksheet: name || 'Worksheet', table: tab_text }
+            var blob = new Blob([format(template, ctx)]);
+            var blobURL = window.URL.createObjectURL(blob);
+            return blobURL;
+        }
+    })
+
+    $(document).ready(function () {
+        var cont = 0;
+        $('#TablaCatalogo tfoot tr td').each(function () {
+
+
+            var title = $(this).text();
+
+            var title = $(this).text();
+            var width = 'width: 100%;';
+            var id = '';
+            $(this).html('<input type="text" style="' + width + '" ' + id + ' placeholder="Buscar ' + title + '" />');
+        });
+
+        var aoColumnDefsType = [
+            { "bSortable": false, "aTargets": [0] }
+        ];
+
+        var table = $('#TablaCatalogo').DataTable({
+            "processing": true,
+            "order": [[1, "desc"]],
+            "bFilter": true,
+            "bPaginate": true,
+            "info": true,
+            "bDestroy": true,
+            "searching": true,
+            "dom": 'rtpl',
+            "buttons": [
+                {
+                    extend: 'excelHtml5',
+                    text: ' <a id="exportarID" style="text-decoration: none; color: black; font-size: 12px; " class="">&ensp;&ensp;<span class="fa fa-file-excel-o" data-toggle="tooltip" title="Export To Excel"></span>Exportar</a>',
+                    titleAttr: 'Excel',
+                    className: '',
+                    exportOptions: {
+                        columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+                    }
+                }],
+            initComplete: function () {
+                $('#spantoolexportar').empty();
+                $('.buttons-excel').appendTo('#spantoolexportar');
+                $("#spantoolexportar a").removeClass();
+            },
+            "language": {
+                "sProcessing": "Procesando...",
+                "sLengthMenu": "Mostrar _MENU_ registros",
+                "sZeroRecords": "No se encontraron resultados",
+                "sEmptyTable": "Ningún dato disponible en esta tabla",
+                "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                "sInfoPostFix": "",
+                "sSearch": "Buscar:",
+                "sUrl": "",
+                "sInfoThousands": ",",
+                "sLoadingRecords": "Cargando...",
+                "oPaginate": {
+                    "sFirst": "Primero",
+                    "sLast": "Último",
+                    "sNext": "Siguiente",
+                    "sPrevious": "Anterior"
+                },
+                "oAria": {
+                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                }
+            },
+            "lengthMenu": [[20, 50, 100, -1], [20, 50, 100, "Todos"]],
+            "iDisplayLength": 20,
+            "aoColumnDefs": aoColumnDefsType
+        });
+        // Apply the search
+        table.columns().every(function () {
+            var that = this;
+            $('input', this.footer()).on('keyup change', function () {
+                if (that.search() !== this.value) {
+                    that
+                        .search(this.value)
+                        .draw();
+                }
+            });
+        });
+
+
+    });
+
+    $("#Exportar").click(function () {
+        var NombreArchivo = "Reymon" + moment().format('DD-MM-YYYY');
+        var blobURL = tableToExcel('TablaCatalogo', 'VentasCatalogo');
+        $(this).attr('download', NombreArchivo + '.xls')
+        $(this).attr('href', blobURL);
+    });
+
+</script>
+
